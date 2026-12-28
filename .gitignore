@@ -6,3 +6,7 @@ site/node_modules/
 site/.next/
 site/out/
 site/.vercel/
+
+# regenerable research cache (data/fetch_wiki.py)
+data/raw/articles.json
+__pycache__/

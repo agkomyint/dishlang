@@ -670,12 +670,13 @@ KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org
 KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.2,0.64,0.0,0.44,0.0,0.0,0.15
 KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,mustard,Seasoning,"acidic,pungent",0.2,0.64,0.0,0.44,0.0,0.0,0.15
 KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,0.2,0.64,0.0,0.44,0.0,0.0,0.15
-MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.3,0.0,0.22,0.1,0.28,0.0,0.33
-MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.0,0.22,0.1,0.28,0.0,0.33
-MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,paprika,Seasoning,"sweet,pungent",0.3,0.0,0.22,0.1,0.28,0.0,0.33
-MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.3,0.0,0.22,0.1,0.28,0.0,0.33
-MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.22,0.1,0.28,0.0,0.33
-MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.3,0.0,0.22,0.1,0.28,0.0,0.33
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,beans,Protein,umami,0.4,0.0,0.22,0.32,0.28,0.0,0.33
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.4,0.0,0.22,0.32,0.28,0.0,0.33
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.22,0.32,0.28,0.0,0.33
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,paprika,Seasoning,"sweet,pungent",0.4,0.0,0.22,0.32,0.28,0.0,0.33
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.4,0.0,0.22,0.32,0.28,0.0,0.33
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.22,0.32,0.28,0.0,0.33
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.0,0.22,0.32,0.28,0.0,0.33
 NO,Norway,Northern Europe,Fårikål,stew,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.1,0.0,0.0,0.22,0.0,0.0,0.15
 NO,Norway,Northern Europe,Fårikål,stew,high,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,0.1,0.0,0.0,0.22,0.0,0.0,0.15
 NO,Norway,Northern Europe,Fårikål,stew,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.1,0.0,0.0,0.22,0.0,0.0,0.15
@@ -1031,13 +1032,7 @@ VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/Nationa
 VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.1,0.0,0.22,0.22,0.28,0.0,0.0
 VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/National_dish,taro,Vegetable,,0.1,0.0,0.22,0.22,0.28,0.0,0.0
 VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/National_dish,yam,Vegetable,,0.1,0.0,0.22,0.22,0.28,0.0,0.0
-VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.7,0.0,0.0,0.42,0.84,0.0,0.17
-VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.7,0.0,0.0,0.42,0.84,0.0,0.17
-VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,cream,Dairy,"fat,milk_protein",0.7,0.0,0.0,0.42,0.84,0.0,0.17
-VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,parmesan,Dairy,"salt,umami,fat,milk_protein",0.7,0.0,0.0,0.42,0.84,0.0,0.17
-VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,pasta,Grain,gluten,0.7,0.0,0.0,0.42,0.84,0.0,0.17
-VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.7,0.0,0.0,0.42,0.84,0.0,0.17
-VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,shallot,Vegetable,pungent,0.7,0.0,0.0,0.42,0.84,0.0,0.17
+VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
 VE,Venezuela,South America,Pabellón criollo,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.2,0.0,0.22,0.44,0.0,0.0,0.0
 VE,Venezuela,South America,Pabellón criollo,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,black beans,Protein,umami,0.2,0.0,0.22,0.44,0.0,0.0,0.0
 VE,Venezuela,South America,Pabellón criollo,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,plantain,Vegetable,sweet,0.2,0.0,0.22,0.44,0.0,0.0,0.0
