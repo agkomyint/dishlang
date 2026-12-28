@@ -1,164 +1,771 @@
 iso2,country,region,dish,category,confidence,source_url,ingredient,ingredient_class,ingredient_tags,salt,sour,sweet,umami,fat,bitter,heat
-AF,Afghanistan,Southern Asia,Kabuli palaw,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AL,Albania,Southern Europe,Tave kosi,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-DZ,Algeria,Northern Africa,Couscous,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AD,Andorra,Southern Europe,Escudella i carn d'olla,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AO,Angola,Middle Africa,Moamba de galinha,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AG,Antigua and Barbuda,Caribbean,Fungee and pepperpot,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AR,Argentina,South America,Asado,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AM,Armenia,Western Asia,Khash,soup,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AU,Australia,Australia and New Zealand,Meat pie,pastry,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AT,Austria,Western Europe,Wiener schnitzel,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AZ,Azerbaijan,Western Asia,Dolma,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BS,Bahamas,Caribbean,Crack conch,seafood,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BH,Bahrain,Western Asia,Kabsa,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BD,Bangladesh,Southern Asia,Rice and ilish,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BB,Barbados,Caribbean,Cou-cou and flying fish,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BY,Belarus,Eastern Europe,Draniki,snack,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BE,Belgium,Western Europe,Moules-frites,seafood,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BZ,Belize,Central America,Rice and beans,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BJ,Benin,Western Africa,Kuli-kuli,snack,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BT,Bhutan,Southern Asia,Ema datshi,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BO,Bolivia,South America,Saltenas,pastry,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BA,Bosnia and Herzegovina,Southern Europe,Bosnian pot,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BW,Botswana,Southern Africa,Seswaa,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BR,Brazil,South America,Feijoada,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BN,Brunei,South-Eastern Asia,Ambuyat,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BG,Bulgaria,Eastern Europe,Shopska salad,salad,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BF,Burkina Faso,Western Africa,Riz gras,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-BI,Burundi,Eastern Africa,Boko boko,stew,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KH,Cambodia,South-Eastern Asia,Fish amok,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CM,Cameroon,Middle Africa,Ndole,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CA,Canada,Northern America,Poutine,street_food,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CV,Cape Verde,Western Africa,Cachupa,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+AF,Afghanistan,Southern Asia,Kabuli palaw,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,almond,Protein,"fat,allergen:tree_nut",0.0,0.0,0.52,0.0,0.24,0.0,0.0
+AF,Afghanistan,Southern Asia,Kabuli palaw,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.0,0.0,0.52,0.0,0.24,0.0,0.0
+AF,Afghanistan,Southern Asia,Kabuli palaw,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,raisin,Fruit,sweet,0.0,0.0,0.52,0.0,0.24,0.0,0.0
+AF,Afghanistan,Southern Asia,Kabuli palaw,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.0,0.0,0.52,0.0,0.24,0.0,0.0
+AL,Albania,Southern Europe,Tavë kosi,casserole,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.5,0.32,0.0,0.54,0.24,0.25,0.45
+AL,Albania,Southern Europe,Tavë kosi,casserole,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.5,0.32,0.0,0.54,0.24,0.25,0.45
+AL,Albania,Southern Europe,Tavë kosi,casserole,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.5,0.32,0.0,0.54,0.24,0.25,0.45
+AL,Albania,Southern Europe,Tavë kosi,casserole,high,https://en.wikipedia.org/wiki/National_dish,oregano,Seasoning,"bitter,pungent",0.5,0.32,0.0,0.54,0.24,0.25,0.45
+AL,Albania,Southern Europe,Tavë kosi,casserole,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.5,0.32,0.0,0.54,0.24,0.25,0.45
+AL,Albania,Southern Europe,Tavë kosi,casserole,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.32,0.0,0.54,0.24,0.25,0.45
+AL,Albania,Southern Europe,Tavë kosi,casserole,high,https://en.wikipedia.org/wiki/National_dish,yogurt,Dairy,"acidic,milk_protein",0.5,0.32,0.0,0.54,0.24,0.25,0.45
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.3,0.32,0.22,0.66,0.24,0.0,0.53
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,chickpeas,Protein,umami,0.3,0.32,0.22,0.66,0.24,0.0,0.53
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,harissa,Seasoning,pungent,0.3,0.32,0.22,0.66,0.24,0.0,0.53
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.3,0.32,0.22,0.66,0.24,0.0,0.53
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.3,0.32,0.22,0.66,0.24,0.0,0.53
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.32,0.22,0.66,0.24,0.0,0.53
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,semolina,Grain,gluten,0.3,0.32,0.22,0.66,0.24,0.0,0.53
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.3,0.32,0.22,0.66,0.24,0.0,0.53
+DZ,Algeria,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,turnip,Vegetable,,0.3,0.32,0.22,0.66,0.24,0.0,0.53
+AD,Andorra,Southern Europe,Escudella i carn d'olla,stew,high,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,0.4,0.0,0.22,0.32,0.0,0.0,0.0
+AD,Andorra,Southern Europe,Escudella i carn d'olla,stew,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.4,0.0,0.22,0.32,0.0,0.0,0.0
+AD,Andorra,Southern Europe,Escudella i carn d'olla,stew,high,https://en.wikipedia.org/wiki/National_dish,pasta,Grain,gluten,0.4,0.0,0.22,0.32,0.0,0.0,0.0
+AD,Andorra,Southern Europe,Escudella i carn d'olla,stew,high,https://en.wikipedia.org/wiki/National_dish,sausage,Protein,"salt,umami",0.4,0.0,0.22,0.32,0.0,0.0,0.0
+AO,Angola,Middle Africa,Moamba de galinha,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+AO,Angola,Middle Africa,Moamba de galinha,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+AO,Angola,Middle Africa,Moamba de galinha,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+AO,Angola,Middle Africa,Moamba de galinha,stew,high,https://en.wikipedia.org/wiki/National_dish,palm oil,Fat,fat,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+AG,Antigua and Barbuda,Caribbean,Fungee and pepperpot,staple,high,https://en.wikipedia.org/wiki/National_dish,cornmeal,Grain,,0.0,0.0,0.0,0.0,0.0,0.25,0.0
+AG,Antigua and Barbuda,Caribbean,Fungee and pepperpot,staple,high,https://en.wikipedia.org/wiki/National_dish,leafy greens,Vegetable,bitter,0.0,0.0,0.0,0.0,0.0,0.25,0.0
+AG,Antigua and Barbuda,Caribbean,Fungee and pepperpot,staple,high,https://en.wikipedia.org/wiki/National_dish,okra,Vegetable,,0.0,0.0,0.0,0.0,0.0,0.25,0.0
+AR,Argentina,South America,Asado,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.4,0.32,0.0,0.32,0.24,0.0,0.08
+AR,Argentina,South America,Asado,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.4,0.32,0.0,0.32,0.24,0.0,0.08
+AR,Argentina,South America,Asado,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.4,0.32,0.0,0.32,0.24,0.0,0.08
+AR,Argentina,South America,Asado,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.4,0.32,0.0,0.32,0.24,0.0,0.08
+AR,Argentina,South America,Asado,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.32,0.0,0.32,0.24,0.0,0.08
+AR,Argentina,South America,Asado,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,0.4,0.32,0.0,0.32,0.24,0.0,0.08
+AM,Armenia,Western Asia,Khash,soup,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+AM,Armenia,Western Asia,Khash,soup,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+AM,Armenia,Western Asia,Khash,soup,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+AM,Armenia,Western Asia,Khash,soup,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+AU,Australia,Australia and New Zealand,Meat pie,pastry,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.0,0.0,0.54,0.0,0.0,0.08
+AU,Australia,Australia and New Zealand,Meat pie,pastry,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.0,0.0,0.54,0.0,0.0,0.08
+AU,Australia,Australia and New Zealand,Meat pie,pastry,high,https://en.wikipedia.org/wiki/National_dish,stock,Liquid,"umami,salt",0.5,0.0,0.0,0.54,0.0,0.0,0.08
+AT,Austria,Western Europe,Wiener schnitzel,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.2,0.32,0.0,0.44,0.48,0.0,0.0
+AT,Austria,Western Europe,Wiener schnitzel,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.2,0.32,0.0,0.44,0.48,0.0,0.0
+AT,Austria,Western Europe,Wiener schnitzel,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.2,0.32,0.0,0.44,0.48,0.0,0.0
+AT,Austria,Western Europe,Wiener schnitzel,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,lemon,Acid,acidic,0.2,0.32,0.0,0.44,0.48,0.0,0.0
+AT,Austria,Western Europe,Wiener schnitzel,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,veal,Protein,umami,0.2,0.32,0.0,0.44,0.48,0.0,0.0
+AT,Austria,Western Europe,Wiener schnitzel,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.2,0.32,0.0,0.44,0.48,0.0,0.0
+AT,Austria,Western Europe,Wiener schnitzel,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.2,0.32,0.0,0.44,0.48,0.0,0.0
+AZ,Azerbaijan,Western Asia,Dolma,casserole,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+AZ,Azerbaijan,Western Asia,Dolma,casserole,high,https://en.wikipedia.org/wiki/National_dish,grape leaves,Vegetable,,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+AZ,Azerbaijan,Western Asia,Dolma,casserole,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+AZ,Azerbaijan,Western Asia,Dolma,casserole,high,https://en.wikipedia.org/wiki/National_dish,mint,Seasoning,,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+AZ,Azerbaijan,Western Asia,Dolma,casserole,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+AZ,Azerbaijan,Western Asia,Dolma,casserole,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+AZ,Azerbaijan,Western Asia,Dolma,casserole,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+AZ,Azerbaijan,Western Asia,Dolma,casserole,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+BS,Bahamas,Caribbean,Crack conch,seafood,high,https://en.wikipedia.org/wiki/National_dish,bell pepper,Vegetable,sweet,0.1,0.32,0.22,0.22,0.24,0.0,0.16
+BS,Bahamas,Caribbean,Crack conch,seafood,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.1,0.32,0.22,0.22,0.24,0.0,0.16
+BS,Bahamas,Caribbean,Crack conch,seafood,high,https://en.wikipedia.org/wiki/National_dish,conch,Protein,umami,0.1,0.32,0.22,0.22,0.24,0.0,0.16
+BS,Bahamas,Caribbean,Crack conch,seafood,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.1,0.32,0.22,0.22,0.24,0.0,0.16
+BS,Bahamas,Caribbean,Crack conch,seafood,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.32,0.22,0.22,0.24,0.0,0.16
+BS,Bahamas,Caribbean,Crack conch,seafood,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.1,0.32,0.22,0.22,0.24,0.0,0.16
+BH,Bahrain,Western Asia,Kabsa,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cardamom,Seasoning,pungent,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+BH,Bahrain,Western Asia,Kabsa,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+BH,Bahrain,Western Asia,Kabsa,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cinnamon,Seasoning,"sweet,pungent",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+BH,Bahrain,Western Asia,Kabsa,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cloves,Seasoning,"pungent,bitter",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+BH,Bahrain,Western Asia,Kabsa,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+BH,Bahrain,Western Asia,Kabsa,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+BH,Bahrain,Western Asia,Kabsa,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+BD,Bangladesh,Southern Asia,Rice and ilish,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,hilsa,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+BD,Bangladesh,Southern Asia,Rice and ilish,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,mustard oil,Fat,"fat,pungent",0.1,0.0,0.0,0.22,0.24,0.0,0.16
+BD,Bangladesh,Southern Asia,Rice and ilish,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+BD,Bangladesh,Southern Asia,Rice and ilish,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+BB,Barbados,Caribbean,Cou-cou and flying fish,staple,high,https://en.wikipedia.org/wiki/National_dish,cornmeal,Grain,,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+BB,Barbados,Caribbean,Cou-cou and flying fish,staple,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+BB,Barbados,Caribbean,Cou-cou and flying fish,staple,high,https://en.wikipedia.org/wiki/National_dish,okra,Vegetable,,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+BY,Belarus,Eastern Europe,Draniki,snack,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.4,0.32,0.0,0.32,0.48,0.0,0.08
+BY,Belarus,Eastern Europe,Draniki,snack,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.32,0.0,0.32,0.48,0.0,0.08
+BY,Belarus,Eastern Europe,Draniki,snack,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.4,0.32,0.0,0.32,0.48,0.0,0.08
+BY,Belarus,Eastern Europe,Draniki,snack,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.32,0.0,0.32,0.48,0.0,0.08
+BY,Belarus,Eastern Europe,Draniki,snack,high,https://en.wikipedia.org/wiki/National_dish,sour cream,Dairy,"acidic,fat,milk_protein",0.4,0.32,0.0,0.32,0.48,0.0,0.08
+BY,Belarus,Eastern Europe,Draniki,snack,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.32,0.0,0.32,0.48,0.0,0.08
+BY,Belarus,Eastern Europe,Draniki,snack,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.4,0.32,0.0,0.32,0.48,0.0,0.08
+BE,Belgium,Western Europe,Moules-frites,seafood,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.1,0.32,0.0,0.22,0.24,0.0,0.08
+BE,Belgium,Western Europe,Moules-frites,seafood,high,https://en.wikipedia.org/wiki/National_dish,mussels,Protein,umami,0.1,0.32,0.0,0.22,0.24,0.0,0.08
+BE,Belgium,Western Europe,Moules-frites,seafood,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.1,0.32,0.0,0.22,0.24,0.0,0.08
+BE,Belgium,Western Europe,Moules-frites,seafood,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.1,0.32,0.0,0.22,0.24,0.0,0.08
+BE,Belgium,Western Europe,Moules-frites,seafood,high,https://en.wikipedia.org/wiki/National_dish,shallot,Vegetable,pungent,0.1,0.32,0.0,0.22,0.24,0.0,0.08
+BE,Belgium,Western Europe,Moules-frites,seafood,high,https://en.wikipedia.org/wiki/National_dish,wine,Liquid,acidic,0.1,0.32,0.0,0.22,0.24,0.0,0.08
+BZ,Belize,Central America,Rice and beans,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.4,0.0,0.22,0.32,0.24,0.0,0.61
+BZ,Belize,Central America,Rice and beans,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.4,0.0,0.22,0.32,0.24,0.0,0.61
+BZ,Belize,Central America,Rice and beans,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.4,0.0,0.22,0.32,0.24,0.0,0.61
+BZ,Belize,Central America,Rice and beans,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,kidney beans,Protein,umami,0.4,0.0,0.22,0.32,0.24,0.0,0.61
+BZ,Belize,Central America,Rice and beans,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.22,0.32,0.24,0.0,0.61
+BZ,Belize,Central America,Rice and beans,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.4,0.0,0.22,0.32,0.24,0.0,0.61
+BZ,Belize,Central America,Rice and beans,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.22,0.32,0.24,0.0,0.61
+BJ,Benin,Western Africa,Kuli-kuli,snack,medium,https://en.wikipedia.org/wiki/National_dish,peanuts,Protein,"fat,umami,allergen:peanut",0.4,0.0,0.0,0.32,0.48,0.0,0.0
+BJ,Benin,Western Africa,Kuli-kuli,snack,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.48,0.0,0.0
+BJ,Benin,Western Africa,Kuli-kuli,snack,medium,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.0,0.0,0.32,0.48,0.0,0.0
+BT,Bhutan,Southern Asia,Ema datshi,stew,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.7,0.0,0.0,0.42,0.0,0.0,0.16
+BT,Bhutan,Southern Asia,Ema datshi,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.7,0.0,0.0,0.42,0.0,0.0,0.16
+BT,Bhutan,Southern Asia,Ema datshi,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.7,0.0,0.0,0.42,0.0,0.0,0.16
+BT,Bhutan,Southern Asia,Ema datshi,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.7,0.0,0.0,0.42,0.0,0.0,0.16
+BO,Bolivia,South America,Salteñas,pastry,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.0,0.3,0.54,0.24,0.5,0.53
+BO,Bolivia,South America,Salteñas,pastry,high,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.5,0.0,0.3,0.54,0.24,0.5,0.53
+BO,Bolivia,South America,Salteñas,pastry,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.5,0.0,0.3,0.54,0.24,0.5,0.53
+BO,Bolivia,South America,Salteñas,pastry,high,https://en.wikipedia.org/wiki/National_dish,olive,Vegetable,"salt,fat,bitter",0.5,0.0,0.3,0.54,0.24,0.5,0.53
+BO,Bolivia,South America,Salteñas,pastry,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.0,0.3,0.54,0.24,0.5,0.53
+BO,Bolivia,South America,Salteñas,pastry,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.5,0.0,0.3,0.54,0.24,0.5,0.53
+BO,Bolivia,South America,Salteñas,pastry,high,https://en.wikipedia.org/wiki/National_dish,raisin,Fruit,sweet,0.5,0.0,0.3,0.54,0.24,0.5,0.53
+BO,Bolivia,South America,Salteñas,pastry,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.5,0.0,0.3,0.54,0.24,0.5,0.53
+BA,Bosnia and Herzegovina,Southern Europe,Bosnian pot,casserole,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.3,0.32,0.22,0.66,0.0,0.0,0.45
+BA,Bosnia and Herzegovina,Southern Europe,Bosnian pot,casserole,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.3,0.32,0.22,0.66,0.0,0.0,0.45
+BA,Bosnia and Herzegovina,Southern Europe,Bosnian pot,casserole,high,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,0.3,0.32,0.22,0.66,0.0,0.0,0.45
+BA,Bosnia and Herzegovina,Southern Europe,Bosnian pot,casserole,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.3,0.32,0.22,0.66,0.0,0.0,0.45
+BA,Bosnia and Herzegovina,Southern Europe,Bosnian pot,casserole,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.3,0.32,0.22,0.66,0.0,0.0,0.45
+BA,Bosnia and Herzegovina,Southern Europe,Bosnian pot,casserole,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.3,0.32,0.22,0.66,0.0,0.0,0.45
+BA,Bosnia and Herzegovina,Southern Europe,Bosnian pot,casserole,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.3,0.32,0.22,0.66,0.0,0.0,0.45
+BW,Botswana,Southern Africa,Seswaa,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.4,0.0,0.0,0.32,0.0,0.0,0.0
+BW,Botswana,Southern Africa,Seswaa,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,maize flour,Grain,,0.4,0.0,0.0,0.32,0.0,0.0,0.0
+BW,Botswana,Southern Africa,Seswaa,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.0,0.0,0.0
+BR,Brazil,South America,Feijoada,stew,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.7,0.32,0.3,0.98,0.0,0.0,0.0
+BR,Brazil,South America,Feijoada,stew,high,https://en.wikipedia.org/wiki/National_dish,black beans,Protein,umami,0.7,0.32,0.3,0.98,0.0,0.0,0.0
+BR,Brazil,South America,Feijoada,stew,high,https://en.wikipedia.org/wiki/National_dish,orange,Fruit,"sweet,acidic",0.7,0.32,0.3,0.98,0.0,0.0,0.0
+BR,Brazil,South America,Feijoada,stew,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.7,0.32,0.3,0.98,0.0,0.0,0.0
+BR,Brazil,South America,Feijoada,stew,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.7,0.32,0.3,0.98,0.0,0.0,0.0
+BR,Brazil,South America,Feijoada,stew,high,https://en.wikipedia.org/wiki/National_dish,sausage,Protein,"salt,umami",0.7,0.32,0.3,0.98,0.0,0.0,0.0
+BN,Brunei,South-Eastern Asia,Ambuyat,staple,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+BN,Brunei,South-Eastern Asia,Ambuyat,staple,high,https://en.wikipedia.org/wiki/National_dish,sago starch,Grain,,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+BN,Brunei,South-Eastern Asia,Ambuyat,staple,high,https://en.wikipedia.org/wiki/National_dish,shrimp paste,Seasoning,"salt,umami",0.4,0.0,0.0,0.32,0.0,0.0,0.08
+BN,Brunei,South-Eastern Asia,Ambuyat,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+BG,Bulgaria,Eastern Europe,Shopska salad,salad,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.5,0.64,0.0,0.54,0.24,0.0,0.08
+BG,Bulgaria,Eastern Europe,Shopska salad,salad,high,https://en.wikipedia.org/wiki/National_dish,cucumber,Vegetable,,0.5,0.64,0.0,0.54,0.24,0.0,0.08
+BG,Bulgaria,Eastern Europe,Shopska salad,salad,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.64,0.0,0.54,0.24,0.0,0.08
+BG,Bulgaria,Eastern Europe,Shopska salad,salad,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.5,0.64,0.0,0.54,0.24,0.0,0.08
+BG,Bulgaria,Eastern Europe,Shopska salad,salad,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.5,0.64,0.0,0.54,0.24,0.0,0.08
+BG,Bulgaria,Eastern Europe,Shopska salad,salad,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,0.5,0.64,0.0,0.54,0.24,0.0,0.08
+BF,Burkina Faso,Western Africa,Riz gras,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.32,0.22,0.54,0.24,0.0,0.16
+BF,Burkina Faso,Western Africa,Riz gras,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,bell pepper,Vegetable,sweet,0.5,0.32,0.22,0.54,0.24,0.0,0.16
+BF,Burkina Faso,Western Africa,Riz gras,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.5,0.32,0.22,0.54,0.24,0.0,0.16
+BF,Burkina Faso,Western Africa,Riz gras,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.32,0.22,0.54,0.24,0.0,0.16
+BF,Burkina Faso,Western Africa,Riz gras,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.5,0.32,0.22,0.54,0.24,0.0,0.16
+BF,Burkina Faso,Western Africa,Riz gras,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.32,0.22,0.54,0.24,0.0,0.16
+BF,Burkina Faso,Western Africa,Riz gras,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.5,0.32,0.22,0.54,0.24,0.0,0.16
+BF,Burkina Faso,Western Africa,Riz gras,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.5,0.32,0.22,0.54,0.24,0.0,0.16
+BI,Burundi,Eastern Africa,Boko boko,stew,medium,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.4,0.0,0.22,0.32,0.24,0.0,0.45
+BI,Burundi,Eastern Africa,Boko boko,stew,medium,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.4,0.0,0.22,0.32,0.24,0.0,0.45
+BI,Burundi,Eastern Africa,Boko boko,stew,medium,https://en.wikipedia.org/wiki/National_dish,cinnamon,Seasoning,"sweet,pungent",0.4,0.0,0.22,0.32,0.24,0.0,0.45
+BI,Burundi,Eastern Africa,Boko boko,stew,medium,https://en.wikipedia.org/wiki/National_dish,cracked wheat,Grain,gluten,0.4,0.0,0.22,0.32,0.24,0.0,0.45
+BI,Burundi,Eastern Africa,Boko boko,stew,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.22,0.32,0.24,0.0,0.45
+KH,Cambodia,South-Eastern Asia,Fish amok,stew,high,https://en.wikipedia.org/wiki/National_dish,banana leaves,Vegetable,,0.2,0.0,0.22,0.44,0.24,0.0,0.0
+KH,Cambodia,South-Eastern Asia,Fish amok,stew,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.2,0.0,0.22,0.44,0.24,0.0,0.0
+KH,Cambodia,South-Eastern Asia,Fish amok,stew,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.2,0.0,0.22,0.44,0.24,0.0,0.0
+KH,Cambodia,South-Eastern Asia,Fish amok,stew,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.2,0.0,0.22,0.44,0.24,0.0,0.0
+CM,Cameroon,Middle Africa,Ndolé,stew,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.6,0.0,0.0,0.76,0.24,0.25,0.16
+CM,Cameroon,Middle Africa,Ndolé,stew,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.6,0.0,0.0,0.76,0.24,0.25,0.16
+CM,Cameroon,Middle Africa,Ndolé,stew,high,https://en.wikipedia.org/wiki/National_dish,leafy greens,Vegetable,bitter,0.6,0.0,0.0,0.76,0.24,0.25,0.16
+CM,Cameroon,Middle Africa,Ndolé,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.6,0.0,0.0,0.76,0.24,0.25,0.16
+CM,Cameroon,Middle Africa,Ndolé,stew,high,https://en.wikipedia.org/wiki/National_dish,peanuts,Protein,"fat,umami,allergen:peanut",0.6,0.0,0.0,0.76,0.24,0.25,0.16
+CM,Cameroon,Middle Africa,Ndolé,stew,high,https://en.wikipedia.org/wiki/National_dish,prawn,Protein,umami,0.6,0.0,0.0,0.76,0.24,0.25,0.16
+CM,Cameroon,Middle Africa,Ndolé,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.6,0.0,0.0,0.76,0.24,0.25,0.16
+CA,Canada,Northern America,Poutine,street_food,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.5,0.0,0.0,0.54,0.48,0.0,0.0
+CA,Canada,Northern America,Poutine,street_food,high,https://en.wikipedia.org/wiki/National_dish,cheese curds,Dairy,"umami,milk_protein",0.5,0.0,0.0,0.54,0.48,0.0,0.0
+CA,Canada,Northern America,Poutine,street_food,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.5,0.0,0.0,0.54,0.48,0.0,0.0
+CA,Canada,Northern America,Poutine,street_food,high,https://en.wikipedia.org/wiki/National_dish,stock,Liquid,"umami,salt",0.5,0.0,0.0,0.54,0.48,0.0,0.0
+CA,Canada,Northern America,Poutine,street_food,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.5,0.0,0.0,0.54,0.48,0.0,0.0
+CA,Canada,Northern America,Poutine,street_food,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.5,0.0,0.0,0.54,0.48,0.0,0.0
+CV,Cape Verde,Western Africa,Cachupa,stew,high,https://en.wikipedia.org/wiki/National_dish,corn,Grain,sweet,0.1,0.0,0.22,0.22,0.0,0.0,0.0
+CV,Cape Verde,Western Africa,Cachupa,stew,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.1,0.0,0.22,0.22,0.0,0.0,0.0
 CF,Central African Republic,Middle Africa,Cassava,staple,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TD,Chad,Middle Africa,Boule,staple,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CL,Chile,South America,Empanada,pastry,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CN,China,Eastern Asia,Peking duck,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CO,Colombia,South America,Ajiaco,soup,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KM,Comoros,Eastern Africa,Langouste a la vanille,seafood,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CG,Congo,Middle Africa,Poulet moambe,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CR,Costa Rica,Central America,Casado,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CI,Cote d'Ivoire,Western Africa,Attieke,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-HR,Croatia,Southern Europe,Zagorski strukli,pastry,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CU,Cuba,Caribbean,Ropa vieja,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CY,Cyprus,Western Asia,Souvla,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CZ,Czechia,Eastern Europe,Vepro knedlo zelo,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CD,Democratic Republic of the Congo,Middle Africa,Poulet a la moambe,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-DK,Denmark,Northern Europe,Stegt flaesk,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-DJ,Djibouti,Eastern Africa,Skoudehkaris,rice_dish,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+TD,Chad,Middle Africa,Boule,staple,low,https://en.wikipedia.org/wiki/National_dish,milk,Dairy,milk_protein,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+TD,Chad,Middle Africa,Boule,staple,low,https://en.wikipedia.org/wiki/National_dish,millet,Grain,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+TD,Chad,Middle Africa,Boule,staple,low,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+CL,Chile,South America,Empanada,pastry,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.0,0.3,0.54,0.48,0.5,0.53
+CL,Chile,South America,Empanada,pastry,high,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.5,0.0,0.3,0.54,0.48,0.5,0.53
+CL,Chile,South America,Empanada,pastry,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.5,0.0,0.3,0.54,0.48,0.5,0.53
+CL,Chile,South America,Empanada,pastry,high,https://en.wikipedia.org/wiki/National_dish,olive,Vegetable,"salt,fat,bitter",0.5,0.0,0.3,0.54,0.48,0.5,0.53
+CL,Chile,South America,Empanada,pastry,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.0,0.3,0.54,0.48,0.5,0.53
+CL,Chile,South America,Empanada,pastry,high,https://en.wikipedia.org/wiki/National_dish,raisin,Fruit,sweet,0.5,0.0,0.3,0.54,0.48,0.5,0.53
+CL,Chile,South America,Empanada,pastry,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.5,0.0,0.3,0.54,0.48,0.5,0.53
+CL,Chile,South America,Empanada,pastry,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.5,0.0,0.3,0.54,0.48,0.5,0.53
+CN,China,Eastern Asia,Peking duck,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,cucumber,Vegetable,,0.8,0.0,0.22,0.64,0.0,0.0,0.08
+CN,China,Eastern Asia,Peking duck,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,duck,Protein,umami,0.8,0.0,0.22,0.64,0.0,0.0,0.08
+CN,China,Eastern Asia,Peking duck,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,honey,Sweetener,sweet,0.8,0.0,0.22,0.64,0.0,0.0,0.08
+CN,China,Eastern Asia,Peking duck,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.8,0.0,0.22,0.64,0.0,0.0,0.08
+CN,China,Eastern Asia,Peking duck,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,shallot,Vegetable,pungent,0.8,0.0,0.22,0.64,0.0,0.0,0.08
+CN,China,Eastern Asia,Peking duck,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,soy sauce,Seasoning,"salt,umami,gluten",0.8,0.0,0.22,0.64,0.0,0.0,0.08
+CO,Colombia,South America,Ajiaco,soup,high,https://en.wikipedia.org/wiki/National_dish,avocado,Fruit,fat,0.1,0.0,0.3,0.22,0.48,0.0,0.61
+CO,Colombia,South America,Ajiaco,soup,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.1,0.0,0.3,0.22,0.48,0.0,0.61
+CO,Colombia,South America,Ajiaco,soup,high,https://en.wikipedia.org/wiki/National_dish,cilantro,Seasoning,pungent,0.1,0.0,0.3,0.22,0.48,0.0,0.61
+CO,Colombia,South America,Ajiaco,soup,high,https://en.wikipedia.org/wiki/National_dish,corn,Grain,sweet,0.1,0.0,0.3,0.22,0.48,0.0,0.61
+CO,Colombia,South America,Ajiaco,soup,high,https://en.wikipedia.org/wiki/National_dish,cream,Dairy,"fat,milk_protein",0.1,0.0,0.3,0.22,0.48,0.0,0.61
+CO,Colombia,South America,Ajiaco,soup,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.1,0.0,0.3,0.22,0.48,0.0,0.61
+CO,Colombia,South America,Ajiaco,soup,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.3,0.22,0.48,0.0,0.61
+CO,Colombia,South America,Ajiaco,soup,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.1,0.0,0.3,0.22,0.48,0.0,0.61
+KM,Comoros,Eastern Africa,Langouste a la vanille,seafood,low,https://en.wikipedia.org/wiki/National_dish,cream,Dairy,"fat,milk_protein",0.4,0.0,0.22,0.32,0.24,0.0,0.0
+KM,Comoros,Eastern Africa,Langouste a la vanille,seafood,low,https://en.wikipedia.org/wiki/National_dish,lobster,Protein,umami,0.4,0.0,0.22,0.32,0.24,0.0,0.0
+KM,Comoros,Eastern Africa,Langouste a la vanille,seafood,low,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.22,0.32,0.24,0.0,0.0
+KM,Comoros,Eastern Africa,Langouste a la vanille,seafood,low,https://en.wikipedia.org/wiki/National_dish,vanilla,Seasoning,sweet,0.4,0.0,0.22,0.32,0.24,0.0,0.0
+CG,Congo,Middle Africa,Poulet moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CG,Congo,Middle Africa,Poulet moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CG,Congo,Middle Africa,Poulet moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CG,Congo,Middle Africa,Poulet moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,palm oil,Fat,fat,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CG,Congo,Middle Africa,Poulet moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CR,Costa Rica,Central America,Casado,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.2,0.0,0.22,0.44,0.0,0.0,0.0
+CR,Costa Rica,Central America,Casado,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,black beans,Protein,umami,0.2,0.0,0.22,0.44,0.0,0.0,0.0
+CR,Costa Rica,Central America,Casado,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,plantain,Vegetable,sweet,0.2,0.0,0.22,0.44,0.0,0.0,0.0
+CR,Costa Rica,Central America,Casado,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.2,0.0,0.22,0.44,0.0,0.0,0.0
+CI,Cote d'Ivoire,Western Africa,Attiéké,staple,high,https://en.wikipedia.org/wiki/National_dish,cassava,Vegetable,,0.0,0.0,0.0,0.0,0.24,0.0,0.0
+CI,Cote d'Ivoire,Western Africa,Attiéké,staple,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.0,0.0,0.0,0.0,0.24,0.0,0.0
+HR,Croatia,Southern Europe,Zagorski štrukli,pastry,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.8,0.0,0.0,0.64,0.24,0.0,0.0
+HR,Croatia,Southern Europe,Zagorski štrukli,pastry,high,https://en.wikipedia.org/wiki/National_dish,cream,Dairy,"fat,milk_protein",0.8,0.0,0.0,0.64,0.24,0.0,0.0
+HR,Croatia,Southern Europe,Zagorski štrukli,pastry,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.8,0.0,0.0,0.64,0.24,0.0,0.0
+HR,Croatia,Southern Europe,Zagorski štrukli,pastry,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.8,0.0,0.0,0.64,0.24,0.0,0.0
+CU,Cuba,Caribbean,Ropa vieja,stew,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.32,0.22,0.54,0.0,0.0,0.16
+CU,Cuba,Caribbean,Ropa vieja,stew,high,https://en.wikipedia.org/wiki/National_dish,bell pepper,Vegetable,sweet,0.5,0.32,0.22,0.54,0.0,0.0,0.16
+CU,Cuba,Caribbean,Ropa vieja,stew,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.5,0.32,0.22,0.54,0.0,0.0,0.16
+CU,Cuba,Caribbean,Ropa vieja,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.32,0.22,0.54,0.0,0.0,0.16
+CU,Cuba,Caribbean,Ropa vieja,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.32,0.22,0.54,0.0,0.0,0.16
+CU,Cuba,Caribbean,Ropa vieja,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.5,0.32,0.22,0.54,0.0,0.0,0.16
+CY,Cyprus,Western Asia,Souvla,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.4,0.0,0.0,0.32,0.0,0.25,0.45
+CY,Cyprus,Western Asia,Souvla,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,oregano,Seasoning,"bitter,pungent",0.4,0.0,0.0,0.32,0.0,0.25,0.45
+CY,Cyprus,Western Asia,Souvla,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.0,0.25,0.45
+CZ,Czechia,Eastern Europe,Vepřo knedlo zelo,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.4,0.32,0.0,0.32,0.0,0.0,0.0
+CZ,Czechia,Eastern Europe,Vepřo knedlo zelo,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,0.4,0.32,0.0,0.32,0.0,0.0,0.0
+CZ,Czechia,Eastern Europe,Vepřo knedlo zelo,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.4,0.32,0.0,0.32,0.0,0.0,0.0
+CZ,Czechia,Eastern Europe,Vepřo knedlo zelo,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,sauerkraut,Vegetable,"acidic,salt",0.4,0.32,0.0,0.32,0.0,0.0,0.0
+CD,Democratic Republic of the Congo,Middle Africa,Poulet a la moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,cassava,Vegetable,,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CD,Democratic Republic of the Congo,Middle Africa,Poulet a la moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CD,Democratic Republic of the Congo,Middle Africa,Poulet a la moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CD,Democratic Republic of the Congo,Middle Africa,Poulet a la moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+CD,Democratic Republic of the Congo,Middle Africa,Poulet a la moambe,stew,high,https://en.wikipedia.org/wiki/National_dish,palm oil,Fat,fat,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+DK,Denmark,Northern Europe,Stegt flæsk,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+DK,Denmark,Northern Europe,Stegt flæsk,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+DK,Denmark,Northern Europe,Stegt flæsk,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+DJ,Djibouti,Eastern Africa,Skoudehkaris,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,coriander seed,Seasoning,pungent,0.1,0.0,0.0,0.22,0.0,0.25,0.98
+DJ,Djibouti,Eastern Africa,Skoudehkaris,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.1,0.0,0.0,0.22,0.0,0.25,0.98
+DJ,Djibouti,Eastern Africa,Skoudehkaris,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.1,0.0,0.0,0.22,0.0,0.25,0.98
+DJ,Djibouti,Eastern Africa,Skoudehkaris,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.0,0.25,0.98
+DJ,Djibouti,Eastern Africa,Skoudehkaris,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.1,0.0,0.0,0.22,0.0,0.25,0.98
 DM,Dominica,Caribbean,Mountain chicken,stew,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-DO,Dominican Republic,Caribbean,La bandera,rice_dish,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-EC,Ecuador,South America,Encebollado,soup,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-EG,Egypt,Northern Africa,Ful medames,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SV,El Salvador,Central America,Pupusa,street_food,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GQ,Equatorial Guinea,Middle Africa,Succotash,stew,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ER,Eritrea,Eastern Africa,Zigni,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-EE,Estonia,Northern Europe,Kama,breakfast,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SZ,Eswatini,Southern Africa,Shisa nyama,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ET,Ethiopia,Eastern Africa,Doro wat,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-FJ,Fiji,Melanesia,Kokoda,seafood,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-FI,Finland,Northern Europe,Ruisleipa,bread,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-FR,France,Western Europe,Escargot,snack,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GA,Gabon,Middle Africa,Poulet nyembwe,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GM,Gambia,Western Africa,Domoda,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GE,Georgia,Western Asia,Khachapuri,bread,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-DE,Germany,Western Europe,Schweinshaxe,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GH,Ghana,Western Africa,Fufu,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GR,Greece,Southern Europe,Horiatiki,salad,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GD,Grenada,Caribbean,Oil down,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GT,Guatemala,Central America,Pepian,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GN,Guinea,Western Africa,Poulet yassa,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GW,Guinea-Bissau,Western Africa,Caldo de mancarra,soup,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.6,0.32,0.22,0.76,0.24,0.0,0.16
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.6,0.32,0.22,0.76,0.24,0.0,0.16
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,kidney beans,Protein,umami,0.6,0.32,0.22,0.76,0.24,0.0,0.16
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.6,0.32,0.22,0.76,0.24,0.0,0.16
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,plantain,Vegetable,sweet,0.6,0.32,0.22,0.76,0.24,0.0,0.16
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.6,0.32,0.22,0.76,0.24,0.0,0.16
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.6,0.32,0.22,0.76,0.24,0.0,0.16
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.6,0.32,0.22,0.76,0.24,0.0,0.16
+DO,Dominican Republic,Caribbean,La bandera,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.6,0.32,0.22,0.76,0.24,0.0,0.16
+EC,Ecuador,South America,Encebollado,soup,high,https://en.wikipedia.org/wiki/National_dish,cassava,Vegetable,,0.2,0.64,0.0,0.44,0.0,0.0,0.53
+EC,Ecuador,South America,Encebollado,soup,high,https://en.wikipedia.org/wiki/National_dish,cilantro,Seasoning,pungent,0.2,0.64,0.0,0.44,0.0,0.0,0.53
+EC,Ecuador,South America,Encebollado,soup,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.2,0.64,0.0,0.44,0.0,0.0,0.53
+EC,Ecuador,South America,Encebollado,soup,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.64,0.0,0.44,0.0,0.0,0.53
+EC,Ecuador,South America,Encebollado,soup,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.2,0.64,0.0,0.44,0.0,0.0,0.53
+EC,Ecuador,South America,Encebollado,soup,high,https://en.wikipedia.org/wiki/National_dish,tuna,Protein,umami,0.2,0.64,0.0,0.44,0.0,0.0,0.53
+EG,Egypt,Northern Africa,Ful medames,staple,high,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.5,0.32,0.0,0.54,0.24,0.25,0.53
+EG,Egypt,Northern Africa,Ful medames,staple,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.5,0.32,0.0,0.54,0.24,0.25,0.53
+EG,Egypt,Northern Africa,Ful medames,staple,high,https://en.wikipedia.org/wiki/National_dish,fava beans,Protein,umami,0.5,0.32,0.0,0.54,0.24,0.25,0.53
+EG,Egypt,Northern Africa,Ful medames,staple,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.5,0.32,0.0,0.54,0.24,0.25,0.53
+EG,Egypt,Northern Africa,Ful medames,staple,high,https://en.wikipedia.org/wiki/National_dish,lemon,Acid,acidic,0.5,0.32,0.0,0.54,0.24,0.25,0.53
+EG,Egypt,Northern Africa,Ful medames,staple,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.5,0.32,0.0,0.54,0.24,0.25,0.53
+EG,Egypt,Northern Africa,Ful medames,staple,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.5,0.32,0.0,0.54,0.24,0.25,0.53
+EG,Egypt,Northern Africa,Ful medames,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.32,0.0,0.54,0.24,0.25,0.53
+SV,El Salvador,Central America,Pupusa,street_food,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.4,0.0,0.0,0.32,0.0,0.0,0.0
+SV,El Salvador,Central America,Pupusa,street_food,high,https://en.wikipedia.org/wiki/National_dish,maize flour,Grain,,0.4,0.0,0.0,0.32,0.0,0.0,0.0
+GQ,Equatorial Guinea,Middle Africa,Succotash,stew,low,https://en.wikipedia.org/wiki/National_dish,corn,Grain,sweet,0.4,0.32,0.22,0.32,0.0,0.0,0.08
+GQ,Equatorial Guinea,Middle Africa,Succotash,stew,low,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.32,0.22,0.32,0.0,0.0,0.08
+GQ,Equatorial Guinea,Middle Africa,Succotash,stew,low,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.32,0.22,0.32,0.0,0.0,0.08
+GQ,Equatorial Guinea,Middle Africa,Succotash,stew,low,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.4,0.32,0.22,0.32,0.0,0.0,0.08
+ER,Eritrea,Eastern Africa,Zigni,stew,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.4,0.0,0.0,0.32,0.24,0.0,0.61
+ER,Eritrea,Eastern Africa,Zigni,stew,high,https://en.wikipedia.org/wiki/National_dish,berbere,Seasoning,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.61
+ER,Eritrea,Eastern Africa,Zigni,stew,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.61
+ER,Eritrea,Eastern Africa,Zigni,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.61
+ER,Eritrea,Eastern Africa,Zigni,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.24,0.0,0.61
+ER,Eritrea,Eastern Africa,Zigni,stew,high,https://en.wikipedia.org/wiki/National_dish,teff,Grain,,0.4,0.0,0.0,0.32,0.24,0.0,0.61
+ER,Eritrea,Eastern Africa,Zigni,stew,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.0,0.0,0.32,0.24,0.0,0.61
+EE,Estonia,Northern Europe,Kama,breakfast,medium,https://en.wikipedia.org/wiki/National_dish,barley,Grain,gluten,0.0,0.32,0.22,0.0,0.0,0.25,0.0
+EE,Estonia,Northern Europe,Kama,breakfast,medium,https://en.wikipedia.org/wiki/National_dish,buttermilk,Dairy,"acidic,milk_protein",0.0,0.32,0.22,0.0,0.0,0.25,0.0
+EE,Estonia,Northern Europe,Kama,breakfast,medium,https://en.wikipedia.org/wiki/National_dish,rye flour,Grain,"gluten,bitter",0.0,0.32,0.22,0.0,0.0,0.25,0.0
+EE,Estonia,Northern Europe,Kama,breakfast,medium,https://en.wikipedia.org/wiki/National_dish,sugar,Sweetener,sweet,0.0,0.32,0.22,0.0,0.0,0.25,0.0
+SZ,Eswatini,Southern Africa,Shisa nyama,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+SZ,Eswatini,Southern Africa,Shisa nyama,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+SZ,Eswatini,Southern Africa,Shisa nyama,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+ET,Ethiopia,Eastern Africa,Doro wat,stew,high,https://en.wikipedia.org/wiki/National_dish,berbere,Seasoning,pungent,0.5,0.0,0.0,0.54,0.24,0.0,0.61
+ET,Ethiopia,Eastern Africa,Doro wat,stew,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.5,0.0,0.0,0.54,0.24,0.0,0.61
+ET,Ethiopia,Eastern Africa,Doro wat,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.5,0.0,0.0,0.54,0.24,0.0,0.61
+ET,Ethiopia,Eastern Africa,Doro wat,stew,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.5,0.0,0.0,0.54,0.24,0.0,0.61
+ET,Ethiopia,Eastern Africa,Doro wat,stew,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.5,0.0,0.0,0.54,0.24,0.0,0.61
+ET,Ethiopia,Eastern Africa,Doro wat,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.0,0.0,0.54,0.24,0.0,0.61
+ET,Ethiopia,Eastern Africa,Doro wat,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.0,0.0,0.54,0.24,0.0,0.61
+ET,Ethiopia,Eastern Africa,Doro wat,stew,high,https://en.wikipedia.org/wiki/National_dish,teff,Grain,,0.5,0.0,0.0,0.54,0.24,0.0,0.61
+FJ,Fiji,Melanesia,Kokoda,seafood,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.2,0.64,0.22,0.44,0.24,0.0,0.16
+FJ,Fiji,Melanesia,Kokoda,seafood,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.2,0.64,0.22,0.44,0.24,0.0,0.16
+FJ,Fiji,Melanesia,Kokoda,seafood,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.2,0.64,0.22,0.44,0.24,0.0,0.16
+FJ,Fiji,Melanesia,Kokoda,seafood,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.2,0.64,0.22,0.44,0.24,0.0,0.16
+FJ,Fiji,Melanesia,Kokoda,seafood,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.64,0.22,0.44,0.24,0.0,0.16
+FJ,Fiji,Melanesia,Kokoda,seafood,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.2,0.64,0.22,0.44,0.24,0.0,0.16
+FI,Finland,Northern Europe,Ruisleipä,bread,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+FR,France,Western Europe,Escargot,snack,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.4,0.0,0.0,0.32,0.24,0.0,0.08
+FR,France,Western Europe,Escargot,snack,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+FR,France,Western Europe,Escargot,snack,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+FR,France,Western Europe,Escargot,snack,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+FR,France,Western Europe,Escargot,snack,high,https://en.wikipedia.org/wiki/National_dish,snail,Protein,umami,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+GA,Gabon,Middle Africa,Poulet nyembwe,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+GA,Gabon,Middle Africa,Poulet nyembwe,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+GA,Gabon,Middle Africa,Poulet nyembwe,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+GA,Gabon,Middle Africa,Poulet nyembwe,stew,high,https://en.wikipedia.org/wiki/National_dish,palm oil,Fat,fat,0.1,0.0,0.0,0.22,0.24,0.0,0.16
+GM,Gambia,Western Africa,Domoda,stew,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.3,0.32,0.0,0.66,0.48,0.0,0.16
+GM,Gambia,Western Africa,Domoda,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.3,0.32,0.0,0.66,0.48,0.0,0.16
+GM,Gambia,Western Africa,Domoda,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.32,0.0,0.66,0.48,0.0,0.16
+GM,Gambia,Western Africa,Domoda,stew,high,https://en.wikipedia.org/wiki/National_dish,peanuts,Protein,"fat,umami,allergen:peanut",0.3,0.32,0.0,0.66,0.48,0.0,0.16
+GM,Gambia,Western Africa,Domoda,stew,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.3,0.32,0.0,0.66,0.48,0.0,0.16
+GM,Gambia,Western Africa,Domoda,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.3,0.32,0.0,0.66,0.48,0.0,0.16
+GM,Gambia,Western Africa,Domoda,stew,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.3,0.32,0.0,0.66,0.48,0.0,0.16
+GE,Georgia,Western Asia,Khachapuri,bread,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.5,0.0,0.0,0.54,0.24,0.0,0.0
+GE,Georgia,Western Asia,Khachapuri,bread,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.5,0.0,0.0,0.54,0.24,0.0,0.0
+GE,Georgia,Western Asia,Khachapuri,bread,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.5,0.0,0.0,0.54,0.24,0.0,0.0
+DE,Germany,Western Europe,Schweinshaxe,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,beer,Liquid,"bitter,acidic",0.1,0.32,0.0,0.22,0.0,0.25,0.45
+DE,Germany,Western Europe,Schweinshaxe,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,caraway seed,Seasoning,pungent,0.1,0.32,0.0,0.22,0.0,0.25,0.45
+DE,Germany,Western Europe,Schweinshaxe,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.1,0.32,0.0,0.22,0.0,0.25,0.45
+GH,Ghana,Western Africa,Fufu,staple,high,https://en.wikipedia.org/wiki/National_dish,cassava,Vegetable,,0.0,0.0,0.22,0.0,0.0,0.0,0.0
+GH,Ghana,Western Africa,Fufu,staple,high,https://en.wikipedia.org/wiki/National_dish,plantain,Vegetable,sweet,0.0,0.0,0.22,0.0,0.0,0.0,0.0
+GH,Ghana,Western Africa,Fufu,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.0,0.0,0.22,0.0,0.0,0.0,0.0
+GR,Greece,Southern Europe,Horiatiki,salad,high,https://en.wikipedia.org/wiki/National_dish,cucumber,Vegetable,,1.0,0.32,0.0,0.74,0.48,0.5,0.53
+GR,Greece,Southern Europe,Horiatiki,salad,high,https://en.wikipedia.org/wiki/National_dish,feta cheese,Dairy,"salt,umami,milk_protein",1.0,0.32,0.0,0.74,0.48,0.5,0.53
+GR,Greece,Southern Europe,Horiatiki,salad,high,https://en.wikipedia.org/wiki/National_dish,olive,Vegetable,"salt,fat,bitter",1.0,0.32,0.0,0.74,0.48,0.5,0.53
+GR,Greece,Southern Europe,Horiatiki,salad,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,1.0,0.32,0.0,0.74,0.48,0.5,0.53
+GR,Greece,Southern Europe,Horiatiki,salad,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,1.0,0.32,0.0,0.74,0.48,0.5,0.53
+GR,Greece,Southern Europe,Horiatiki,salad,high,https://en.wikipedia.org/wiki/National_dish,oregano,Seasoning,"bitter,pungent",1.0,0.32,0.0,0.74,0.48,0.5,0.53
+GR,Greece,Southern Europe,Horiatiki,salad,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,1.0,0.32,0.0,0.74,0.48,0.5,0.53
+GR,Greece,Southern Europe,Horiatiki,salad,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",1.0,0.32,0.0,0.74,0.48,0.5,0.53
+GD,Grenada,Caribbean,Oil down,stew,high,https://en.wikipedia.org/wiki/National_dish,breadfruit,Vegetable,,0.1,0.0,0.22,0.22,0.24,0.25,0.53
+GD,Grenada,Caribbean,Oil down,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.1,0.0,0.22,0.22,0.24,0.25,0.53
+GD,Grenada,Caribbean,Oil down,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.1,0.0,0.22,0.22,0.24,0.25,0.53
+GD,Grenada,Caribbean,Oil down,stew,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.1,0.0,0.22,0.22,0.24,0.25,0.53
+GD,Grenada,Caribbean,Oil down,stew,high,https://en.wikipedia.org/wiki/National_dish,taro,Vegetable,,0.1,0.0,0.22,0.22,0.24,0.25,0.53
+GD,Grenada,Caribbean,Oil down,stew,high,https://en.wikipedia.org/wiki/National_dish,turmeric,Seasoning,"bitter,pungent",0.1,0.0,0.22,0.22,0.24,0.25,0.53
+GT,Guatemala,Central America,Pepián,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.2,0.32,0.0,0.44,0.0,0.0,0.08
+GT,Guatemala,Central America,Pepián,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.2,0.32,0.0,0.44,0.0,0.0,0.08
+GT,Guatemala,Central America,Pepián,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.2,0.32,0.0,0.44,0.0,0.0,0.08
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,lemon,Acid,acidic,0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,mustard,Seasoning,"acidic,pungent",0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GN,Guinea,Western Africa,Poulet yassa,stew,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.64,0.0,0.32,0.24,0.0,1.0
+GW,Guinea-Bissau,Western Africa,Caldo de mancarra,soup,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.3,0.32,0.0,0.66,0.24,0.0,0.08
+GW,Guinea-Bissau,Western Africa,Caldo de mancarra,soup,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.32,0.0,0.66,0.24,0.0,0.08
+GW,Guinea-Bissau,Western Africa,Caldo de mancarra,soup,high,https://en.wikipedia.org/wiki/National_dish,peanuts,Protein,"fat,umami,allergen:peanut",0.3,0.32,0.0,0.66,0.24,0.0,0.08
+GW,Guinea-Bissau,Western Africa,Caldo de mancarra,soup,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.3,0.32,0.0,0.66,0.24,0.0,0.08
+GW,Guinea-Bissau,Western Africa,Caldo de mancarra,soup,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.3,0.32,0.0,0.66,0.24,0.0,0.08
 GY,Guyana,South America,Pepperpot,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
 HT,Haiti,Caribbean,Griot,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-HN,Honduras,Central America,Baleada,street_food,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-HU,Hungary,Eastern Europe,Goulash,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-IS,Iceland,Northern Europe,Roast lamb,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-IN,India,Southern Asia,Khichdi,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-IR,Iran,Southern Asia,Abgoosht,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+HN,Honduras,Central America,Baleada,street_food,high,https://en.wikipedia.org/wiki/National_dish,black beans,Protein,umami,0.6,0.0,0.0,0.76,0.0,0.0,0.0
+HN,Honduras,Central America,Baleada,street_food,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.6,0.0,0.0,0.76,0.0,0.0,0.0
+HN,Honduras,Central America,Baleada,street_food,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.6,0.0,0.0,0.76,0.0,0.0,0.0
+HN,Honduras,Central America,Baleada,street_food,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.6,0.0,0.0,0.76,0.0,0.0,0.0
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.32,0.44,0.54,0.24,0.0,0.98
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,caraway seed,Seasoning,pungent,0.5,0.32,0.44,0.54,0.24,0.0,0.98
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.5,0.32,0.44,0.54,0.24,0.0,0.98
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,lard,Fat,fat,0.5,0.32,0.44,0.54,0.24,0.0,0.98
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.32,0.44,0.54,0.24,0.0,0.98
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,paprika,Seasoning,"sweet,pungent",0.5,0.32,0.44,0.54,0.24,0.0,0.98
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.5,0.32,0.44,0.54,0.24,0.0,0.98
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.32,0.44,0.54,0.24,0.0,0.98
+HU,Hungary,Eastern Europe,Goulash,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.5,0.32,0.44,0.54,0.24,0.0,0.98
+IS,Iceland,Northern Europe,Roast lamb,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.4,0.0,0.0,0.32,0.24,0.25,0.0
+IS,Iceland,Northern Europe,Roast lamb,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.4,0.0,0.0,0.32,0.24,0.25,0.0
+IS,Iceland,Northern Europe,Roast lamb,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,rosemary,Seasoning,bitter,0.4,0.0,0.0,0.32,0.24,0.25,0.0
+IS,Iceland,Northern Europe,Roast lamb,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.24,0.25,0.0
+IN,India,Southern Asia,Khichdi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,ghee,Dairy,"fat,milk_protein",0.1,0.0,0.0,0.22,0.24,0.0,0.0
+IN,India,Southern Asia,Khichdi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,lentils,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.0
+IN,India,Southern Asia,Khichdi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.1,0.0,0.0,0.22,0.24,0.0,0.0
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.9,0.0,0.0,0.86,0.24,0.0,0.24
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.9,0.0,0.0,0.86,0.24,0.0,0.24
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.9,0.0,0.0,0.86,0.24,0.0,0.24
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.9,0.0,0.0,0.86,0.24,0.0,0.24
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.9,0.0,0.0,0.86,0.24,0.0,0.24
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.9,0.0,0.0,0.86,0.24,0.0,0.24
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,shallot,Vegetable,pungent,0.9,0.0,0.0,0.86,0.24,0.0,0.24
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,soy sauce,Seasoning,"salt,umami,gluten",0.9,0.0,0.0,0.86,0.24,0.0,0.24
+ID,Indonesia,South-Eastern Asia,Nasi goreng,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.9,0.0,0.0,0.86,0.24,0.0,0.24
+IR,Iran,Southern Asia,Abgoosht,stew,high,https://en.wikipedia.org/wiki/National_dish,chickpeas,Protein,umami,0.4,0.32,0.0,0.88,0.0,0.25,0.53
+IR,Iran,Southern Asia,Abgoosht,stew,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.4,0.32,0.0,0.88,0.0,0.25,0.53
+IR,Iran,Southern Asia,Abgoosht,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.32,0.0,0.88,0.0,0.25,0.53
+IR,Iran,Southern Asia,Abgoosht,stew,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.4,0.32,0.0,0.88,0.0,0.25,0.53
+IR,Iran,Southern Asia,Abgoosht,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.4,0.32,0.0,0.88,0.0,0.25,0.53
+IR,Iran,Southern Asia,Abgoosht,stew,high,https://en.wikipedia.org/wiki/National_dish,turmeric,Seasoning,"bitter,pungent",0.4,0.32,0.0,0.88,0.0,0.25,0.53
+IR,Iran,Southern Asia,Abgoosht,stew,high,https://en.wikipedia.org/wiki/National_dish,white beans,Protein,umami,0.4,0.32,0.0,0.88,0.0,0.25,0.53
 IQ,Iraq,Western Asia,Masgouf,seafood,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-IE,Ireland,Northern Europe,Soda bread,bread,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-IL,Israel,Western Asia,Falafel,street_food,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-IT,Italy,Southern Europe,Pizza margherita,bread,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-JM,Jamaica,Caribbean,Ackee and saltfish,breakfast,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-JP,Japan,Eastern Asia,Sushi,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-JO,Jordan,Western Asia,Mansaf,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KZ,Kazakhstan,Central Asia,Beshbarmak,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KE,Kenya,Eastern Africa,Ugali,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KI,Kiribati,Micronesia,Palusami,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KW,Kuwait,Western Asia,Machboos,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KG,Kyrgyzstan,Central Asia,Beshbarmak,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LA,Laos,South-Eastern Asia,Larb,salad,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LV,Latvia,Northern Europe,Rye bread,bread,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LB,Lebanon,Western Asia,Kibbeh,dumpling,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LS,Lesotho,Southern Africa,Papa,staple,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+IE,Ireland,Northern Europe,Soda bread,bread,high,https://en.wikipedia.org/wiki/National_dish,buttermilk,Dairy,"acidic,milk_protein",0.3,0.32,0.0,0.1,0.0,0.0,0.0
+IE,Ireland,Northern Europe,Soda bread,bread,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.32,0.0,0.1,0.0,0.0,0.0
+IE,Ireland,Northern Europe,Soda bread,bread,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.3,0.32,0.0,0.1,0.0,0.0,0.0
+IL,Israel,Western Asia,Falafel,street_food,high,https://en.wikipedia.org/wiki/National_dish,chickpeas,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.25,1.0
+IL,Israel,Western Asia,Falafel,street_food,high,https://en.wikipedia.org/wiki/National_dish,cilantro,Seasoning,pungent,0.1,0.0,0.0,0.22,0.24,0.25,1.0
+IL,Israel,Western Asia,Falafel,street_food,high,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.1,0.0,0.0,0.22,0.24,0.25,1.0
+IL,Israel,Western Asia,Falafel,street_food,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.25,1.0
+IL,Israel,Western Asia,Falafel,street_food,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.25,1.0
+IL,Israel,Western Asia,Falafel,street_food,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.1,0.0,0.0,0.22,0.24,0.25,1.0
+IL,Israel,Western Asia,Falafel,street_food,high,https://en.wikipedia.org/wiki/National_dish,pita bread,Grain,gluten,0.1,0.0,0.0,0.22,0.24,0.25,1.0
+IL,Israel,Western Asia,Falafel,street_food,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.1,0.0,0.0,0.22,0.24,0.25,1.0
+IT,Italy,Southern Europe,Pizza margherita,bread,high,https://en.wikipedia.org/wiki/National_dish,basil,Seasoning,,0.5,0.32,0.0,0.54,0.24,0.0,0.0
+IT,Italy,Southern Europe,Pizza margherita,bread,high,https://en.wikipedia.org/wiki/National_dish,mozzarella,Dairy,"umami,milk_protein",0.5,0.32,0.0,0.54,0.24,0.0,0.0
+IT,Italy,Southern Europe,Pizza margherita,bread,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.5,0.32,0.0,0.54,0.24,0.0,0.0
+IT,Italy,Southern Europe,Pizza margherita,bread,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.32,0.0,0.54,0.24,0.0,0.0
+IT,Italy,Southern Europe,Pizza margherita,bread,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.5,0.32,0.0,0.54,0.24,0.0,0.0
+IT,Italy,Southern Europe,Pizza margherita,bread,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.5,0.32,0.0,0.54,0.24,0.0,0.0
+JM,Jamaica,Caribbean,Ackee and saltfish,breakfast,high,https://en.wikipedia.org/wiki/National_dish,ackee,Fruit,fat,0.8,0.32,0.08,0.64,0.24,0.0,0.16
+JM,Jamaica,Caribbean,Ackee and saltfish,breakfast,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.8,0.32,0.08,0.64,0.24,0.0,0.16
+JM,Jamaica,Caribbean,Ackee and saltfish,breakfast,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.8,0.32,0.08,0.64,0.24,0.0,0.16
+JM,Jamaica,Caribbean,Ackee and saltfish,breakfast,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.8,0.32,0.08,0.64,0.24,0.0,0.16
+JM,Jamaica,Caribbean,Ackee and saltfish,breakfast,high,https://en.wikipedia.org/wiki/National_dish,salted cod,Protein,"salt,umami",0.8,0.32,0.08,0.64,0.24,0.0,0.16
+JM,Jamaica,Caribbean,Ackee and saltfish,breakfast,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.8,0.32,0.08,0.64,0.24,0.0,0.16
+JP,Japan,Eastern Asia,Sushi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,1.0,0.32,0.22,0.96,0.0,0.0,0.0
+JP,Japan,Eastern Asia,Sushi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,1.0,0.32,0.22,0.96,0.0,0.0,0.0
+JP,Japan,Eastern Asia,Sushi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,1.0,0.32,0.22,0.96,0.0,0.0,0.0
+JP,Japan,Eastern Asia,Sushi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,seaweed,Vegetable,"umami,salt",1.0,0.32,0.22,0.96,0.0,0.0,0.0
+JP,Japan,Eastern Asia,Sushi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,soy sauce,Seasoning,"salt,umami,gluten",1.0,0.32,0.22,0.96,0.0,0.0,0.0
+JP,Japan,Eastern Asia,Sushi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,sugar,Sweetener,sweet,1.0,0.32,0.22,0.96,0.0,0.0,0.0
+JP,Japan,Eastern Asia,Sushi,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,1.0,0.32,0.22,0.96,0.0,0.0,0.0
+JO,Jordan,Western Asia,Mansaf,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,almond,Protein,"fat,allergen:tree_nut",0.4,0.32,0.0,0.32,0.48,0.0,0.0
+JO,Jordan,Western Asia,Mansaf,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.4,0.32,0.0,0.32,0.48,0.0,0.0
+JO,Jordan,Western Asia,Mansaf,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,ghee,Dairy,"fat,milk_protein",0.4,0.32,0.0,0.32,0.48,0.0,0.0
+JO,Jordan,Western Asia,Mansaf,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.4,0.32,0.0,0.32,0.48,0.0,0.0
+JO,Jordan,Western Asia,Mansaf,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.4,0.32,0.0,0.32,0.48,0.0,0.0
+JO,Jordan,Western Asia,Mansaf,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.32,0.0,0.32,0.48,0.0,0.0
+JO,Jordan,Western Asia,Mansaf,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,yogurt,Dairy,"acidic,milk_protein",0.4,0.32,0.0,0.32,0.48,0.0,0.0
+KZ,Kazakhstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KZ,Kazakhstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,noodles,Grain,gluten,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KZ,Kazakhstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KZ,Kazakhstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KZ,Kazakhstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KE,Kenya,Eastern Africa,Ugali,staple,high,https://en.wikipedia.org/wiki/National_dish,maize flour,Grain,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+KE,Kenya,Eastern Africa,Ugali,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+KE,Kenya,Eastern Africa,Ugali,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+KI,Kiribati,Micronesia,Palusami,casserole,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.4,0.0,0.22,0.32,0.24,0.0,0.08
+KI,Kiribati,Micronesia,Palusami,casserole,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.4,0.0,0.22,0.32,0.24,0.0,0.08
+KI,Kiribati,Micronesia,Palusami,casserole,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.22,0.32,0.24,0.0,0.08
+KI,Kiribati,Micronesia,Palusami,casserole,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.22,0.32,0.24,0.0,0.08
+KI,Kiribati,Micronesia,Palusami,casserole,high,https://en.wikipedia.org/wiki/National_dish,taro leaves,Vegetable,,0.4,0.0,0.22,0.32,0.24,0.0,0.08
+KW,Kuwait,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cardamom,Seasoning,pungent,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+KW,Kuwait,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cinnamon,Seasoning,"sweet,pungent",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+KW,Kuwait,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cloves,Seasoning,"pungent,bitter",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+KW,Kuwait,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+KW,Kuwait,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+KW,Kuwait,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+KW,Kuwait,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+KG,Kyrgyzstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KG,Kyrgyzstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,noodles,Grain,gluten,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KG,Kyrgyzstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KG,Kyrgyzstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+KG,Kyrgyzstan,Central Asia,Beshbarmak,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.4,0.0,0.0,0.32,0.0,0.0,0.08
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,chili powder,Seasoning,pungent,0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,cilantro,Seasoning,pungent,0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,fish sauce,Seasoning,"salt,umami",0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,mint,Seasoning,,0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LA,Laos,South-Eastern Asia,Larb,salad,high,https://en.wikipedia.org/wiki/National_dish,shallot,Vegetable,pungent,0.8,0.32,0.0,0.64,0.0,0.0,0.98
+LV,Latvia,Northern Europe,Rye bread,bread,medium,https://en.wikipedia.org/wiki/National_dish,caraway seed,Seasoning,pungent,0.3,0.0,0.0,0.1,0.0,0.25,0.45
+LV,Latvia,Northern Europe,Rye bread,bread,medium,https://en.wikipedia.org/wiki/National_dish,rye flour,Grain,"gluten,bitter",0.3,0.0,0.0,0.1,0.0,0.25,0.45
+LV,Latvia,Northern Europe,Rye bread,bread,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.25,0.45
+LV,Latvia,Northern Europe,Rye bread,bread,medium,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.3,0.0,0.0,0.1,0.0,0.25,0.45
+LB,Lebanon,Western Asia,Kibbeh,dumpling,high,https://en.wikipedia.org/wiki/National_dish,bulgur,Grain,gluten,0.1,0.0,0.0,0.22,0.24,0.0,0.08
+LB,Lebanon,Western Asia,Kibbeh,dumpling,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.08
+LB,Lebanon,Western Asia,Kibbeh,dumpling,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.1,0.0,0.0,0.22,0.24,0.0,0.08
+LB,Lebanon,Western Asia,Kibbeh,dumpling,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.08
+LS,Lesotho,Southern Africa,Papa,staple,medium,https://en.wikipedia.org/wiki/National_dish,maize flour,Grain,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+LS,Lesotho,Southern Africa,Papa,staple,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+LS,Lesotho,Southern Africa,Papa,staple,medium,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
 LR,Liberia,Western Africa,Dumboy,staple,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LY,Libya,Northern Africa,Couscous,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LI,Liechtenstein,Western Europe,Kasknopfle,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LT,Lithuania,Northern Europe,Bigos,stew,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LU,Luxembourg,Western Europe,Judd mat Gaardebounen,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MG,Madagascar,Eastern Africa,Romazava,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MW,Malawi,Eastern Africa,Nsima,staple,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
-MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MV,Maldives,Southern Asia,Mas huni,breakfast,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ML,Mali,Western Africa,Tiguadege na,stew,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MT,Malta,Southern Europe,Stuffat tal-fenek,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+LY,Libya,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,chickpeas,Protein,umami,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+LY,Libya,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,harissa,Seasoning,pungent,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+LY,Libya,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+LY,Libya,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+LY,Libya,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+LY,Libya,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,semolina,Grain,gluten,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+LY,Libya,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.3,0.32,0.0,0.66,0.24,0.0,0.53
+LI,Liechtenstein,Western Europe,Käsknöpfle,staple,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.4,0.0,0.0,0.32,0.24,0.0,0.08
+LI,Liechtenstein,Western Europe,Käsknöpfle,staple,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.4,0.0,0.0,0.32,0.24,0.0,0.08
+LI,Liechtenstein,Western Europe,Käsknöpfle,staple,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,bay leaf,Seasoning,bitter,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,mushroom,Vegetable,umami,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,sauerkraut,Vegetable,"acidic,salt",1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,sausage,Protein,"salt,umami",1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LT,Lithuania,Northern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,tomato paste,Seasoning,"umami,acidic",1.0,0.64,0.0,1.0,0.0,0.25,0.08
+LU,Luxembourg,Western Europe,Judd mat Gaardebounen,stew,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.2,0.0,0.22,0.44,0.0,0.0,0.08
+LU,Luxembourg,Western Europe,Judd mat Gaardebounen,stew,high,https://en.wikipedia.org/wiki/National_dish,fava beans,Protein,umami,0.2,0.0,0.22,0.44,0.0,0.0,0.08
+LU,Luxembourg,Western Europe,Judd mat Gaardebounen,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.0,0.22,0.44,0.0,0.0,0.08
+LU,Luxembourg,Western Europe,Judd mat Gaardebounen,stew,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.2,0.0,0.22,0.44,0.0,0.0,0.08
+LU,Luxembourg,Western Europe,Judd mat Gaardebounen,stew,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.2,0.0,0.22,0.44,0.0,0.0,0.08
+MG,Madagascar,Eastern Africa,Romazava,stew,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.2,0.32,0.0,0.44,0.0,0.25,0.08
+MG,Madagascar,Eastern Africa,Romazava,stew,high,https://en.wikipedia.org/wiki/National_dish,leafy greens,Vegetable,bitter,0.2,0.32,0.0,0.44,0.0,0.25,0.08
+MG,Madagascar,Eastern Africa,Romazava,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.32,0.0,0.44,0.0,0.25,0.08
+MG,Madagascar,Eastern Africa,Romazava,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.2,0.32,0.0,0.44,0.0,0.25,0.08
+MW,Malawi,Eastern Africa,Nsima,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,maize flour,Grain,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+MW,Malawi,Eastern Africa,Nsima,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+MW,Malawi,Eastern Africa,Nsima,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,water,Liquid,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,anchovy,Protein,"salt,umami",0.6,0.0,0.22,0.76,0.48,0.0,0.16
+MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.6,0.0,0.22,0.76,0.48,0.0,0.16
+MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.6,0.0,0.22,0.76,0.48,0.0,0.16
+MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cucumber,Vegetable,,0.6,0.0,0.22,0.76,0.48,0.0,0.16
+MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.6,0.0,0.22,0.76,0.48,0.0,0.16
+MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,peanuts,Protein,"fat,umami,allergen:peanut",0.6,0.0,0.22,0.76,0.48,0.0,0.16
+MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.6,0.0,0.22,0.76,0.48,0.0,0.16
+MY,Malaysia,South-Eastern Asia,Nasi lemak,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,shallot,Vegetable,pungent,0.6,0.0,0.22,0.76,0.48,0.0,0.16
+MV,Maldives,Southern Asia,Mas huni,breakfast,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.4,0.32,0.3,0.32,0.24,0.0,0.16
+MV,Maldives,Southern Asia,Mas huni,breakfast,high,https://en.wikipedia.org/wiki/National_dish,coconut,Fruit,"fat,sweet",0.4,0.32,0.3,0.32,0.24,0.0,0.16
+MV,Maldives,Southern Asia,Mas huni,breakfast,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.4,0.32,0.3,0.32,0.24,0.0,0.16
+MV,Maldives,Southern Asia,Mas huni,breakfast,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.32,0.3,0.32,0.24,0.0,0.16
+MV,Maldives,Southern Asia,Mas huni,breakfast,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.32,0.3,0.32,0.24,0.0,0.16
+MV,Maldives,Southern Asia,Mas huni,breakfast,high,https://en.wikipedia.org/wiki/National_dish,tuna,Protein,umami,0.4,0.32,0.3,0.32,0.24,0.0,0.16
+ML,Mali,Western Africa,Tiguadege na,stew,medium,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.1,0.32,0.0,0.22,0.0,0.0,0.0
+ML,Mali,Western Africa,Tiguadege na,stew,medium,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.1,0.32,0.0,0.22,0.0,0.0,0.0
+MT,Malta,Southern Europe,Stuffat tal-fenek,stew,high,https://en.wikipedia.org/wiki/National_dish,bay leaf,Seasoning,bitter,0.5,0.64,0.0,0.54,0.0,0.25,0.08
+MT,Malta,Southern Europe,Stuffat tal-fenek,stew,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.5,0.64,0.0,0.54,0.0,0.25,0.08
+MT,Malta,Southern Europe,Stuffat tal-fenek,stew,high,https://en.wikipedia.org/wiki/National_dish,rabbit,Protein,umami,0.5,0.64,0.0,0.54,0.0,0.25,0.08
+MT,Malta,Southern Europe,Stuffat tal-fenek,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.64,0.0,0.54,0.0,0.25,0.08
+MT,Malta,Southern Europe,Stuffat tal-fenek,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.5,0.64,0.0,0.54,0.0,0.25,0.08
+MT,Malta,Southern Europe,Stuffat tal-fenek,stew,high,https://en.wikipedia.org/wiki/National_dish,wine,Liquid,acidic,0.5,0.64,0.0,0.54,0.0,0.25,0.08
 MH,Marshall Islands,Micronesia,Barramundi cod,seafood,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MR,Mauritania,Western Africa,Thieboudienne,rice_dish,medium,https://en.wikipedia.org/wiki/Mauritanian_cuisine,,,,,,,,,,
-MU,Mauritius,Eastern Africa,Dholl puri,street_food,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MX,Mexico,Central America,Taco,street_food,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,cabbage,Vegetable,,0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,carrot,Vegetable,sweet,0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,chili pepper,Vegetable,pungent,0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,fish,Protein,umami,0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,onion,Vegetable,pungent,0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,rice,Grain,,0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,tomato,Vegetable,"acidic,umami",0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,tomato paste,Seasoning,"umami,acidic",0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MR,Mauritania,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/Mauritanian_cuisine,vegetable oil,Fat,fat,0.3,0.64,0.22,0.66,0.24,0.0,0.16
+MU,Mauritius,Eastern Africa,Dholl puri,street_food,medium,https://en.wikipedia.org/wiki/National_dish,chili powder,Seasoning,pungent,0.4,0.0,0.0,0.32,0.24,0.5,1.0
+MU,Mauritius,Eastern Africa,Dholl puri,street_food,medium,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.4,0.0,0.0,0.32,0.24,0.5,1.0
+MU,Mauritius,Eastern Africa,Dholl puri,street_food,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.24,0.5,1.0
+MU,Mauritius,Eastern Africa,Dholl puri,street_food,medium,https://en.wikipedia.org/wiki/National_dish,split peas,Protein,umami,0.4,0.0,0.0,0.32,0.24,0.5,1.0
+MU,Mauritius,Eastern Africa,Dholl puri,street_food,medium,https://en.wikipedia.org/wiki/National_dish,turmeric,Seasoning,"bitter,pungent",0.4,0.0,0.0,0.32,0.24,0.5,1.0
+MU,Mauritius,Eastern Africa,Dholl puri,street_food,medium,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.0,0.0,0.32,0.24,0.5,1.0
+MX,Mexico,Central America,Taco,street_food,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.4,0.32,0.0,0.32,0.0,0.0,0.61
+MX,Mexico,Central America,Taco,street_food,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.4,0.32,0.0,0.32,0.0,0.0,0.61
+MX,Mexico,Central America,Taco,street_food,high,https://en.wikipedia.org/wiki/National_dish,cilantro,Seasoning,pungent,0.4,0.32,0.0,0.32,0.0,0.0,0.61
+MX,Mexico,Central America,Taco,street_food,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.4,0.32,0.0,0.32,0.0,0.0,0.61
+MX,Mexico,Central America,Taco,street_food,high,https://en.wikipedia.org/wiki/National_dish,maize tortilla,Grain,,0.4,0.32,0.0,0.32,0.0,0.0,0.61
+MX,Mexico,Central America,Taco,street_food,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.32,0.0,0.32,0.0,0.0,0.61
+MX,Mexico,Central America,Taco,street_food,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.32,0.0,0.32,0.0,0.0,0.61
 FM,Micronesia,Micronesia,Pihlohlo mwehng,dessert,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
-MD,Moldova,Eastern Europe,Mamaliga,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MC,Monaco,Western Europe,Barbagiuan,pastry,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MN,Mongolia,Eastern Asia,Buuz,dumpling,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ME,Montenegro,Southern Europe,Njeguski prsut,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MA,Morocco,Northern Africa,Couscous,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MZ,Mozambique,Eastern Africa,Matapa,stew,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
-MM,Myanmar,South-Eastern Asia,Mohinga,soup,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+MD,Moldova,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.7,0.32,0.0,0.42,0.48,0.0,0.0
+MD,Moldova,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.7,0.32,0.0,0.42,0.48,0.0,0.0
+MD,Moldova,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,cornmeal,Grain,,0.7,0.32,0.0,0.42,0.48,0.0,0.0
+MD,Moldova,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.7,0.32,0.0,0.42,0.48,0.0,0.0
+MD,Moldova,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,sour cream,Dairy,"acidic,fat,milk_protein",0.7,0.32,0.0,0.42,0.48,0.0,0.0
+MD,Moldova,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.7,0.32,0.0,0.42,0.48,0.0,0.0
+MC,Monaco,Western Europe,Barbagiuan,pastry,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.5,0.0,0.0,0.54,0.0,0.0,0.0
+MC,Monaco,Western Europe,Barbagiuan,pastry,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.5,0.0,0.0,0.54,0.0,0.0,0.0
+MC,Monaco,Western Europe,Barbagiuan,pastry,high,https://en.wikipedia.org/wiki/National_dish,spinach,Vegetable,,0.5,0.0,0.0,0.54,0.0,0.0,0.0
+MN,Mongolia,Eastern Asia,Buuz,dumpling,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.1,0.0,0.0,0.22,0.0,0.0,0.16
+MN,Mongolia,Eastern Asia,Buuz,dumpling,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.1,0.0,0.0,0.22,0.0,0.0,0.16
+MN,Mongolia,Eastern Asia,Buuz,dumpling,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.0,0.0,0.16
+ME,Montenegro,Southern Europe,Njeguški pršut,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,chickpeas,Protein,umami,0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,cinnamon,Seasoning,"sweet,pungent",0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,semolina,Grain,gluten,0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MA,Morocco,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,turnip,Vegetable,,0.3,0.32,0.44,0.66,0.24,0.0,0.53
+MZ,Mozambique,Eastern Africa,Matapa,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,cassava leaves,Vegetable,bitter,0.2,0.0,0.22,0.44,0.48,0.25,0.16
+MZ,Mozambique,Eastern Africa,Matapa,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,coconut milk,Liquid,"fat,sweet",0.2,0.0,0.22,0.44,0.48,0.25,0.16
+MZ,Mozambique,Eastern Africa,Matapa,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,garlic,Vegetable,pungent,0.2,0.0,0.22,0.44,0.48,0.25,0.16
+MZ,Mozambique,Eastern Africa,Matapa,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,onion,Vegetable,pungent,0.2,0.0,0.22,0.44,0.48,0.25,0.16
+MZ,Mozambique,Eastern Africa,Matapa,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,peanuts,Protein,"fat,umami,allergen:peanut",0.2,0.0,0.22,0.44,0.48,0.25,0.16
+MZ,Mozambique,Eastern Africa,Matapa,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,prawn,Protein,umami,0.2,0.0,0.22,0.44,0.48,0.25,0.16
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.6,0.32,0.0,0.76,0.0,0.25,0.69
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.6,0.32,0.0,0.76,0.0,0.25,0.69
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,fish sauce,Seasoning,"salt,umami",0.6,0.32,0.0,0.76,0.0,0.25,0.69
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.6,0.32,0.0,0.76,0.0,0.25,0.69
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,ginger,Vegetable,pungent,0.6,0.32,0.0,0.76,0.0,0.25,0.69
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.6,0.32,0.0,0.76,0.0,0.25,0.69
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.6,0.32,0.0,0.76,0.0,0.25,0.69
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,rice noodles,Grain,,0.6,0.32,0.0,0.76,0.0,0.25,0.69
+MM,Myanmar,South-Eastern Asia,Mohinga,soup,high,https://en.wikipedia.org/wiki/National_dish,turmeric,Seasoning,"bitter,pungent",0.6,0.32,0.0,0.76,0.0,0.25,0.69
 NA,Namibia,Southern Africa,Kapana,street_food,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
-NR,Nauru,Micronesia,Coconut fish,seafood,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-NP,Nepal,Southern Asia,Gundruk,condiment,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-NL,Netherlands,Western Europe,Stamppot,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-NZ,New Zealand,Australia and New Zealand,Pavlova,dessert,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-NI,Nicaragua,Central America,Gallo pinto,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-NE,Niger,Western Africa,Dambou,staple,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+NR,Nauru,Micronesia,Coconut fish,seafood,low,https://en.wikipedia.org/wiki/National_dish,coconut,Fruit,"fat,sweet",0.1,0.0,0.3,0.22,0.24,0.0,0.0
+NR,Nauru,Micronesia,Coconut fish,seafood,low,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.1,0.0,0.3,0.22,0.24,0.0,0.0
+NP,Nepal,Southern Asia,Gundruk,condiment,low,https://en.wikipedia.org/wiki/National_dish,leafy greens,Vegetable,bitter,0.3,0.0,0.0,0.1,0.0,0.25,0.0
+NP,Nepal,Southern Asia,Gundruk,condiment,low,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.25,0.0
+NL,Netherlands,Western Europe,Stamppot,staple,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.7,0.0,0.0,0.42,0.24,0.25,0.0
+NL,Netherlands,Western Europe,Stamppot,staple,high,https://en.wikipedia.org/wiki/National_dish,kale,Vegetable,bitter,0.7,0.0,0.0,0.42,0.24,0.25,0.0
+NL,Netherlands,Western Europe,Stamppot,staple,high,https://en.wikipedia.org/wiki/National_dish,milk,Dairy,milk_protein,0.7,0.0,0.0,0.42,0.24,0.25,0.0
+NL,Netherlands,Western Europe,Stamppot,staple,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.7,0.0,0.0,0.42,0.24,0.25,0.0
+NL,Netherlands,Western Europe,Stamppot,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.7,0.0,0.0,0.42,0.24,0.25,0.0
+NL,Netherlands,Western Europe,Stamppot,staple,high,https://en.wikipedia.org/wiki/National_dish,sausage,Protein,"salt,umami",0.7,0.0,0.0,0.42,0.24,0.25,0.0
+NZ,New Zealand,Australia and New Zealand,Pavlova,dessert,high,https://en.wikipedia.org/wiki/National_dish,cream,Dairy,"fat,milk_protein",0.1,0.32,0.44,0.22,0.24,0.0,0.0
+NZ,New Zealand,Australia and New Zealand,Pavlova,dessert,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.1,0.32,0.44,0.22,0.24,0.0,0.0
+NZ,New Zealand,Australia and New Zealand,Pavlova,dessert,high,https://en.wikipedia.org/wiki/National_dish,sugar,Sweetener,sweet,0.1,0.32,0.44,0.22,0.24,0.0,0.0
+NZ,New Zealand,Australia and New Zealand,Pavlova,dessert,high,https://en.wikipedia.org/wiki/National_dish,vanilla,Seasoning,sweet,0.1,0.32,0.44,0.22,0.24,0.0,0.0
+NZ,New Zealand,Australia and New Zealand,Pavlova,dessert,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,0.1,0.32,0.44,0.22,0.24,0.0,0.0
+NI,Nicaragua,Central America,Gallo pinto,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,black beans,Protein,umami,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+NI,Nicaragua,Central America,Gallo pinto,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cilantro,Seasoning,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+NI,Nicaragua,Central America,Gallo pinto,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+NI,Nicaragua,Central America,Gallo pinto,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+NI,Nicaragua,Central America,Gallo pinto,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+NI,Nicaragua,Central America,Gallo pinto,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.0,0.0,0.32,0.24,0.0,0.53
+NE,Niger,Western Africa,Dambou,staple,medium,https://en.wikipedia.org/wiki/National_dish,couscous grain,Grain,gluten,0.3,0.0,0.0,0.1,0.24,0.25,0.08
+NE,Niger,Western Africa,Dambou,staple,medium,https://en.wikipedia.org/wiki/National_dish,leafy greens,Vegetable,bitter,0.3,0.0,0.0,0.1,0.24,0.25,0.08
+NE,Niger,Western Africa,Dambou,staple,medium,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.0,0.0,0.1,0.24,0.25,0.08
+NE,Niger,Western Africa,Dambou,staple,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.24,0.25,0.08
+NE,Niger,Western Africa,Dambou,staple,medium,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.3,0.0,0.0,0.1,0.24,0.25,0.08
 NG,Nigeria,Western Africa,Tuwon shinkafa,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-MK,North Macedonia,Southern Europe,Tavce gravce,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-NO,Norway,Northern Europe,Farikal,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.2,0.64,0.0,0.44,0.0,0.0,0.45
+KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,buckwheat,Grain,,0.2,0.64,0.0,0.44,0.0,0.0,0.45
+KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,cucumber,Vegetable,,0.2,0.64,0.0,0.44,0.0,0.0,0.45
+KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.2,0.64,0.0,0.44,0.0,0.0,0.45
+KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,mustard,Seasoning,"acidic,pungent",0.2,0.64,0.0,0.44,0.0,0.0,0.45
+KP,North Korea,Eastern Asia,Naengmyeon,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,0.2,0.64,0.0,0.44,0.0,0.0,0.45
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.3,0.0,0.22,0.1,0.24,0.0,0.98
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.0,0.22,0.1,0.24,0.0,0.98
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,paprika,Seasoning,"sweet,pungent",0.3,0.0,0.22,0.1,0.24,0.0,0.98
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,parsley,Seasoning,,0.3,0.0,0.22,0.1,0.24,0.0,0.98
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.22,0.1,0.24,0.0,0.98
+MK,North Macedonia,Southern Europe,Tavce gravce,casserole,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.3,0.0,0.22,0.1,0.24,0.0,0.98
+NO,Norway,Northern Europe,Fårikål,stew,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.1,0.0,0.0,0.22,0.0,0.0,0.45
+NO,Norway,Northern Europe,Fårikål,stew,high,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,0.1,0.0,0.0,0.22,0.0,0.0,0.45
+NO,Norway,Northern Europe,Fårikål,stew,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.1,0.0,0.0,0.22,0.0,0.0,0.45
 OM,Oman,Western Asia,Shuwa,grilled_meat,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-PK,Pakistan,Southern Asia,Biryani,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.4,0.32,0.0,0.32,0.24,0.25,0.24
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.4,0.32,0.0,0.32,0.24,0.25,0.24
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,ghee,Dairy,"fat,milk_protein",0.4,0.32,0.0,0.32,0.24,0.25,0.24
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,ginger,Vegetable,pungent,0.4,0.32,0.0,0.32,0.24,0.25,0.24
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.32,0.0,0.32,0.24,0.25,0.24
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.4,0.32,0.0,0.32,0.24,0.25,0.24
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,saffron,Seasoning,bitter,0.4,0.32,0.0,0.32,0.24,0.25,0.24
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.32,0.0,0.32,0.24,0.25,0.24
+PK,Pakistan,Southern Asia,Biryani,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,yogurt,Dairy,"acidic,milk_protein",0.4,0.32,0.0,0.32,0.24,0.25,0.24
 PW,Palau,Micronesia,Demok,soup,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
-PS,Palestine,Western Asia,Maqluba,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-PA,Panama,Central America,Sancocho,soup,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,coconut milk,Liquid,"fat,sweet",0.1,0.0,0.44,0.22,0.24,0.25,0.0
-PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,leafy greens,Vegetable,bitter,0.1,0.0,0.44,0.22,0.24,0.25,0.0
-PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,pork,Protein,umami,0.1,0.0,0.44,0.22,0.24,0.25,0.0
-PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,sweet potato,Vegetable,sweet,0.1,0.0,0.44,0.22,0.24,0.25,0.0
-PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,taro,Vegetable,,0.1,0.0,0.44,0.22,0.24,0.25,0.0
-PY,Paraguay,South America,Sopa paraguaya,bread,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-PE,Peru,South America,Ceviche,seafood,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-PH,Philippines,South-Eastern Asia,Adobo,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-PL,Poland,Eastern Europe,Bigos,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-PT,Portugal,Southern Europe,Bacalhau,seafood,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-QA,Qatar,Western Asia,Machboos,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-RO,Romania,Eastern Europe,Mamaliga,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-RU,Russia,Eastern Europe,Beef stroganoff,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-RW,Rwanda,Eastern Africa,Isombe,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+PS,Palestine,Western Asia,Maqluba,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cauliflower,Vegetable,,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+PS,Palestine,Western Asia,Maqluba,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+PS,Palestine,Western Asia,Maqluba,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,eggplant,Vegetable,,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+PS,Palestine,Western Asia,Maqluba,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.1,0.0,0.0,0.22,0.0,0.0,0.0
+PA,Panama,Central America,Sancocho,soup,high,https://en.wikipedia.org/wiki/National_dish,cassava,Vegetable,,0.1,0.0,0.44,0.22,0.0,0.0,0.61
+PA,Panama,Central America,Sancocho,soup,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.1,0.0,0.44,0.22,0.0,0.0,0.61
+PA,Panama,Central America,Sancocho,soup,high,https://en.wikipedia.org/wiki/National_dish,cilantro,Seasoning,pungent,0.1,0.0,0.44,0.22,0.0,0.0,0.61
+PA,Panama,Central America,Sancocho,soup,high,https://en.wikipedia.org/wiki/National_dish,corn,Grain,sweet,0.1,0.0,0.44,0.22,0.0,0.0,0.61
+PA,Panama,Central America,Sancocho,soup,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.1,0.0,0.44,0.22,0.0,0.0,0.61
+PA,Panama,Central America,Sancocho,soup,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.44,0.22,0.0,0.0,0.61
+PA,Panama,Central America,Sancocho,soup,high,https://en.wikipedia.org/wiki/National_dish,plantain,Vegetable,sweet,0.1,0.0,0.44,0.22,0.0,0.0,0.61
+PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,coconut milk,Liquid,"fat,sweet",0.1,0.0,0.66,0.22,0.24,0.25,0.0
+PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,leafy greens,Vegetable,bitter,0.1,0.0,0.66,0.22,0.24,0.25,0.0
+PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,plantain,Vegetable,sweet,0.1,0.0,0.66,0.22,0.24,0.25,0.0
+PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,pork,Protein,umami,0.1,0.0,0.66,0.22,0.24,0.25,0.0
+PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,sweet potato,Vegetable,sweet,0.1,0.0,0.66,0.22,0.24,0.25,0.0
+PG,Papua New Guinea,Melanesia,Mumu,grilled_meat,high,https://en.wikipedia.org/wiki/Papua_New_Guinean_cuisine,taro,Vegetable,,0.1,0.0,0.66,0.22,0.24,0.25,0.0
+PY,Paraguay,South America,Sopa paraguaya,bread,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.8,0.0,0.0,0.64,0.0,0.0,0.08
+PY,Paraguay,South America,Sopa paraguaya,bread,high,https://en.wikipedia.org/wiki/National_dish,cornmeal,Grain,,0.8,0.0,0.0,0.64,0.0,0.0,0.08
+PY,Paraguay,South America,Sopa paraguaya,bread,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.8,0.0,0.0,0.64,0.0,0.0,0.08
+PY,Paraguay,South America,Sopa paraguaya,bread,high,https://en.wikipedia.org/wiki/National_dish,milk,Dairy,milk_protein,0.8,0.0,0.0,0.64,0.0,0.0,0.08
+PY,Paraguay,South America,Sopa paraguaya,bread,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.8,0.0,0.0,0.64,0.0,0.0,0.08
+PY,Paraguay,South America,Sopa paraguaya,bread,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.8,0.0,0.0,0.64,0.0,0.0,0.08
+PE,Peru,South America,Ceviche,seafood,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.4,0.32,0.44,0.32,0.0,0.0,0.61
+PE,Peru,South America,Ceviche,seafood,high,https://en.wikipedia.org/wiki/National_dish,cilantro,Seasoning,pungent,0.4,0.32,0.44,0.32,0.0,0.0,0.61
+PE,Peru,South America,Ceviche,seafood,high,https://en.wikipedia.org/wiki/National_dish,corn,Grain,sweet,0.4,0.32,0.44,0.32,0.0,0.0,0.61
+PE,Peru,South America,Ceviche,seafood,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.4,0.32,0.44,0.32,0.0,0.0,0.61
+PE,Peru,South America,Ceviche,seafood,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.4,0.32,0.44,0.32,0.0,0.0,0.61
+PE,Peru,South America,Ceviche,seafood,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.32,0.44,0.32,0.0,0.0,0.61
+PE,Peru,South America,Ceviche,seafood,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.32,0.44,0.32,0.0,0.0,0.61
+PE,Peru,South America,Ceviche,seafood,high,https://en.wikipedia.org/wiki/National_dish,sweet potato,Vegetable,sweet,0.4,0.32,0.44,0.32,0.0,0.0,0.61
+PH,Philippines,South-Eastern Asia,Adobo,stew,high,https://en.wikipedia.org/wiki/National_dish,bay leaf,Seasoning,bitter,0.9,0.32,0.0,0.86,0.0,0.25,0.53
+PH,Philippines,South-Eastern Asia,Adobo,stew,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.9,0.32,0.0,0.86,0.0,0.25,0.53
+PH,Philippines,South-Eastern Asia,Adobo,stew,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.9,0.32,0.0,0.86,0.0,0.25,0.53
+PH,Philippines,South-Eastern Asia,Adobo,stew,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.9,0.32,0.0,0.86,0.0,0.25,0.53
+PH,Philippines,South-Eastern Asia,Adobo,stew,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.9,0.32,0.0,0.86,0.0,0.25,0.53
+PH,Philippines,South-Eastern Asia,Adobo,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.9,0.32,0.0,0.86,0.0,0.25,0.53
+PH,Philippines,South-Eastern Asia,Adobo,stew,high,https://en.wikipedia.org/wiki/National_dish,soy sauce,Seasoning,"salt,umami,gluten",0.9,0.32,0.0,0.86,0.0,0.25,0.53
+PH,Philippines,South-Eastern Asia,Adobo,stew,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,0.9,0.32,0.0,0.86,0.0,0.25,0.53
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,bay leaf,Seasoning,bitter,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,mushroom,Vegetable,umami,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,sauerkraut,Vegetable,"acidic,salt",1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,sausage,Protein,"salt,umami",1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PL,Poland,Eastern Europe,Bigos,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato paste,Seasoning,"umami,acidic",1.0,0.64,0.0,1.0,0.0,0.25,0.08
+PT,Portugal,Southern Europe,Bacalhau,seafood,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,1.0,0.0,0.0,0.52,0.48,0.25,0.16
+PT,Portugal,Southern Europe,Bacalhau,seafood,high,https://en.wikipedia.org/wiki/National_dish,olive,Vegetable,"salt,fat,bitter",1.0,0.0,0.0,0.52,0.48,0.25,0.16
+PT,Portugal,Southern Europe,Bacalhau,seafood,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,1.0,0.0,0.0,0.52,0.48,0.25,0.16
+PT,Portugal,Southern Europe,Bacalhau,seafood,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,1.0,0.0,0.0,0.52,0.48,0.25,0.16
+PT,Portugal,Southern Europe,Bacalhau,seafood,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,1.0,0.0,0.0,0.52,0.48,0.25,0.16
+PT,Portugal,Southern Europe,Bacalhau,seafood,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,1.0,0.0,0.0,0.52,0.48,0.25,0.16
+PT,Portugal,Southern Europe,Bacalhau,seafood,high,https://en.wikipedia.org/wiki/National_dish,salted cod,Protein,"salt,umami",1.0,0.0,0.0,0.52,0.48,0.25,0.16
+QA,Qatar,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cardamom,Seasoning,pungent,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+QA,Qatar,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cinnamon,Seasoning,"sweet,pungent",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+QA,Qatar,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cloves,Seasoning,"pungent,bitter",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+QA,Qatar,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+QA,Qatar,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+QA,Qatar,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.2,0.32,0.22,0.44,0.0,0.25,1.0
+QA,Qatar,Western Asia,Machboos,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.2,0.32,0.22,0.44,0.0,0.25,1.0
+RO,Romania,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.7,0.32,0.0,0.42,0.24,0.0,0.0
+RO,Romania,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,cornmeal,Grain,,0.7,0.32,0.0,0.42,0.24,0.0,0.0
+RO,Romania,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.7,0.32,0.0,0.42,0.24,0.0,0.0
+RO,Romania,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,sour cream,Dairy,"acidic,fat,milk_protein",0.7,0.32,0.0,0.42,0.24,0.0,0.0
+RO,Romania,Eastern Europe,Mămăligă,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.7,0.32,0.0,0.42,0.24,0.0,0.0
+RU,Russia,Eastern Europe,Beef stroganoff,stew,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.64,0.0,0.54,0.48,0.0,0.98
+RU,Russia,Eastern Europe,Beef stroganoff,stew,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.5,0.64,0.0,0.54,0.48,0.0,0.98
+RU,Russia,Eastern Europe,Beef stroganoff,stew,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.5,0.64,0.0,0.54,0.48,0.0,0.98
+RU,Russia,Eastern Europe,Beef stroganoff,stew,high,https://en.wikipedia.org/wiki/National_dish,mushroom,Vegetable,umami,0.5,0.64,0.0,0.54,0.48,0.0,0.98
+RU,Russia,Eastern Europe,Beef stroganoff,stew,high,https://en.wikipedia.org/wiki/National_dish,mustard,Seasoning,"acidic,pungent",0.5,0.64,0.0,0.54,0.48,0.0,0.98
+RU,Russia,Eastern Europe,Beef stroganoff,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.64,0.0,0.54,0.48,0.0,0.98
+RU,Russia,Eastern Europe,Beef stroganoff,stew,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.64,0.0,0.54,0.48,0.0,0.98
+RU,Russia,Eastern Europe,Beef stroganoff,stew,high,https://en.wikipedia.org/wiki/National_dish,sour cream,Dairy,"acidic,fat,milk_protein",0.5,0.64,0.0,0.54,0.48,0.0,0.98
+RW,Rwanda,Eastern Africa,Isombe,stew,high,https://en.wikipedia.org/wiki/National_dish,cassava leaves,Vegetable,bitter,0.0,0.0,0.0,0.0,0.0,0.25,0.08
+RW,Rwanda,Eastern Africa,Isombe,stew,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.0,0.0,0.0,0.0,0.0,0.25,0.08
 KN,Saint Kitts and Nevis,Caribbean,Stewed saltfish,breakfast,medium,https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis_cuisine,coconut,Fruit,"fat,sweet",0.5,0.32,0.3,0.54,0.24,0.0,0.0
 KN,Saint Kitts and Nevis,Caribbean,Stewed saltfish,breakfast,medium,https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis_cuisine,salted cod,Protein,"salt,umami",0.5,0.32,0.3,0.54,0.24,0.0,0.0
 KN,Saint Kitts and Nevis,Caribbean,Stewed saltfish,breakfast,medium,https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis_cuisine,tomato,Vegetable,"acidic,umami",0.5,0.32,0.3,0.54,0.24,0.0,0.0
 LC,Saint Lucia,Caribbean,Green figs and saltfish,breakfast,high,https://en.wikipedia.org/wiki/Saint_Lucian_cuisine,banana,Fruit,sweet,0.4,0.0,0.3,0.32,0.0,0.0,0.0
 LC,Saint Lucia,Caribbean,Green figs and saltfish,breakfast,high,https://en.wikipedia.org/wiki/Saint_Lucian_cuisine,salted cod,Protein,"salt,umami",0.4,0.0,0.3,0.32,0.0,0.0,0.0
-VC,Saint Vincent and the Grenadines,Caribbean,Roasted breadfruit and jackfish,seafood,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
+VC,Saint Vincent and the Grenadines,Caribbean,Roasted breadfruit and jackfish,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,breadfruit,Vegetable,,0.4,0.32,0.0,0.32,0.0,0.0,0.16
+VC,Saint Vincent and the Grenadines,Caribbean,Roasted breadfruit and jackfish,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,chili pepper,Vegetable,pungent,0.4,0.32,0.0,0.32,0.0,0.0,0.16
+VC,Saint Vincent and the Grenadines,Caribbean,Roasted breadfruit and jackfish,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,fish,Protein,umami,0.4,0.32,0.0,0.32,0.0,0.0,0.16
+VC,Saint Vincent and the Grenadines,Caribbean,Roasted breadfruit and jackfish,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,lime,Acid,acidic,0.4,0.32,0.0,0.32,0.0,0.0,0.16
+VC,Saint Vincent and the Grenadines,Caribbean,Roasted breadfruit and jackfish,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,onion,Vegetable,pungent,0.4,0.32,0.0,0.32,0.0,0.0,0.16
+VC,Saint Vincent and the Grenadines,Caribbean,Roasted breadfruit and jackfish,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,salt,Seasoning,salt,0.4,0.32,0.0,0.32,0.0,0.0,0.16
 WS,Samoa,Polynesia,Panipopo,dessert,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
-SM,San Marino,Southern Europe,Torta tre monti,dessert,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ST,Sao Tome and Principe,Middle Africa,Calulu,stew,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
-SA,Saudi Arabia,Western Asia,Saleeg,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SN,Senegal,Western Africa,Thieboudienne,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-RS,Serbia,Southern Europe,Cevapi,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+SM,San Marino,Southern Europe,Torta tre monti,dessert,medium,https://en.wikipedia.org/wiki/National_dish,chocolate,Sweetener,"sweet,bitter",0.0,0.0,0.22,0.0,0.24,0.5,0.0
+SM,San Marino,Southern Europe,Torta tre monti,dessert,medium,https://en.wikipedia.org/wiki/National_dish,cocoa,Sweetener,bitter,0.0,0.0,0.22,0.0,0.24,0.5,0.0
+SM,San Marino,Southern Europe,Torta tre monti,dessert,medium,https://en.wikipedia.org/wiki/National_dish,hazelnut,Protein,"fat,allergen:tree_nut",0.0,0.0,0.22,0.0,0.24,0.5,0.0
+ST,Sao Tome and Principe,Middle Africa,Calulu,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,fish,Protein,umami,0.2,0.32,0.0,0.44,0.24,0.0,0.08
+ST,Sao Tome and Principe,Middle Africa,Calulu,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,garlic,Vegetable,pungent,0.2,0.32,0.0,0.44,0.24,0.0,0.08
+ST,Sao Tome and Principe,Middle Africa,Calulu,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,okra,Vegetable,,0.2,0.32,0.0,0.44,0.24,0.0,0.08
+ST,Sao Tome and Principe,Middle Africa,Calulu,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,palm oil,Fat,fat,0.2,0.32,0.0,0.44,0.24,0.0,0.08
+ST,Sao Tome and Principe,Middle Africa,Calulu,stew,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,tomato,Vegetable,"acidic,umami",0.2,0.32,0.0,0.44,0.24,0.0,0.08
+SA,Saudi Arabia,Western Asia,Saleeg,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.4,0.0,0.0,0.32,0.24,0.0,0.45
+SA,Saudi Arabia,Western Asia,Saleeg,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cardamom,Seasoning,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.45
+SA,Saudi Arabia,Western Asia,Saleeg,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.4,0.0,0.0,0.32,0.24,0.0,0.45
+SA,Saudi Arabia,Western Asia,Saleeg,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,milk,Dairy,milk_protein,0.4,0.0,0.0,0.32,0.24,0.0,0.45
+SA,Saudi Arabia,Western Asia,Saleeg,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.4,0.0,0.0,0.32,0.24,0.0,0.45
+SA,Saudi Arabia,Western Asia,Saleeg,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.24,0.0,0.45
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,dried fish,Protein,"salt,umami",0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,tomato paste,Seasoning,"umami,acidic",0.7,0.64,0.22,0.98,0.24,0.0,0.16
+SN,Senegal,Western Africa,Thieboudienne,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.7,0.64,0.22,0.98,0.24,0.0,0.16
+RS,Serbia,Southern Europe,Ćevapi,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.0,0.0,0.54,0.0,0.0,0.16
+RS,Serbia,Southern Europe,Ćevapi,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.5,0.0,0.0,0.54,0.0,0.0,0.16
+RS,Serbia,Southern Europe,Ćevapi,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.5,0.0,0.0,0.54,0.0,0.0,0.16
+RS,Serbia,Southern Europe,Ćevapi,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.5,0.0,0.0,0.54,0.0,0.0,0.16
+RS,Serbia,Southern Europe,Ćevapi,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.0,0.0,0.54,0.0,0.0,0.16
+RS,Serbia,Southern Europe,Ćevapi,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.0,0.0,0.54,0.0,0.0,0.16
 SC,Seychelles,Eastern Africa,Octopus curry,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,chili pepper,Vegetable,pungent,0.5,0.32,0.22,0.54,0.24,0.0,0.69
 SC,Seychelles,Eastern Africa,Octopus curry,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,coconut milk,Liquid,"fat,sweet",0.5,0.32,0.22,0.54,0.24,0.0,0.69
 SC,Seychelles,Eastern Africa,Octopus curry,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,curry powder,Seasoning,pungent,0.5,0.32,0.22,0.54,0.24,0.0,0.69
@@ -167,52 +774,238 @@ SC,Seychelles,Eastern Africa,Octopus curry,seafood,medium,https://worldpopulatio
 SC,Seychelles,Eastern Africa,Octopus curry,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,onion,Vegetable,pungent,0.5,0.32,0.22,0.54,0.24,0.0,0.69
 SC,Seychelles,Eastern Africa,Octopus curry,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,salt,Seasoning,salt,0.5,0.32,0.22,0.54,0.24,0.0,0.69
 SC,Seychelles,Eastern Africa,Octopus curry,seafood,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,tomato,Vegetable,"acidic,umami",0.5,0.32,0.22,0.54,0.24,0.0,0.69
-SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,beef,Protein,umami,0.2,0.0,0.0,0.44,0.24,0.25,0.08
-SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,cassava leaves,Vegetable,bitter,0.2,0.0,0.0,0.44,0.24,0.25,0.08
-SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,chili pepper,Vegetable,pungent,0.2,0.0,0.0,0.44,0.24,0.25,0.08
-SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,fish,Protein,umami,0.2,0.0,0.0,0.44,0.24,0.25,0.08
-SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,palm oil,Fat,fat,0.2,0.0,0.0,0.44,0.24,0.25,0.08
-SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,rice,Grain,,0.2,0.0,0.0,0.44,0.24,0.25,0.08
-SG,Singapore,South-Eastern Asia,Chilli crab,seafood,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SK,Slovakia,Eastern Europe,Pirohy,dumpling,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SI,Slovenia,Southern Europe,Cremeschnitte,dessert,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,beef,Protein,umami,0.2,0.0,0.0,0.44,0.24,0.25,0.16
+SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,cassava leaves,Vegetable,bitter,0.2,0.0,0.0,0.44,0.24,0.25,0.16
+SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,chili pepper,Vegetable,pungent,0.2,0.0,0.0,0.44,0.24,0.25,0.16
+SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,fish,Protein,umami,0.2,0.0,0.0,0.44,0.24,0.25,0.16
+SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,onion,Vegetable,pungent,0.2,0.0,0.0,0.44,0.24,0.25,0.16
+SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,palm oil,Fat,fat,0.2,0.0,0.0,0.44,0.24,0.25,0.16
+SL,Sierra Leone,Western Africa,Cassava leaves,stew,high,https://en.wikipedia.org/wiki/Sierra_Leonean_cuisine,rice,Grain,,0.2,0.0,0.0,0.44,0.24,0.25,0.16
+SG,Singapore,South-Eastern Asia,Chilli crab,seafood,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.3,0.64,0.0,0.66,0.0,0.0,0.08
+SG,Singapore,South-Eastern Asia,Chilli crab,seafood,high,https://en.wikipedia.org/wiki/National_dish,crab,Protein,umami,0.3,0.64,0.0,0.66,0.0,0.0,0.08
+SG,Singapore,South-Eastern Asia,Chilli crab,seafood,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.3,0.64,0.0,0.66,0.0,0.0,0.08
+SG,Singapore,South-Eastern Asia,Chilli crab,seafood,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.3,0.64,0.0,0.66,0.0,0.0,0.08
+SG,Singapore,South-Eastern Asia,Chilli crab,seafood,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,0.3,0.64,0.0,0.66,0.0,0.0,0.08
+SK,Slovakia,Eastern Europe,Pirohy,dumpling,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.8,0.0,0.0,0.64,0.24,0.0,0.08
+SK,Slovakia,Eastern Europe,Pirohy,dumpling,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.8,0.0,0.0,0.64,0.24,0.0,0.08
+SK,Slovakia,Eastern Europe,Pirohy,dumpling,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.8,0.0,0.0,0.64,0.24,0.0,0.08
+SK,Slovakia,Eastern Europe,Pirohy,dumpling,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.8,0.0,0.0,0.64,0.24,0.0,0.08
+SK,Slovakia,Eastern Europe,Pirohy,dumpling,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.8,0.0,0.0,0.64,0.24,0.0,0.08
+SK,Slovakia,Eastern Europe,Pirohy,dumpling,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.8,0.0,0.0,0.64,0.24,0.0,0.08
+SK,Slovakia,Eastern Europe,Pirohy,dumpling,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.8,0.0,0.0,0.64,0.24,0.0,0.08
+SI,Slovenia,Southern Europe,Cremeschnitte,dessert,medium,https://en.wikipedia.org/wiki/National_dish,cream,Dairy,"fat,milk_protein",0.1,0.0,0.44,0.22,0.24,0.0,0.0
+SI,Slovenia,Southern Europe,Cremeschnitte,dessert,medium,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.1,0.0,0.44,0.22,0.24,0.0,0.0
+SI,Slovenia,Southern Europe,Cremeschnitte,dessert,medium,https://en.wikipedia.org/wiki/National_dish,sugar,Sweetener,sweet,0.1,0.0,0.44,0.22,0.24,0.0,0.0
+SI,Slovenia,Southern Europe,Cremeschnitte,dessert,medium,https://en.wikipedia.org/wiki/National_dish,vanilla,Seasoning,sweet,0.1,0.0,0.44,0.22,0.24,0.0,0.0
 SB,Solomon Islands,Melanesia,Poi,staple,low,https://en.wikipedia.org/wiki/Solomon_Islands_cuisine,,,,,,,,,,
-SO,Somalia,Eastern Africa,Bariis iskukaris,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ZA,South Africa,Southern Africa,Bobotie,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-KR,South Korea,Eastern Asia,Kimchi,condiment,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SS,South Sudan,Eastern Africa,Kisra,bread,medium,https://en.wikipedia.org/wiki/South_Sudanese_cuisine,,,,,,,,,,
-ES,Spain,Southern Europe,Tortilla de patatas,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-LK,Sri Lanka,Southern Asia,Rice and curry,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SD,Sudan,Northern Africa,Ful medames,staple,low,https://worldpopulationreview.com/country-rankings/countries-national-dishes,,,,,,,,,,
-SR,Suriname,South America,Pom,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SE,Sweden,Northern Europe,Kottbullar,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-CH,Switzerland,Western Europe,Fondue,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-SY,Syria,Western Asia,Kibbeh,dumpling,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TJ,Tajikistan,Central Asia,Qurutob,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TZ,Tanzania,Eastern Africa,Chipsi mayai,street_food,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+SO,Somalia,Eastern Africa,Bariis iskukaris,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cinnamon,Seasoning,"sweet,pungent",0.1,0.0,0.22,0.22,0.0,0.5,1.0
+SO,Somalia,Eastern Africa,Bariis iskukaris,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cloves,Seasoning,"pungent,bitter",0.1,0.0,0.22,0.22,0.0,0.5,1.0
+SO,Somalia,Eastern Africa,Bariis iskukaris,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.1,0.0,0.22,0.22,0.0,0.5,1.0
+SO,Somalia,Eastern Africa,Bariis iskukaris,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.1,0.0,0.22,0.22,0.0,0.5,1.0
+SO,Somalia,Eastern Africa,Bariis iskukaris,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.22,0.22,0.0,0.5,1.0
+SO,Somalia,Eastern Africa,Bariis iskukaris,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.1,0.0,0.22,0.22,0.0,0.5,1.0
+ZA,South Africa,Southern Africa,Bobotie,casserole,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.2,0.0,0.3,0.44,0.0,0.25,0.98
+ZA,South Africa,Southern Africa,Bobotie,casserole,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.2,0.0,0.3,0.44,0.0,0.25,0.98
+ZA,South Africa,Southern Africa,Bobotie,casserole,high,https://en.wikipedia.org/wiki/National_dish,curry powder,Seasoning,pungent,0.2,0.0,0.3,0.44,0.0,0.25,0.98
+ZA,South Africa,Southern Africa,Bobotie,casserole,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.2,0.0,0.3,0.44,0.0,0.25,0.98
+ZA,South Africa,Southern Africa,Bobotie,casserole,high,https://en.wikipedia.org/wiki/National_dish,milk,Dairy,milk_protein,0.2,0.0,0.3,0.44,0.0,0.25,0.98
+ZA,South Africa,Southern Africa,Bobotie,casserole,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.0,0.3,0.44,0.0,0.25,0.98
+ZA,South Africa,Southern Africa,Bobotie,casserole,high,https://en.wikipedia.org/wiki/National_dish,raisin,Fruit,sweet,0.2,0.0,0.3,0.44,0.0,0.25,0.98
+ZA,South Africa,Southern Africa,Bobotie,casserole,high,https://en.wikipedia.org/wiki/National_dish,turmeric,Seasoning,"bitter,pungent",0.2,0.0,0.3,0.44,0.0,0.25,0.98
+KR,South Korea,Eastern Asia,Kimchi,condiment,high,https://en.wikipedia.org/wiki/National_dish,chili powder,Seasoning,pungent,0.7,0.0,0.22,0.42,0.0,0.0,0.69
+KR,South Korea,Eastern Asia,Kimchi,condiment,high,https://en.wikipedia.org/wiki/National_dish,fish sauce,Seasoning,"salt,umami",0.7,0.0,0.22,0.42,0.0,0.0,0.69
+KR,South Korea,Eastern Asia,Kimchi,condiment,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.7,0.0,0.22,0.42,0.0,0.0,0.69
+KR,South Korea,Eastern Asia,Kimchi,condiment,high,https://en.wikipedia.org/wiki/National_dish,ginger,Vegetable,pungent,0.7,0.0,0.22,0.42,0.0,0.0,0.69
+KR,South Korea,Eastern Asia,Kimchi,condiment,high,https://en.wikipedia.org/wiki/National_dish,napa cabbage,Vegetable,,0.7,0.0,0.22,0.42,0.0,0.0,0.69
+KR,South Korea,Eastern Asia,Kimchi,condiment,high,https://en.wikipedia.org/wiki/National_dish,radish,Vegetable,pungent,0.7,0.0,0.22,0.42,0.0,0.0,0.69
+KR,South Korea,Eastern Asia,Kimchi,condiment,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.7,0.0,0.22,0.42,0.0,0.0,0.69
+KR,South Korea,Eastern Asia,Kimchi,condiment,high,https://en.wikipedia.org/wiki/National_dish,sugar,Sweetener,sweet,0.7,0.0,0.22,0.42,0.0,0.0,0.69
+SS,South Sudan,Eastern Africa,Kisra,bread,high,https://en.wikipedia.org/wiki/South_Sudanese_cuisine,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+SS,South Sudan,Eastern Africa,Kisra,bread,high,https://en.wikipedia.org/wiki/South_Sudanese_cuisine,sorghum,Grain,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+SS,South Sudan,Eastern Africa,Kisra,bread,high,https://en.wikipedia.org/wiki/South_Sudanese_cuisine,water,Liquid,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+ES,Spain,Southern Europe,Tortilla de patatas,casserole,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+ES,Spain,Southern Europe,Tortilla de patatas,casserole,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+ES,Spain,Southern Europe,Tortilla de patatas,casserole,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+ES,Spain,Southern Europe,Tortilla de patatas,casserole,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+ES,Spain,Southern Europe,Tortilla de patatas,casserole,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.0,0.32,0.24,0.0,0.08
+LK,Sri Lanka,Southern Asia,Rice and curry,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.0,0.0,0.22,0.0,0.24,0.0,0.53
+LK,Sri Lanka,Southern Asia,Rice and curry,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,curry powder,Seasoning,pungent,0.0,0.0,0.22,0.0,0.24,0.0,0.53
+LK,Sri Lanka,Southern Asia,Rice and curry,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.0,0.0,0.22,0.0,0.24,0.0,0.53
+LK,Sri Lanka,Southern Asia,Rice and curry,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.0,0.0,0.22,0.0,0.24,0.0,0.53
+SD,Sudan,Northern Africa,Ful medames,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,bread,Grain,gluten,0.4,0.32,0.0,0.32,0.24,0.25,0.53
+SD,Sudan,Northern Africa,Ful medames,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,cumin,Seasoning,"pungent,bitter",0.4,0.32,0.0,0.32,0.24,0.25,0.53
+SD,Sudan,Northern Africa,Ful medames,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,fava beans,Protein,umami,0.4,0.32,0.0,0.32,0.24,0.25,0.53
+SD,Sudan,Northern Africa,Ful medames,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,garlic,Vegetable,pungent,0.4,0.32,0.0,0.32,0.24,0.25,0.53
+SD,Sudan,Northern Africa,Ful medames,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,lemon,Acid,acidic,0.4,0.32,0.0,0.32,0.24,0.25,0.53
+SD,Sudan,Northern Africa,Ful medames,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,olive oil,Fat,fat,0.4,0.32,0.0,0.32,0.24,0.25,0.53
+SD,Sudan,Northern Africa,Ful medames,staple,medium,https://worldpopulationreview.com/country-rankings/countries-national-dishes,salt,Seasoning,salt,0.4,0.32,0.0,0.32,0.24,0.25,0.53
+SR,Suriname,South America,Pom,casserole,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.5,0.32,0.0,0.54,0.24,0.0,0.08
+SR,Suriname,South America,Pom,casserole,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.32,0.0,0.54,0.24,0.0,0.08
+SR,Suriname,South America,Pom,casserole,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.32,0.0,0.54,0.24,0.0,0.08
+SR,Suriname,South America,Pom,casserole,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.5,0.32,0.0,0.54,0.24,0.0,0.08
+SR,Suriname,South America,Pom,casserole,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.5,0.32,0.0,0.54,0.24,0.0,0.08
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.6,0.0,0.0,0.76,0.24,0.0,0.53
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.6,0.0,0.0,0.76,0.24,0.0,0.53
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.6,0.0,0.0,0.76,0.24,0.0,0.53
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.6,0.0,0.0,0.76,0.24,0.0,0.53
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.6,0.0,0.0,0.76,0.24,0.0,0.53
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,milk,Dairy,milk_protein,0.6,0.0,0.0,0.76,0.24,0.0,0.53
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.6,0.0,0.0,0.76,0.24,0.0,0.53
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.6,0.0,0.0,0.76,0.24,0.0,0.53
+SE,Sweden,Northern Europe,Köttbullar,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.6,0.0,0.0,0.76,0.24,0.0,0.53
+CH,Switzerland,Western Europe,Fondue,staple,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.4,0.32,0.0,0.32,0.0,0.0,0.08
+CH,Switzerland,Western Europe,Fondue,staple,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",0.4,0.32,0.0,0.32,0.0,0.0,0.08
+CH,Switzerland,Western Europe,Fondue,staple,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.4,0.32,0.0,0.32,0.0,0.0,0.08
+CH,Switzerland,Western Europe,Fondue,staple,high,https://en.wikipedia.org/wiki/National_dish,wine,Liquid,acidic,0.4,0.32,0.0,0.32,0.0,0.0,0.08
+SY,Syria,Western Asia,Kibbeh,dumpling,high,https://en.wikipedia.org/wiki/National_dish,bulgur,Grain,gluten,0.1,0.0,0.0,0.22,0.24,0.0,0.08
+SY,Syria,Western Asia,Kibbeh,dumpling,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.08
+SY,Syria,Western Asia,Kibbeh,dumpling,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.1,0.0,0.0,0.22,0.24,0.0,0.08
+SY,Syria,Western Asia,Kibbeh,dumpling,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.1,0.0,0.0,0.22,0.24,0.0,0.08
+TJ,Tajikistan,Central Asia,Qurutob,staple,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.4,0.64,0.0,0.32,0.24,0.0,0.08
+TJ,Tajikistan,Central Asia,Qurutob,staple,high,https://en.wikipedia.org/wiki/National_dish,cucumber,Vegetable,,0.4,0.64,0.0,0.32,0.24,0.0,0.08
+TJ,Tajikistan,Central Asia,Qurutob,staple,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.4,0.64,0.0,0.32,0.24,0.0,0.08
+TJ,Tajikistan,Central Asia,Qurutob,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.64,0.0,0.32,0.24,0.0,0.08
+TJ,Tajikistan,Central Asia,Qurutob,staple,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.4,0.64,0.0,0.32,0.24,0.0,0.08
+TJ,Tajikistan,Central Asia,Qurutob,staple,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.4,0.64,0.0,0.32,0.24,0.0,0.08
+TJ,Tajikistan,Central Asia,Qurutob,staple,high,https://en.wikipedia.org/wiki/National_dish,yogurt,Dairy,"acidic,milk_protein",0.4,0.64,0.0,0.32,0.24,0.0,0.08
+TZ,Tanzania,Eastern Africa,Chipsi mayai,street_food,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.1,0.0,0.0,0.22,0.24,0.0,0.0
+TZ,Tanzania,Eastern Africa,Chipsi mayai,street_food,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.1,0.0,0.0,0.22,0.24,0.0,0.0
+TZ,Tanzania,Eastern Africa,Chipsi mayai,street_food,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.1,0.0,0.0,0.22,0.24,0.0,0.0
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,bean sprouts,Vegetable,,0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,fish sauce,Seasoning,"salt,umami",0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,peanuts,Protein,"fat,umami,allergen:peanut",0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,prawn,Protein,umami,0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,rice noodles,Grain,,0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,shallot,Vegetable,pungent,0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,sugar,Sweetener,sweet,0.7,0.64,0.44,0.98,0.24,0.0,0.08
+TH,Thailand,South-Eastern Asia,Pad thai,noodle_dish,high,https://en.wikipedia.org/wiki/National_dish,tamarind,Acid,"acidic,sweet",0.7,0.64,0.44,0.98,0.24,0.0,0.08
 TL,Timor-Leste,South-Eastern Asia,Batar daan,stew,low,https://en.wikipedia.org/wiki/East_Timorese_cuisine,corn,Grain,sweet,0.1,0.0,0.44,0.22,0.0,0.0,0.08
 TL,Timor-Leste,South-Eastern Asia,Batar daan,stew,low,https://en.wikipedia.org/wiki/East_Timorese_cuisine,mung beans,Protein,umami,0.1,0.0,0.44,0.22,0.0,0.0,0.08
 TL,Timor-Leste,South-Eastern Asia,Batar daan,stew,low,https://en.wikipedia.org/wiki/East_Timorese_cuisine,onion,Vegetable,pungent,0.1,0.0,0.44,0.22,0.0,0.0,0.08
 TL,Timor-Leste,South-Eastern Asia,Batar daan,stew,low,https://en.wikipedia.org/wiki/East_Timorese_cuisine,pumpkin,Vegetable,sweet,0.1,0.0,0.44,0.22,0.0,0.0,0.08
-TG,Togo,Western Africa,Fufu,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TO,Tonga,Polynesia,Ota ika,seafood,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TT,Trinidad and Tobago,Caribbean,Doubles,street_food,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TN,Tunisia,Northern Africa,Couscous,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TR,Turkey,Western Asia,Doner kebab,grilled_meat,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-TM,Turkmenistan,Central Asia,Palow,rice_dish,low,https://en.wikipedia.org/wiki/Turkmen_cuisine,,,,,,,,,,
-TV,Tuvalu,Polynesia,Pulaka,staple,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-UG,Uganda,Eastern Africa,Matooke,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-UA,Ukraine,Eastern Europe,Borscht,soup,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-AE,United Arab Emirates,Western Asia,Harees,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-GB,United Kingdom,Northern Europe,Full breakfast,breakfast,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-US,United States,Northern America,Apple pie,dessert,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-UY,Uruguay,South America,Chivito,street_food,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-UZ,Uzbekistan,Central Asia,Plov,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-VU,Vanuatu,Melanesia,Laplap,casserole,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-VE,Venezuela,South America,Pabellon criollo,rice_dish,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,medium,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,,,,,,,,,,
-YE,Yemen,Western Asia,Saltah,stew,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ZM,Zambia,Eastern Africa,Nshima,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
-ZW,Zimbabwe,Eastern Africa,Sadza,staple,medium,https://en.wikipedia.org/wiki/National_dish,,,,,,,,,,
+TG,Togo,Western Africa,Fufu,staple,high,https://en.wikipedia.org/wiki/National_dish,cassava,Vegetable,,0.0,0.0,0.22,0.0,0.0,0.0,0.0
+TG,Togo,Western Africa,Fufu,staple,high,https://en.wikipedia.org/wiki/National_dish,plantain,Vegetable,sweet,0.0,0.0,0.22,0.0,0.0,0.0,0.0
+TG,Togo,Western Africa,Fufu,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.0,0.0,0.22,0.0,0.0,0.0,0.0
+TO,Tonga,Polynesia,Ota ika,seafood,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.2,0.64,0.22,0.44,0.24,0.0,0.16
+TO,Tonga,Polynesia,Ota ika,seafood,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.2,0.64,0.22,0.44,0.24,0.0,0.16
+TO,Tonga,Polynesia,Ota ika,seafood,high,https://en.wikipedia.org/wiki/National_dish,fish,Protein,umami,0.2,0.64,0.22,0.44,0.24,0.0,0.16
+TO,Tonga,Polynesia,Ota ika,seafood,high,https://en.wikipedia.org/wiki/National_dish,lime,Acid,acidic,0.2,0.64,0.22,0.44,0.24,0.0,0.16
+TO,Tonga,Polynesia,Ota ika,seafood,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.2,0.64,0.22,0.44,0.24,0.0,0.16
+TO,Tonga,Polynesia,Ota ika,seafood,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.2,0.64,0.22,0.44,0.24,0.0,0.16
+TT,Trinidad and Tobago,Caribbean,Doubles,street_food,high,https://en.wikipedia.org/wiki/National_dish,chickpeas,Protein,umami,0.1,0.0,0.0,0.22,0.0,0.5,1.0
+TT,Trinidad and Tobago,Caribbean,Doubles,street_food,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.1,0.0,0.0,0.22,0.0,0.5,1.0
+TT,Trinidad and Tobago,Caribbean,Doubles,street_food,high,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.1,0.0,0.0,0.22,0.0,0.5,1.0
+TT,Trinidad and Tobago,Caribbean,Doubles,street_food,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.1,0.0,0.0,0.22,0.0,0.5,1.0
+TT,Trinidad and Tobago,Caribbean,Doubles,street_food,high,https://en.wikipedia.org/wiki/National_dish,turmeric,Seasoning,"bitter,pungent",0.1,0.0,0.0,0.22,0.0,0.5,1.0
+TT,Trinidad and Tobago,Caribbean,Doubles,street_food,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.1,0.0,0.0,0.22,0.0,0.5,1.0
+TN,Tunisia,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,chickpeas,Protein,umami,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+TN,Tunisia,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,harissa,Seasoning,pungent,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+TN,Tunisia,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+TN,Tunisia,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,olive oil,Fat,fat,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+TN,Tunisia,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+TN,Tunisia,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,semolina,Grain,gluten,0.3,0.32,0.0,0.66,0.24,0.0,0.53
+TN,Tunisia,Northern Africa,Couscous,staple,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.3,0.32,0.0,0.66,0.24,0.0,0.53
+TR,Turkey,Western Asia,Doner kebab,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,0.5,0.64,0.0,0.54,0.0,0.0,0.08
+TR,Turkey,Western Asia,Doner kebab,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.5,0.64,0.0,0.54,0.0,0.0,0.08
+TR,Turkey,Western Asia,Doner kebab,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.64,0.0,0.54,0.0,0.0,0.08
+TR,Turkey,Western Asia,Doner kebab,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.64,0.0,0.54,0.0,0.0,0.08
+TR,Turkey,Western Asia,Doner kebab,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.5,0.64,0.0,0.54,0.0,0.0,0.08
+TR,Turkey,Western Asia,Doner kebab,grilled_meat,high,https://en.wikipedia.org/wiki/National_dish,yogurt,Dairy,"acidic,milk_protein",0.5,0.64,0.0,0.54,0.0,0.0,0.08
+TM,Turkmenistan,Central Asia,Palow,rice_dish,medium,https://en.wikipedia.org/wiki/Turkmen_cuisine,carrot,Vegetable,sweet,0.4,0.0,0.22,0.32,0.24,0.25,0.61
+TM,Turkmenistan,Central Asia,Palow,rice_dish,medium,https://en.wikipedia.org/wiki/Turkmen_cuisine,cumin,Seasoning,"pungent,bitter",0.4,0.0,0.22,0.32,0.24,0.25,0.61
+TM,Turkmenistan,Central Asia,Palow,rice_dish,medium,https://en.wikipedia.org/wiki/Turkmen_cuisine,garlic,Vegetable,pungent,0.4,0.0,0.22,0.32,0.24,0.25,0.61
+TM,Turkmenistan,Central Asia,Palow,rice_dish,medium,https://en.wikipedia.org/wiki/Turkmen_cuisine,lamb,Protein,umami,0.4,0.0,0.22,0.32,0.24,0.25,0.61
+TM,Turkmenistan,Central Asia,Palow,rice_dish,medium,https://en.wikipedia.org/wiki/Turkmen_cuisine,onion,Vegetable,pungent,0.4,0.0,0.22,0.32,0.24,0.25,0.61
+TM,Turkmenistan,Central Asia,Palow,rice_dish,medium,https://en.wikipedia.org/wiki/Turkmen_cuisine,rice,Grain,,0.4,0.0,0.22,0.32,0.24,0.25,0.61
+TM,Turkmenistan,Central Asia,Palow,rice_dish,medium,https://en.wikipedia.org/wiki/Turkmen_cuisine,salt,Seasoning,salt,0.4,0.0,0.22,0.32,0.24,0.25,0.61
+TM,Turkmenistan,Central Asia,Palow,rice_dish,medium,https://en.wikipedia.org/wiki/Turkmen_cuisine,vegetable oil,Fat,fat,0.4,0.0,0.22,0.32,0.24,0.25,0.61
+TV,Tuvalu,Polynesia,Pulaka,staple,medium,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+TV,Tuvalu,Polynesia,Pulaka,staple,medium,https://en.wikipedia.org/wiki/National_dish,taro,Vegetable,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+TV,Tuvalu,Polynesia,Pulaka,staple,medium,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+UG,Uganda,Eastern Africa,Matooke,staple,high,https://en.wikipedia.org/wiki/National_dish,banana leaves,Vegetable,,0.1,0.0,0.22,0.22,0.24,0.0,0.0
+UG,Uganda,Eastern Africa,Matooke,staple,high,https://en.wikipedia.org/wiki/National_dish,peanuts,Protein,"fat,umami,allergen:peanut",0.1,0.0,0.22,0.22,0.24,0.0,0.0
+UG,Uganda,Eastern Africa,Matooke,staple,high,https://en.wikipedia.org/wiki/National_dish,plantain,Vegetable,sweet,0.1,0.0,0.22,0.22,0.24,0.0,0.0
+UG,Uganda,Eastern Africa,Matooke,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.1,0.0,0.22,0.22,0.24,0.0,0.0
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,beetroot,Vegetable,sweet,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,cabbage,Vegetable,,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,sour cream,Dairy,"acidic,fat,milk_protein",0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,tomato paste,Seasoning,"umami,acidic",0.5,0.96,0.44,0.54,0.24,0.0,0.16
+UA,Ukraine,Eastern Europe,Borscht,soup,high,https://en.wikipedia.org/wiki/National_dish,vinegar,Acid,acidic,0.5,0.96,0.44,0.54,0.24,0.0,0.16
+AE,United Arab Emirates,Western Asia,Harees,staple,high,https://en.wikipedia.org/wiki/National_dish,chicken,Protein,umami,0.4,0.0,0.22,0.32,0.24,0.0,0.45
+AE,United Arab Emirates,Western Asia,Harees,staple,high,https://en.wikipedia.org/wiki/National_dish,cinnamon,Seasoning,"sweet,pungent",0.4,0.0,0.22,0.32,0.24,0.0,0.45
+AE,United Arab Emirates,Western Asia,Harees,staple,high,https://en.wikipedia.org/wiki/National_dish,cracked wheat,Grain,gluten,0.4,0.0,0.22,0.32,0.24,0.0,0.45
+AE,United Arab Emirates,Western Asia,Harees,staple,high,https://en.wikipedia.org/wiki/National_dish,ghee,Dairy,"fat,milk_protein",0.4,0.0,0.22,0.32,0.24,0.0,0.45
+AE,United Arab Emirates,Western Asia,Harees,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.4,0.0,0.22,0.32,0.24,0.0,0.45
+GB,United Kingdom,Northern Europe,Full breakfast,breakfast,high,https://en.wikipedia.org/wiki/National_dish,bacon,Protein,"salt,umami",1.0,0.32,0.0,1.0,0.0,0.0,0.0
+GB,United Kingdom,Northern Europe,Full breakfast,breakfast,high,https://en.wikipedia.org/wiki/National_dish,bread,Grain,gluten,1.0,0.32,0.0,1.0,0.0,0.0,0.0
+GB,United Kingdom,Northern Europe,Full breakfast,breakfast,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,1.0,0.32,0.0,1.0,0.0,0.0,0.0
+GB,United Kingdom,Northern Europe,Full breakfast,breakfast,high,https://en.wikipedia.org/wiki/National_dish,mushroom,Vegetable,umami,1.0,0.32,0.0,1.0,0.0,0.0,0.0
+GB,United Kingdom,Northern Europe,Full breakfast,breakfast,high,https://en.wikipedia.org/wiki/National_dish,sausage,Protein,"salt,umami",1.0,0.32,0.0,1.0,0.0,0.0,0.0
+GB,United Kingdom,Northern Europe,Full breakfast,breakfast,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",1.0,0.32,0.0,1.0,0.0,0.0,0.0
+US,United States,Northern America,Apple pie,dessert,high,https://en.wikipedia.org/wiki/National_dish,apple,Fruit,"sweet,acidic",0.0,0.64,0.74,0.0,0.24,0.0,0.45
+US,United States,Northern America,Apple pie,dessert,high,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.0,0.64,0.74,0.0,0.24,0.0,0.45
+US,United States,Northern America,Apple pie,dessert,high,https://en.wikipedia.org/wiki/National_dish,cinnamon,Seasoning,"sweet,pungent",0.0,0.64,0.74,0.0,0.24,0.0,0.45
+US,United States,Northern America,Apple pie,dessert,high,https://en.wikipedia.org/wiki/National_dish,lemon,Acid,acidic,0.0,0.64,0.74,0.0,0.24,0.0,0.45
+US,United States,Northern America,Apple pie,dessert,high,https://en.wikipedia.org/wiki/National_dish,sugar,Sweetener,sweet,0.0,0.64,0.74,0.0,0.24,0.0,0.45
+US,United States,Northern America,Apple pie,dessert,high,https://en.wikipedia.org/wiki/National_dish,wheat flour,Grain,gluten,0.0,0.64,0.74,0.0,0.24,0.0,0.45
+UY,Uruguay,South America,Chivito,street_food,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,1.0,0.64,0.0,1.0,0.24,0.0,0.0
+UY,Uruguay,South America,Chivito,street_food,high,https://en.wikipedia.org/wiki/National_dish,cheese,Dairy,"salt,umami,milk_protein",1.0,0.64,0.0,1.0,0.24,0.0,0.0
+UY,Uruguay,South America,Chivito,street_food,high,https://en.wikipedia.org/wiki/National_dish,egg,Protein,umami,1.0,0.64,0.0,1.0,0.24,0.0,0.0
+UY,Uruguay,South America,Chivito,street_food,high,https://en.wikipedia.org/wiki/National_dish,ham,Protein,"salt,umami",1.0,0.64,0.0,1.0,0.24,0.0,0.0
+UY,Uruguay,South America,Chivito,street_food,high,https://en.wikipedia.org/wiki/National_dish,mayonnaise,Fat,"fat,acidic",1.0,0.64,0.0,1.0,0.24,0.0,0.0
+UY,Uruguay,South America,Chivito,street_food,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",1.0,0.64,0.0,1.0,0.24,0.0,0.0
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,carrot,Vegetable,sweet,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,chickpeas,Protein,umami,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,cumin,Seasoning,"pungent,bitter",0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,lamb,Protein,umami,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,onion,Vegetable,pungent,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,raisin,Fruit,sweet,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+UZ,Uzbekistan,Central Asia,Plov,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,vegetable oil,Fat,fat,0.5,0.0,0.52,0.54,0.24,0.25,0.61
+VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/National_dish,banana leaves,Vegetable,,0.1,0.0,0.22,0.22,0.24,0.0,0.0
+VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/National_dish,coconut milk,Liquid,"fat,sweet",0.1,0.0,0.22,0.22,0.24,0.0,0.0
+VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/National_dish,pork,Protein,umami,0.1,0.0,0.22,0.22,0.24,0.0,0.0
+VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/National_dish,taro,Vegetable,,0.1,0.0,0.22,0.22,0.24,0.0,0.0
+VU,Vanuatu,Melanesia,Laplap,casserole,high,https://en.wikipedia.org/wiki/National_dish,yam,Vegetable,,0.1,0.0,0.22,0.22,0.24,0.0,0.0
+VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,black pepper,Seasoning,pungent,0.7,0.0,0.0,0.42,0.48,0.0,0.53
+VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,butter,Dairy,"fat,milk_protein",0.7,0.0,0.0,0.42,0.48,0.0,0.53
+VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,cream,Dairy,"fat,milk_protein",0.7,0.0,0.0,0.42,0.48,0.0,0.53
+VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,parmesan,Dairy,"salt,umami,milk_protein",0.7,0.0,0.0,0.42,0.48,0.0,0.53
+VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,pasta,Grain,gluten,0.7,0.0,0.0,0.42,0.48,0.0,0.53
+VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.7,0.0,0.0,0.42,0.48,0.0,0.53
+VA,Vatican City,Southern Europe,Fettuccine alla Papalina,pasta,low,https://en.wikipedia.org/wiki/National_dish,shallot,Vegetable,pungent,0.7,0.0,0.0,0.42,0.48,0.0,0.53
+VE,Venezuela,South America,Pabellón criollo,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,beef,Protein,umami,0.2,0.0,0.22,0.44,0.0,0.0,0.0
+VE,Venezuela,South America,Pabellón criollo,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,black beans,Protein,umami,0.2,0.0,0.22,0.44,0.0,0.0,0.0
+VE,Venezuela,South America,Pabellón criollo,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,plantain,Vegetable,sweet,0.2,0.0,0.22,0.44,0.0,0.0,0.0
+VE,Venezuela,South America,Pabellón criollo,rice_dish,high,https://en.wikipedia.org/wiki/National_dish,rice,Grain,,0.2,0.0,0.22,0.44,0.0,0.0,0.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,beef,Protein,umami,0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,cilantro,Seasoning,pungent,0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,cinnamon,Seasoning,"sweet,pungent",0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,fish sauce,Seasoning,"salt,umami",0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,ginger,Vegetable,pungent,0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,lime,Acid,acidic,0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,onion,Vegetable,pungent,0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,rice noodles,Grain,,0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,salt,Seasoning,salt,0.8,0.32,0.22,0.64,0.0,0.0,1.0
+VN,Vietnam,South-Eastern Asia,Pho,noodle_dish,high,https://en.wikipedia.org/wiki/Ph%E1%BB%9F,star anise,Seasoning,pungent,0.8,0.32,0.22,0.64,0.0,0.0,1.0
+YE,Yemen,Western Asia,Saltah,stew,high,https://en.wikipedia.org/wiki/National_dish,chili pepper,Vegetable,pungent,0.1,0.32,0.0,0.22,0.0,0.25,0.16
+YE,Yemen,Western Asia,Saltah,stew,high,https://en.wikipedia.org/wiki/National_dish,fenugreek,Seasoning,bitter,0.1,0.32,0.0,0.22,0.0,0.25,0.16
+YE,Yemen,Western Asia,Saltah,stew,high,https://en.wikipedia.org/wiki/National_dish,garlic,Vegetable,pungent,0.1,0.32,0.0,0.22,0.0,0.25,0.16
+YE,Yemen,Western Asia,Saltah,stew,high,https://en.wikipedia.org/wiki/National_dish,potato,Vegetable,,0.1,0.32,0.0,0.22,0.0,0.25,0.16
+YE,Yemen,Western Asia,Saltah,stew,high,https://en.wikipedia.org/wiki/National_dish,tomato,Vegetable,"acidic,umami",0.1,0.32,0.0,0.22,0.0,0.25,0.16
+ZM,Zambia,Eastern Africa,Nshima,staple,high,https://en.wikipedia.org/wiki/National_dish,maize flour,Grain,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+ZM,Zambia,Eastern Africa,Nshima,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+ZM,Zambia,Eastern Africa,Nshima,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+ZW,Zimbabwe,Eastern Africa,Sadza,staple,high,https://en.wikipedia.org/wiki/National_dish,maize flour,Grain,,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+ZW,Zimbabwe,Eastern Africa,Sadza,staple,high,https://en.wikipedia.org/wiki/National_dish,salt,Seasoning,salt,0.3,0.0,0.0,0.1,0.0,0.0,0.0
+ZW,Zimbabwe,Eastern Africa,Sadza,staple,high,https://en.wikipedia.org/wiki/National_dish,water,Liquid,,0.3,0.0,0.0,0.1,0.0,0.0,0.0

@@ -920,7 +920,7 @@ fn check_safety(recipe: &Recipe, ing: &[(String, Type)], diags: &mut Vec<Diagnos
                         cooked.insert(food.clone());
                         rested.insert(food);
                     }
-                    Prim::Cool { .. } | Prim::Season { .. } | Prim::Stir { .. } | Prim::Blend { .. } | Prim::Dry { .. } | Prim::Temper { .. } | Prim::Chop { .. } | Prim::Mash { .. } | Prim::Ferment { .. } | Prim::Press { .. } | Prim::Request { .. } => {}
+                    Prim::Cool { .. } | Prim::Season { .. } | Prim::Stir { .. } | Prim::Blend { .. } | Prim::Dry { .. } | Prim::Temper { .. } | Prim::Chop { .. } | Prim::Ferment { .. } | Prim::Press { .. } | Prim::Request { .. } => {}
                 }
             }
         }

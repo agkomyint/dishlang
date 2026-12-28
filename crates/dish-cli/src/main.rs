@@ -251,6 +251,9 @@ fn run_test(args: &[String]) -> Result<(), String> {
         }
     }
 
+    if drifted > 0 {
+        println!("\n  {drifted} prediction(s) drifted — the recipe or the model changed.");
+    }
     if failed > 0 {
         return Err(format!("{failed} expectation(s) failed"));
     }

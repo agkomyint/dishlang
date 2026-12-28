@@ -1,0 +1,46 @@
+# Pan-seared salmon with lemon butter.
+#
+# A complete, cookable recipe in Dish. Every number here is real: 300 g of fish,
+# a 1 kW pan, 54 °C in the centre. The checker will tell you the truth about it
+# rather than flattering it.
+
+recipe SearedSalmon {
+  serves 2
+
+  ingredient salmon: Seafood = 300 g
+  ingredient salt: Seasoning = 4 g
+  ingredient black_pepper: Seasoning = 1 g
+  ingredient butter: Fat = 30 g
+  ingredient lemon: Acid = 15 g
+  ingredient parsley: Vegetable = 5 g
+  ingredient pan: Vessel [conduction]
+
+  step prepare {
+    temper(salmon, to: 18 °C)
+    dry(salmon)
+    season(salmon, with: salt)
+    season(salmon, with: black_pepper)
+  }
+
+  step sear {
+    heat(pan, power: 1.4 kW, until: 200 °C)
+    place(salmon, in: pan)
+    wait(until: 50 °C)
+  }
+
+  step finish {
+    rest(salmon, until: 52 °C)
+    season(salmon, with: lemon)
+    season(salmon, with: parsley)
+  }
+
+  serve salmon
+
+  expect(core, at_least: 50 °C)
+  expect(browning, at_least: 0.30)
+  expect(juiciness, at_least: 0.70)
+  expect(danger_zone, at_most: 2 h)
+
+  predict(browning, value: 0.56)
+  measure(core, value: 52 °C)
+}

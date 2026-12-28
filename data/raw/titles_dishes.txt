@@ -6,7 +6,7 @@ Ajiaco
 Ambuyat
 Apple pie
 Asado
-Attieke
+Attiéké
 Bacalhau
 Baleada
 Barbajuan
@@ -15,17 +15,17 @@ Beef stroganoff
 Beshbarmak
 Bigos
 Biryani
+Bissau-Guinean cuisine
 Bobotie
 Borscht
 Bosnian pot
+Braai
 Breadfruit
 Buuz
 Cachupa
-Caldo de mancarra
 Calulu
 Casado
 Cassava
-Cevapi
 Chadian cuisine
 Chilli crab
 Chipsi mayai
@@ -52,14 +52,13 @@ Encebollado
 Escargot
 Escudella i carn d'olla
 Falafel
-Farikal
 Feijoada (Brazilian dish)
-Fettuccine alla papalina
 Fish amok
 Fondue
 Fufu
 Ful medames
 Full breakfast
+Fårikål
 Gallo pinto
 Goulash
 Greek salad
@@ -74,7 +73,6 @@ Judd mat Gaardebounen
 Kabsa
 Kabuli palaw
 Kama (food)
-Kapana (food)
 Kasespatzle
 Khachapuri
 Khash (dish)
@@ -86,7 +84,7 @@ Kuli-kuli
 Lamb and mutton
 Laplap
 Larb
-Mamaliga
+List of Italian foods and drinks
 Mansaf
 Maqluba
 Mas huni
@@ -100,25 +98,26 @@ Moambe chicken
 Mohinga
 Moules-frites
 Mountain chicken
+Mămăligă
 Naengmyeon
+Namibian cuisine
 Nasi goreng
 Nasi lemak
 Nauruan cuisine
-Ndole
-Njeguski prsut
+Ndolé
+Njeguški pršut
 Nshima
 Nsima
 Oil down
-Pabellon criollo
+Pabellón criollo
 Pad thai
 Palauan cuisine
 Palusami
-Panipopo
 Papua New Guinean cuisine
 Pavlova (food)
 Peanut stew
 Peking duck
-Pepian
+Pepián
 Peruvian ceviche
 Pho
 Pierogi
@@ -135,19 +134,19 @@ Rice and curry (Sri Lanka)
 Riz gras
 Romazava
 Ropa vieja
-Ruisleipa
+Ruisleipä
 Rye bread
 Sadza
 Saint Kitts and Nevis cuisine
 Saint Lucian cuisine
 Saleeg
 Saltah
-Saltenas
+Salteñas
+Samoan cuisine
 Sancocho
 Schweinshaxe
 Seswaa
 Seychellois cuisine
-Shisa nyama
 Shopska salad
 Shuwa
 Sierra Leonean cuisine
@@ -158,19 +157,20 @@ Sopa paraguaya
 Souvla
 Spanish omelette
 Stamppot
-Stegt flaesk
+Stegt flæsk
 Stuffat tal-Fenek
 Succotash
 Sushi
 Taco
 Tavce gravce
-Tave kosi
+Tavë kosi
 Thieboudienne
 Torta Tre Monti
 Tuwon shinkafa
 Ugali
-Vepro knedlo zelo
+Vepřo knedlo zelo
 Wat (food)
 Wiener schnitzel
 Yassa (food)
-Zagorski strukli
+Zagorski štrukli
+Ćevapi
