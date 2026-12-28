@@ -1,0 +1,34 @@
+# Tomato soup — written from docs/language.md, then built.
+#
+# Nothing here is special-cased. It uses only the vocabulary in the reference:
+# Fruit, Vegetable, Liquid, Fat, Seasoning, Vessel with capabilities, the
+# primitives heat/place/combine/season/wait, and three assertions.
+
+recipe TomatoSoup {
+  ingredient tomato: Fruit = 800 g
+  ingredient onion: Vegetable = 150 g
+  ingredient stock: Liquid = 500 ml
+  ingredient butter: Fat = 40 g
+  ingredient salt: Seasoning = 12 g
+  ingredient pot: Vessel [conduction, holds_liquid]
+
+  step sweat {
+    heat(pot, power: 800 W, until: 110 °C)
+    place(butter, in: pot)
+    place(onion, in: pot)
+    wait(until: 10 min)
+  }
+
+  step build {
+    combine(tomato, into: pot)
+    combine(stock, into: pot)
+    season(tomato, with: salt)
+    wait(until: 25 min)
+  }
+
+  serve tomato
+
+  expect(saltiness, at_least: 0.60)
+  expect(umami, at_least: 0.40)
+  expect(duration, at_most: 45 min)
+}

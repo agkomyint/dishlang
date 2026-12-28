@@ -279,6 +279,33 @@ The three-protein tenderness model (myosin 40–52 °C, collagen >70 °C over ho
 is why a medium-rare steak is not called "underdone". Details and honest limits:
 [`docs/taste.md`](docs/taste.md).
 
+## One file, six outputs
+
+The `.dish` file is the source of truth. Everything else is a rendering of it.
+
+```
+$ dish check  soup.dish                  # grammar, units, safety, conflicts, appliances
+$ dish test   soup.dish                  # run the simulation, check the assertions
+$ dish run    soup.dish --driver print   # numbered instructions in the terminal
+$ dish run    soup.dish --driver sim     # temperature timeline + taste profile
+$ dish render soup.dish --format html    # a publishable page
+$ dish menu   soup.dish bread.dish       # combined profile + balance
+```
+
+`dish render` is the answer to "who uses this besides programmers": an author writes Dish,
+the reader gets a normal recipe page — ingredients, equipment, prose method, safety note and
+taste profile, with no code in sight.
+
+```
+1. Heat the pot over 800 W until it reaches 110 °C.
+2. Put the butter in the pot.
+3. Put the onion in the pot.
+4. Cook for 10 minutes.
+```
+
+See [`docs/language.md`](docs/language.md) for the complete vocabulary and grammar, and
+[`docs/tomato-soup.html`](docs/tomato-soup.html) for a rendered example.
+
 ## Build and run
 
 Rust 1.75+, no external crates.

@@ -7,8 +7,8 @@
 //!   dish help
 
 use dish_core::ast::{Recipe, Type, Value};
-use dish_driver::{PrintDriver, SimDriver};
-use dish_sim::Composition;
+use dish_driver::{PrintDriver, ProseDriver, SimDriver};
+use dish_sim::{Composition, Sensory};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -27,6 +27,7 @@ usage:
   dish check <recipe.dish>
   dish test <recipe.dish>
   dish menu <a.dish> <b.dish> ...
+  dish render <recipe.dish> [--format html|md] [--out <path>]
   dish methods
   dish help"
     );
@@ -51,6 +52,7 @@ fn run(args: &[String]) -> Result<(), String> {
         "check" => run_recipe(args, false),
         "test" => run_test(args),
         "menu" => run_menu(args),
+        "render" => run_render(args),
         other => Err(format!("unknown command `{other}` (try `dish help`)")),
     }
 }
@@ -330,6 +332,326 @@ fn run_menu(args: &[String]) -> Result<(), String> {
         println!("    - {n}");
     }
 
+    Ok(())
+}
+
+const RECIPE_CSS: &str = r#"
+:root{--ink:#1d1a17;--dim:#6b6259;--line:#e4ded4;--accent:#b4552a;--bg:#fdfbf7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Iowan Old Style",serif;line-height:1.66;font-size:17px}
+.page{max-width:44rem;margin:0 auto;padding:4rem 1.5rem 6rem}
+h1{font-size:2.4rem;line-height:1.08;margin:0 0 .5rem;letter-spacing:-.02em}
+.meta{color:var(--dim);font-style:italic;margin:0 0 2.6rem}
+h2{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+border-bottom:1px solid var(--line);padding-bottom:.45rem;margin:2.6rem 0 1rem;
+font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600}
+ul.ing{margin:0;padding:0;list-style:none;columns:2;column-gap:2.2rem}
+ul.ing li{padding:.22rem 0;break-inside:avoid}
+ol.method{padding-left:1.15rem;margin:0}
+ol.method li{margin-bottom:.95rem}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.84em;background:#f2ece2;padding:.05em .35em;border-radius:3px}
+.note{border-left:3px solid var(--accent);padding:.55rem 0 .55rem 1rem;color:var(--dim);font-size:.95rem;margin:0}
+.taste{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:var(--dim)}
+.taste div{display:flex;gap:.7rem;align-items:baseline;line-height:1.7}
+.taste b{display:inline-block;width:6.6rem;font-weight:400;color:var(--ink)}
+footer{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--dim);
+font-size:.72rem;font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.6}
+@media print{body{background:#fff;font-size:11pt}.page{padding:0;max-width:none}}
+"#;
+
+fn esc(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+}
+
+/// "SearSteak" → "Sear Steak"
+fn title_case(name: &str) -> String {
+    let mut out = String::new();
+    for (i, ch) in name.chars().enumerate() {
+        if i > 0 && ch.is_uppercase() {
+            out.push(' ');
+        }
+        out.push(ch);
+    }
+    out
+}
+
+fn strip_num(s: &str) -> &str {
+    match s.find(". ") {
+        Some(i) => &s[i + 2..],
+        None => s,
+    }
+}
+
+fn qty_display(v: &Value) -> Option<String> {
+    match v {
+        Value::Quantity { value, unit, .. } if !unit.is_empty() => {
+            Some(format!("{} {}", fmt_num(*value), unit))
+        }
+        _ => None,
+    }
+}
+
+fn fmt_num(v: f64) -> String {
+    if (v - v.round()).abs() < 1e-9 {
+        format!("{:.0}", v)
+    } else {
+        format!("{}", v)
+    }
+}
+
+fn ingredient_lines(recipe: &Recipe) -> Vec<String> {
+    let mut out = Vec::new();
+    for ing in &recipe.ingredients {
+        if !ing.ty.is_food() && ing.ty != Type::Seasoning {
+            continue;
+        }
+        let name = ing.name.replace('_', " ");
+        match ing.init.as_ref().and_then(qty_display) {
+            Some(q) => out.push(format!("{q} {name}")),
+            None => out.push(name),
+        }
+    }
+    out
+}
+
+fn equipment_lines(recipe: &Recipe) -> Vec<String> {
+    let mut out = Vec::new();
+    for ing in &recipe.ingredients {
+        if ing.ty != Type::Vessel {
+            continue;
+        }
+        let name = ing.name.replace('_', " ");
+        if ing.tags.is_empty() {
+            out.push(name);
+        } else {
+            let caps: Vec<&str> = ing.tags.iter().map(|t| t.name.as_str()).collect();
+            out.push(format!("{name} ({})", caps.join(", ")));
+        }
+    }
+    out
+}
+
+fn taste_rows(s: &Sensory) -> Vec<(&'static str, f64)> {
+    s.profile()
+}
+
+fn render_html(
+    recipe: &Recipe,
+    steps: &[String],
+    ings: &[String],
+    equip: &[String],
+    taste: &Sensory,
+    minutes: f64,
+    mass_g: f64,
+    safety: Option<&str>,
+    source: &str,
+) -> String {
+    let title = title_case(&recipe.name);
+    let mut h = String::new();
+    h.push_str("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">");
+    h.push_str("<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">");
+    h.push_str(&format!("<title>{}</title>", esc(&title)));
+    h.push_str("<style>");
+    h.push_str(RECIPE_CSS);
+    h.push_str("</style></head><body><div class=\"page\">");
+    h.push_str(&format!("<h1>{}</h1>", esc(&title)));
+    h.push_str(&format!(
+        "<p class=\"meta\">About {:.0} minutes · makes {:.0} g</p>",
+        minutes, mass_g
+    ));
+
+    h.push_str("<h2>Ingredients</h2><ul class=\"ing\">");
+    for i in ings {
+        h.push_str(&format!("<li>{}</li>", esc(i)));
+    }
+    h.push_str("</ul>");
+
+    if !equip.is_empty() {
+        h.push_str("<h2>Equipment</h2><ul class=\"ing\">");
+        for e in equip {
+            h.push_str(&format!("<li>{}</li>", esc(e)));
+        }
+        h.push_str("</ul>");
+    }
+
+    h.push_str("<h2>Method</h2><ol class=\"method\">");
+    for s in steps {
+        h.push_str(&format!("<li>{}</li>", esc(strip_num(s))));
+    }
+    h.push_str("</ol>");
+
+    if let Some(note) = safety {
+        h.push_str(&format!("<h2>Safety</h2><p class=\"note\">{}</p>", esc(note)));
+    }
+
+    h.push_str("<h2>Taste</h2><div class=\"taste\">");
+    for (name, v) in taste_rows(taste) {
+        let filled = (v.clamp(0.0, 1.0) * 20.0).round() as usize;
+        h.push_str(&format!(
+            "<div><b>{}</b><span>{}{}</span><span>{:.2}</span></div>",
+            name,
+            "█".repeat(filled),
+            "░".repeat(20 - filled),
+            v
+        ));
+    }
+    h.push_str("</div>");
+
+    h.push_str(&format!(
+        "<footer>Generated from <code>{}</code> by Dish. \
+         The recipe file is the source of truth; this page is one rendering of it.</footer>",
+        esc(source)
+    ));
+    h.push_str("</div></body></html>");
+    h
+}
+
+fn render_md(
+    recipe: &Recipe,
+    steps: &[String],
+    ings: &[String],
+    equip: &[String],
+    taste: &Sensory,
+    minutes: f64,
+    mass_g: f64,
+    safety: Option<&str>,
+    source: &str,
+) -> String {
+    let mut m = String::new();
+    m.push_str(&format!("# {}\n\n", title_case(&recipe.name)));
+    m.push_str(&format!("*About {:.0} minutes · makes {:.0} g*\n\n", minutes, mass_g));
+
+    m.push_str("## Ingredients\n\n");
+    for i in ings {
+        m.push_str(&format!("- {i}\n"));
+    }
+    m.push('\n');
+
+    if !equip.is_empty() {
+        m.push_str("## Equipment\n\n");
+        for e in equip {
+            m.push_str(&format!("- {e}\n"));
+        }
+        m.push('\n');
+    }
+
+    m.push_str("## Method\n\n");
+    for (i, s) in steps.iter().enumerate() {
+        m.push_str(&format!("{}. {}\n", i + 1, strip_num(s)));
+    }
+    m.push('\n');
+
+    if let Some(note) = safety {
+        m.push_str("## Safety\n\n");
+        m.push_str(&format!("> {note}\n\n"));
+    }
+
+    m.push_str("## Taste\n\n```\n");
+    for (name, v) in taste_rows(taste) {
+        let filled = (v.clamp(0.0, 1.0) * 20.0).round() as usize;
+        m.push_str(&format!(
+            "{:<11} {}{} {:.2}\n",
+            name,
+            "#".repeat(filled),
+            ".".repeat(20 - filled),
+            v
+        ));
+    }
+    m.push_str("```\n\n");
+    m.push_str(&format!(
+        "---\n\nGenerated from `{source}` by Dish.\n"
+    ));
+    m
+}
+
+/// `dish render <recipe.dish> [--format html|md] [--out <path>]`
+fn run_render(args: &[String]) -> Result<(), String> {
+    let mut path: Option<String> = None;
+    let mut format = String::from("html");
+    let mut out: Option<String> = None;
+
+    let mut i = 1;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--format" => {
+                i += 1;
+                format = args
+                    .get(i)
+                    .ok_or("`--format` needs a value (html or md)")?
+                    .clone();
+            }
+            "--out" => {
+                i += 1;
+                out = Some(args.get(i).ok_or("`--out` needs a path")?.clone());
+            }
+            other => path = Some(other.to_string()),
+        }
+        i += 1;
+    }
+
+    let path = path.ok_or("no recipe file given")?;
+    let recipe = load(&path)?;
+
+    let mut printer = ProseDriver::new();
+    dish_core::interp::run(&recipe, &mut printer)?;
+    let steps = printer.steps().to_vec();
+
+    let (name, mass, class) = food_of(&recipe);
+    let comp = composition_of(&recipe);
+    let mut sim = SimDriver::new(&name, mass, class.name(), comp);
+    dish_core::interp::run(&recipe, &mut sim)?;
+
+    let safety = class.safe_temp().map(|s| {
+        format!(
+            "Core temperature {:.0} °C. {}",
+            s.min_c,
+            s.note
+        )
+    });
+
+    let ings = ingredient_lines(&recipe);
+    let equip = equipment_lines(&recipe);
+    let minutes = sim.duration() / 60.0;
+
+    let body = match format.as_str() {
+        "md" | "markdown" => render_md(
+            &recipe,
+            &steps,
+            &ings,
+            &equip,
+            &sim.sensory(),
+            minutes,
+            mass,
+            safety.as_deref(),
+            &path,
+        ),
+        "html" => render_html(
+            &recipe,
+            &steps,
+            &ings,
+            &equip,
+            &sim.sensory(),
+            minutes,
+            mass,
+            safety.as_deref(),
+            &path,
+        ),
+        other => return Err(format!("unknown format `{other}` (html | md)")),
+    };
+
+    let target = out.unwrap_or_else(|| {
+        let stem = std::path::Path::new(&path)
+            .file_stem()
+            .map(|s| s.to_string_lossy().to_string())
+            .unwrap_or_else(|| "recipe".to_string());
+        format!("{stem}.{}", if format == "html" { "html" } else { "md" })
+    });
+
+    std::fs::write(&target, body).map_err(|e| format!("cannot write {target}: {e}"))?;
+    println!("wrote {target}");
     Ok(())
 }
 
