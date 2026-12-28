@@ -292,8 +292,95 @@ pub fn check(recipe: &Recipe) -> Vec<Diagnostic> {
     check_safety(recipe, &ing, &mut diags);
     check_conflicts(recipe, &mut diags);
     check_expects(recipe, &mut diags);
+    check_vessels(recipe, &mut diags);
 
     diags
+}
+
+/// What an action physically requires of its vessel.
+///
+/// A pan conducts; an oven holds a temperature; a pot holds water. A water bath
+/// cannot sear, and the checker should say so before you try.
+fn required_capability(action: &str) -> Option<(&'static str, &'static str)> {
+    Some(match action {
+        "heat" => ("conduction", "direct contact with a hot surface"),
+        "boil" => ("holds_liquid", "must hold water"),
+        "steam" => ("holds_liquid", "must hold water to make steam"),
+        "braise" => ("holds_liquid", "must hold the braising liquid"),
+        "deep_fry" => ("holds_oil", "must hold hot oil"),
+        "hold_at" | "roast" | "sous_vide" => ("temperature_control", "must hold a set temperature"),
+        _ => return None,
+    })
+}
+
+/// The vessel an action acts on, if any.
+fn vessel_of(action: &Action) -> Option<String> {
+    let named = |k: &str| -> Option<String> {
+        action.args.iter().find_map(|a| match a {
+            Arg::Named(n, v) if n.as_str() == k => match v {
+                Value::Ref(s) => Some(s.clone()),
+                _ => None,
+            },
+            _ => None,
+        })
+    };
+    if let Some(v) = named("vessel").or_else(|| named("in")) {
+        return Some(v);
+    }
+
+    let pos: Vec<&Value> = action
+        .args
+        .iter()
+        .filter_map(|a| match a {
+            Arg::Pos(v) => Some(v),
+            _ => None,
+        })
+        .collect();
+
+    let idx = match action.name.as_str() {
+        "heat" | "hold_at" | "boil" | "stir" => 0,
+        "sear" | "steam" | "braise" | "roast" | "sous_vide" | "deep_fry" => 1,
+        _ => return None,
+    };
+    match pos.get(idx) {
+        Some(Value::Ref(s)) => Some(s.clone()),
+        _ => None,
+    }
+}
+
+/// Vessels are appliances: they declare what they can do, and actions declare
+/// what they need. The checker matches the two.
+fn check_vessels(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
+    for step in &recipe.steps {
+        for action in &step.actions {
+            let Some((cap, why)) = required_capability(&action.name) else {
+                continue;
+            };
+            let Some(vessel) = vessel_of(action) else { continue };
+            let Some(ing) = recipe.ingredients.iter().find(|i| i.name == vessel) else {
+                continue;
+            };
+            if ing.ty != Type::Vessel {
+                continue;
+            }
+            if ing.tags.iter().any(|t| t.name == cap) {
+                continue;
+            }
+            let declared: Vec<&str> = ing.tags.iter().map(|t| t.name.as_str()).collect();
+            let list = if declared.is_empty() {
+                "nothing".to_string()
+            } else {
+                declared.join(", ")
+            };
+            diags.push(Diagnostic::error(
+                action.line,
+                format!(
+                    "`{vessel}` cannot do `{}` — it needs the `{cap}` capability ({why}); declared: {list}",
+                    action.name
+                ),
+            ));
+        }
+    }
 }
 
 /// Validate `expect(...)` assertions: known target, known comparison, right dimension.

@@ -198,6 +198,41 @@ only accumulates above it. Full taxonomy with sources:
 Techniques (`sear`, `pan_fry`, `deep_fry`, `roast`, `grill`, `boil`, `steam`, `poach`,
 `braise`, `sous_vide`) expand into these.
 
+## Vessels are appliances
+
+A vessel declares what it can **do**, and each action declares what it **needs**. The checker
+matches the two, so you cannot sear in an oven.
+
+```
+ingredient pan:  Vessel [conduction]
+ingredient oven: Vessel [temperature_control]
+ingredient pot:  Vessel [conduction, holds_liquid]
+```
+
+| Capability | Means | Required by |
+|---|---|---|
+| `conduction` | a hot surface food can touch | `heat`, `sear`, `pan_fry` |
+| `holds_liquid` | can hold water | `boil`→`boil`, `steam`, `braise` |
+| `holds_oil` | can hold hot oil | `deep_fry` |
+| `temperature_control` | holds a set temperature | `hold_at`, `roast`, `sous_vide` |
+
+```
+$ dish check examples/wrong-appliance.dish
+error (line 11): `oven` cannot do `heat` — it needs the `conduction` capability
+(direct contact with a hot surface); declared: temperature_control
+```
+
+### Why steps are not functions
+
+`step prep { … }` is a **label on a block**, not a function. Cooking is linear: you cannot
+call a step twice in parallel, it takes no arguments and returns nothing. Steps exist so the
+recipe reads like a procedure and so diagnostics can say "step sear".
+
+What is genuinely missing is **sub-recipes** — a soup that calls `Stock`. Because cooking is
+linear, that composition is *inlining with parameter substitution*, not a call: no recursion,
+no returns, no parallel invocation. It is not built yet, and pretending otherwise would
+invent semantics a kitchen does not have.
+
 ## Taste, and `dish test`
 
 You cannot derive flavour from physics — but you can compute a **sensory profile** from state

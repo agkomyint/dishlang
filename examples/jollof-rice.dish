@@ -10,7 +10,7 @@ recipe JollofRice {
   ingredient chili: Vegetable = 20 g
   ingredient oil: Fat = 50 g
   ingredient salt: Seasoning = 7 g
-  ingredient pot: Vessel
+  ingredient pot: Vessel [conduction, holds_liquid]
 
   step base {
     heat(pot, power: 1200 W, until: 160 °C)

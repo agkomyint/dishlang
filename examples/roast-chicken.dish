@@ -5,7 +5,7 @@
 
 recipe RoastChicken {
   ingredient chicken: Poultry = 900 g
-  ingredient oven: Vessel
+  ingredient oven: Vessel [temperature_control]
   ingredient salt: Seasoning
 
   step prep {

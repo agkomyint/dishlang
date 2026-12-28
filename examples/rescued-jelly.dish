@@ -7,7 +7,7 @@
 recipe RescuedJelly {
   ingredient pineapple: Fruit = 200 g [proteolytic]
   ingredient gelatin: Food = 10 g [gelling]
-  ingredient pot: Vessel
+  ingredient pot: Vessel [conduction, holds_liquid]
 
   step denature {
     place(pineapple, in: pot)

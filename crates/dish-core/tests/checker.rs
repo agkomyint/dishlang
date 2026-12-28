@@ -31,7 +31,7 @@ fn a_temperature_is_not_a_power() {
     let e = errors(
         r#"
         recipe Bad {
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             heat(pan, power: 20 °C, until: 180 °C)
           }
@@ -63,7 +63,7 @@ fn units_convert_to_base() {
     let recipe = parse(
         r#"
         recipe Units {
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             heat(pan, power: 1.2 kW, until: 180 °C)
           }
@@ -93,7 +93,7 @@ fn unknown_actions_are_rejected() {
     let e = errors(
         r#"
         recipe Bad {
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             microwave(pan)
           }
@@ -109,7 +109,7 @@ fn missing_arguments_are_reported() {
     let e = errors(
         r#"
         recipe Bad {
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             heat(pan)
           }
@@ -126,7 +126,7 @@ fn undeclared_names_are_caught() {
     let e = errors(
         r#"
         recipe Bad {
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             heat(wok, power: 1.2 kW, until: 180 °C)
           }
@@ -142,7 +142,7 @@ fn only_food_can_be_served() {
     let e = errors(
         r#"
         recipe Bad {
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           serve pan
         }
     "#,
@@ -159,7 +159,7 @@ fn undercooked_poultry_is_an_error() {
         r#"
         recipe Bad {
           ingredient chicken: Poultry = 900 g
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             heat(pan, power: 1.2 kW, until: 200 °C)
             place(chicken, in: pan)
@@ -180,7 +180,7 @@ fn poultry_at_74_is_accepted() {
         r#"
         recipe Good {
           ingredient chicken: Poultry = 900 g
-          ingredient oven: Vessel
+          ingredient oven: Vessel [temperature_control]
           step go {
             place(chicken, in: oven)
             hold_at(oven, at: 200 °C, for: 45 min)
@@ -235,7 +235,7 @@ fn medium_rare_steak_warns_but_compiles() {
         r#"
         recipe Steak {
           ingredient steak: Meat = 250 g
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             heat(pan, power: 1.2 kW, until: 180 °C)
             place(steak, in: pan)
@@ -252,7 +252,7 @@ fn medium_rare_steak_warns_but_compiles() {
         r#"
         recipe Steak {
           ingredient steak: Meat = 250 g
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             heat(pan, power: 1.2 kW, until: 180 °C)
             place(steak, in: pan)
@@ -273,7 +273,7 @@ fn meat_without_a_rest_is_warned() {
         r#"
         recipe Steak {
           ingredient steak: Meat = 250 g
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             heat(pan, power: 1.2 kW, until: 180 °C)
             place(steak, in: pan)
@@ -315,7 +315,7 @@ fn acid_and_dairy_warns() {
         recipe Cream {
           ingredient lemon: Acid = 20 g
           ingredient cream: Dairy = 200 g [milk_protein]
-          ingredient pot: Vessel
+          ingredient pot: Vessel [conduction, holds_liquid]
           step mix {
             place(cream, in: pot)
             place(lemon, in: pot)
@@ -335,7 +335,7 @@ fn an_acid_type_is_acidic_without_saying_so() {
         recipe Cream {
           ingredient vinegar: Acid = 10 g
           ingredient milk: Dairy = 200 g [milk_protein]
-          ingredient pot: Vessel
+          ingredient pot: Vessel [conduction, holds_liquid]
           step mix {
             place(milk, in: pot)
             place(vinegar, in: pot)
@@ -375,7 +375,7 @@ fn harmless_pairings_are_silent() {
         recipe Fine {
           ingredient butter: Fat = 40 g
           ingredient onion: Vegetable = 300 g
-          ingredient pot: Vessel
+          ingredient pot: Vessel [conduction, holds_liquid]
           step cook {
             heat(pot, power: 800 W, until: 110 °C)
             place(butter, in: pot)
@@ -398,7 +398,7 @@ fn heating_clears_the_proteolytic_tag() {
         recipe Jelly {
           ingredient pineapple: Fruit = 200 g [proteolytic]
           ingredient gelatin: Food = 10 g [gelling]
-          ingredient pot: Vessel
+          ingredient pot: Vessel [conduction, holds_liquid]
           step go {
             place(pineapple, in: pot)
             heat(pot, power: 800 W, until: 95 °C)
@@ -420,7 +420,7 @@ fn a_gentle_heat_does_not_clear_the_proteolytic_tag() {
         recipe Jelly {
           ingredient pineapple: Fruit = 200 g [proteolytic]
           ingredient gelatin: Food = 10 g [gelling]
-          ingredient pot: Vessel
+          ingredient pot: Vessel [conduction, holds_liquid]
           step go {
             place(pineapple, in: pot)
             heat(pot, power: 400 W, until: 70 °C)
@@ -435,6 +435,65 @@ fn a_gentle_heat_does_not_clear_the_proteolytic_tag() {
     assert!(e[0].contains("will never set"), "{e:?}");
 }
 
+#[test]
+fn an_oven_cannot_sear() {
+    let e = errors(
+        r#"
+        recipe Bad {
+          ingredient steak: Meat = 250 g
+          ingredient oven: Vessel [temperature_control]
+          step go {
+            heat(oven, power: 1.2 kW, until: 180 °C)
+            place(steak, in: oven)
+            wait(until: 54 °C)
+          }
+          serve steak
+        }
+    "#,
+    );
+    assert_eq!(e.len(), 1, "{e:?}");
+    assert!(e[0].contains("needs the `conduction` capability"), "{e:?}");
+}
+
+#[test]
+fn a_pan_cannot_hold_a_temperature() {
+    let e = errors(
+        r#"
+        recipe Bad {
+          ingredient chicken: Poultry = 900 g
+          ingredient pan: Vessel [conduction]
+          step go {
+            place(chicken, in: pan)
+            hold_at(pan, at: 200 °C, for: 45 min)
+            wait(until: 74 °C)
+          }
+          serve chicken
+        }
+    "#,
+    );
+    assert_eq!(e.len(), 1, "{e:?}");
+    assert!(
+        e[0].contains("needs the `temperature_control` capability"),
+        "{e:?}"
+    );
+}
+
+#[test]
+fn a_vessel_with_no_capabilities_is_reported() {
+    let e = errors(
+        r#"
+        recipe Bad {
+          ingredient pan: Vessel
+          step go {
+            heat(pan, power: 1.2 kW, until: 180 °C)
+          }
+        }
+    "#,
+    );
+    assert_eq!(e.len(), 1, "{e:?}");
+    assert!(e[0].contains("declared: nothing"), "{e:?}");
+}
+
 // ------------------------------------------------------------ techniques ----
 
 #[test]
@@ -443,7 +502,7 @@ fn techniques_type_check() {
         r#"
         recipe Tech {
           ingredient thigh: Poultry = 300 g
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction]
           step go {
             sear(thigh, in: pan, power: 1.2 kW, until: 74 °C)
           }
@@ -460,7 +519,7 @@ fn a_technique_checks_its_own_arguments() {
         r#"
         recipe Tech {
           ingredient thigh: Poultry = 300 g
-          ingredient pan: Vessel
+          ingredient pan: Vessel [conduction, holds_liquid]
           step go {
             sear(thigh, in: pan, power: 1.2 kW, until: 74 °C)
             steam(thigh, in: pan, for: 180 °C)

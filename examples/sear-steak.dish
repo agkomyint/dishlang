@@ -5,7 +5,7 @@
 
 recipe SearSteak {
   ingredient steak: Meat = 250 g
-  ingredient pan: Vessel
+  ingredient pan: Vessel [conduction]
   ingredient salt: Seasoning = 3 g
 
   step season_it {

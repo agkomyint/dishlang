@@ -7,7 +7,7 @@ recipe MisoSoup {
   ingredient stock: Liquid = 600 ml
   ingredient miso: Seasoning = 40 g
   ingredient mushroom: Vegetable = 100 g
-  ingredient pot: Vessel
+  ingredient pot: Vessel [conduction, holds_liquid]
 
   step build {
     heat(pot, power: 800 W, until: 95 °C)

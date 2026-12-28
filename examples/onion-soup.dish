@@ -7,7 +7,7 @@ recipe OnionSoup {
   ingredient onions: Vegetable = 600 g
   ingredient stock: Liquid = 1 l
   ingredient butter: Fat = 40 g
-  ingredient pot: Vessel
+  ingredient pot: Vessel [conduction, holds_liquid]
   ingredient salt: Seasoning
 
   step sweat {

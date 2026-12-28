@@ -1,0 +1,17 @@
+# WRONG on purpose. `dish check` must reject this.
+#
+# You cannot sear in an oven. `heat` needs a surface you can put food against;
+# an oven holds a temperature but has no contact surface.
+
+recipe OvenSear {
+  ingredient steak: Meat = 250 g
+  ingredient oven: Vessel [temperature_control]
+
+  step sear {
+    heat(oven, power: 1.2 kW, until: 180 °C)
+    place(steak, in: oven)
+    wait(until: 54 °C)
+  }
+
+  serve steak
+}
