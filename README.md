@@ -213,8 +213,12 @@ Recorded in [`LOG.md`](./LOG.md) as ADRs, including the reversal from Go to Rust
 prior art (schema.org, Cooklang, FlavorDB, Cookidoo, Moley), where it is genuinely useful,
 where it fails, and what would have to be true for it to matter.
 
-Short version: **the language is the cheap part, the checker is the product, the physics is
-the bottleneck — and the name needs to change.**
+[`docs/research-findings.md`](docs/research-findings.md) — the deep pass: pasteurisation is
+computable from published D- and z-values, the FDA cooling curve is checkable, and the
+existing market is logging software that cannot verify a recipe.
+
+Short version: **the language is the cheap part, the checker is the product, and the physics
+is the bottleneck.**
 
 ## License
 

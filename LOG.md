@@ -2,6 +2,43 @@
 
 Small, dated notes on what changed, what broke, and what I learned. Newest first.
 
+## 2026-12-29 — Day 4: deep research — pasteurisation is computable
+
+Researched food-science models, FDA regulation and the adjacent software market. Wrote
+`docs/research-findings.md`.
+
+**The result that matters.** Safety is not a temperature, it is a temperature *held for a
+time*. The standard model is first-order death kinetics with two published numbers per
+pathogen (D-value and z-value), and lethality of any temperature history is an integral:
+
+```
+LR(T) = (1 / D_ref) · 10^((T − T_ref) / z)
+log reduction = ∫ LR(T(t)) dt
+```
+
+Constants are published (Baldwin 2012; FDA 2011 baseline of 6-log *Listeria* = 2 min at
+70 °C, z = 7.5 °C). Beef, poultry and ground beef each have their own D/z pairs.
+
+**Why this changes the project.** The checker was an assertion; it can become an
+implementation of a standard model **validated against published table values**. Baldwin
+publishes e.g. 30 mm slab at 60 °C → 6-log *Listeria* in 115 min. A correct implementation
+reproduces that. That is the credibility upgrade the project needed, and it is testable.
+
+**Also found.**
+- FDA Food Code expresses safety as time-temperature curves: cool 57 → 21 °C in 2 h, then to
+  5 °C within 6 h total; reheat to 57 °C within 2 h. All statically checkable.
+- The HACCP software market (~$1.6–2.8 B, ~9 % CAGR) is **logging software**. Every vendor
+  records what happened. None verifies a recipe before it is cooked. That is the gap.
+- Allergen rollup is a graph problem, commercially crowded, legally sharp. Valuable, not
+  differentiating.
+
+**Verdict.** Good result, but it shrank the product: home cooks are out; this is B2B
+verification. Dish is a **verification layer for food procedures**, not a recipe language.
+Smaller claim, much stronger.
+
+**Next.** Implement the lethality integral and unit-test it against Baldwin's tables. Until
+that passes, the safety claim is unearned.
+
 ## 2026-12-29 — ADR 003: renamed Chef → Dish
 
 **Decided:** the project is **Dish**. Repo and crates are `dishlang` / `dish-*`; the CLI is
