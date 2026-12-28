@@ -1,0 +1,21 @@
+# Apple juice — extraction without fermentation.
+#
+# Same machinery as the beer, opposite outcome: press, do not ferment. The ABV
+# assertion is the interesting one, because it proves nothing fermented.
+
+recipe AppleJuice {
+  serves 4
+
+  ingredient apple: Fruit = 1000 g
+  ingredient lemon: Acid = 10 g
+
+  step extract {
+    press(apple)
+    season(apple, with: lemon)
+  }
+
+  serve apple
+
+  expect(abv, at_most: 0.5)
+  expect(sourness, at_least: 0.10)
+}

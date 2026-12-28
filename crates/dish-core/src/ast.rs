@@ -76,6 +76,8 @@ pub enum Type {
     Acid,
     Leavener,
     Sweetener,
+    Hop,
+    Yeast,
 }
 
 impl Type {
@@ -103,6 +105,8 @@ impl Type {
             "Acid" => Type::Acid,
             "Leavener" => Type::Leavener,
             "Sweetener" => Type::Sweetener,
+            "Hop" => Type::Hop,
+            "Yeast" => Type::Yeast,
             _ => return None,
         })
     }
@@ -131,6 +135,8 @@ impl Type {
             Type::Acid => "Acid",
             Type::Leavener => "Leavener",
             Type::Sweetener => "Sweetener",
+            Type::Hop => "Hop",
+            Type::Yeast => "Yeast",
         }
     }
 
@@ -153,6 +159,8 @@ impl Type {
                 | Type::Acid
                 | Type::Leavener
                 | Type::Sweetener
+                | Type::Hop
+                | Type::Yeast
         )
     }
 
@@ -238,12 +246,33 @@ pub struct Step {
     pub line: usize,
 }
 
-/// An assertion about the recipe's simulated outcome.
+/// What a recipe claims, and how it knows.
 ///
-/// `expect(core, at_least: 54 °C)` — a test, not a comment. `dish test` runs
-/// the simulation and checks it.
+/// - `Assert` — a requirement. Failing it fails the build.
+/// - `Predict` — what the author expects the model to say. Drift is reported.
+/// - `Measure` — an observation from a real cook. Compared against the prediction,
+///   never conflated with it.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ObsKind {
+    Assert,
+    Predict,
+    Measure,
+}
+
+impl ObsKind {
+    pub fn name(self) -> &'static str {
+        match self {
+            ObsKind::Assert => "assert",
+            ObsKind::Predict => "predict",
+            ObsKind::Measure => "measure",
+        }
+    }
+}
+
+/// A claim about the recipe: an assertion, a prediction, or a measurement.
 #[derive(Clone, Debug)]
 pub struct Expect {
+    pub kind: ObsKind,
     pub target: String,
     pub cmp: Option<String>,
     pub value: Option<Value>,
@@ -260,5 +289,7 @@ pub struct Recipe {
     pub excludes: Vec<String>,
     /// Assertions checked by `dish test`.
     pub expects: Vec<Expect>,
+    /// How many portions this recipe makes, if declared.
+    pub serves: Option<f64>,
     pub line: usize,
 }

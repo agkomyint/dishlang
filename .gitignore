@@ -1,2 +1,8 @@
 /target
 **/*.rs.bak
+
+# web app
+site/node_modules/
+site/.next/
+site/out/
+site/.vercel/

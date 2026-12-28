@@ -45,6 +45,18 @@ fn apply(prim: &Prim, default_food: Option<&str>, cooker: &mut dyn Cooker) -> Re
         }
         Prim::WaitTime { seconds } => cooker.wait_time(*seconds),
         Prim::Stir { vessel } => cooker.stir(vessel),
+        Prim::Blend { food } => cooker.blend(food),
+        Prim::Dry { food } => cooker.dry(food),
+        Prim::Temper { food, to_c } => cooker.temper(food, *to_c),
+        Prim::Chop { food, factor } => cooker.chop(food, *factor),
+        Prim::Fry {
+            vessel,
+            at_c,
+            seconds,
+        } => cooker.fry(vessel, *at_c, *seconds),
+        Prim::Mash { at_c, seconds } => cooker.mash(*at_c, *seconds),
+        Prim::Ferment { at_c, seconds } => cooker.ferment(*at_c, *seconds),
+        Prim::Press { food } => cooker.press(food),
         Prim::Rest { food, until_c } => cooker.rest(food, *until_c),
         Prim::Cool { food, to_c } => cooker.cool(food, *to_c),
         Prim::Season { food, with } => cooker.season(food, with),

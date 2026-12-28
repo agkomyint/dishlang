@@ -1,0 +1,27 @@
+# Pale ale — brewing as a process, not a recipe.
+#
+# The two temperatures that decide the beer:
+#   65 °C mash  — low enough to leave the wort fermentable, so it finishes dry
+#   19 °C ferment — the ale window; below 8 °C yeast stalls, above 40 °C it dies
+
+recipe PaleAle {
+  serves 20
+
+  ingredient barley: Grain = 2000 g
+  ingredient hops: Hop = 40 g
+  ingredient yeast: Yeast = 10 g
+  ingredient water: Liquid = 12 l
+
+  step mash {
+    mash(at: 65 °C, for: 60 min)
+  }
+
+  step ferment {
+    ferment(at: 19 °C, for: 7 days)
+  }
+
+  serve barley
+
+  expect(abv, at_least: 3.5)
+  predict(abv, value: 3.9)
+}

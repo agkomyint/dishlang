@@ -40,6 +40,7 @@ pub fn unit(name: &str) -> Option<(Dim, f64)> {
         "s" => (Dim::Time, 1.0),
         "min" => (Dim::Time, 60.0),
         "h" => (Dim::Time, 3600.0),
+        "d" | "day" | "days" => (Dim::Time, 86400.0),
         _ => return None,
     };
     Some(u)

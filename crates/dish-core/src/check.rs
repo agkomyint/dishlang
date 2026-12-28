@@ -15,7 +15,7 @@
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 
-use crate::ast::{Action, Arg, Recipe, Type, Value};
+use crate::ast::{Action, Arg, ObsKind, Recipe, Type, Value};
 use crate::expand::{expand, Prim};
 use crate::unit::Dim;
 
@@ -155,6 +155,51 @@ pub fn builtins() -> Vec<Builtin> {
             params: vec![p("vessel", vessel)],
         },
         Builtin {
+            name: "blend",
+            params: vec![p("food", food)],
+        },
+        Builtin {
+            name: "dry",
+            params: vec![p("food", food)],
+        },
+        Builtin {
+            name: "temper",
+            params: vec![p("food", food), p("to", &[Temperature])],
+        },
+        Builtin {
+            name: "chop",
+            params: vec![p("food", food), p("size", &[Text])],
+        },
+        Builtin {
+            name: "mash",
+            params: vec![p("at", &[Temperature]), p("for", &[Time])],
+        },
+        Builtin {
+            name: "ferment",
+            params: vec![p("at", &[Temperature]), p("for", &[Time])],
+        },
+        Builtin {
+            name: "press",
+            params: vec![p("food", food)],
+        },
+        Builtin {
+            name: "fry",
+            params: vec![
+                p("vessel", vessel),
+                p("at", &[Temperature]),
+                p("for", &[Time]),
+            ],
+        },
+        Builtin {
+            name: "deep_fry",
+            params: vec![
+                p("food", food),
+                p("in", vessel),
+                p("at", &[Temperature]),
+                p("for", &[Time]),
+            ],
+        },
+        Builtin {
             name: "rest",
             params: vec![p("food", food), p("until", &[Temperature])],
         },
@@ -164,7 +209,7 @@ pub fn builtins() -> Vec<Builtin> {
         },
         Builtin {
             name: "season",
-            params: vec![p("food", food), p("with", &[Seasoning])],
+            params: vec![p("food", food), p("with", &[Seasoning, Food])],
         },
         Builtin {
             name: "combine",
@@ -314,7 +359,7 @@ fn required_capability(action: &str) -> Option<(&'static str, &'static str)> {
         "boil" => ("holds_liquid", "must hold water"),
         "steam" => ("holds_liquid", "must hold water to make steam"),
         "braise" => ("holds_liquid", "must hold the braising liquid"),
-        "deep_fry" => ("holds_oil", "must hold hot oil"),
+        "deep_fry" | "fry" => ("holds_oil", "must hold hot oil"),
         "hold_at" | "roast" | "sous_vide" => ("temperature_control", "must hold a set temperature"),
         _ => return None,
     })
@@ -395,10 +440,10 @@ fn check_expects(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
     for e in &recipe.expects {
         let want: Option<Dim> = match e.target.as_str() {
             "core" | "surface" => Some(Dim::Temperature),
-            "duration" => Some(Dim::Time),
+            "duration" | "danger_zone" => Some(Dim::Time),
             "browning" | "moisture" => Some(Dim::Dimensionless),
-            "juiciness" | "tenderness" | "aroma" | "bitterness" | "saltiness" | "sourness"
-            | "sweetness" | "umami" | "richness" | "doneness" => Some(Dim::Dimensionless),
+            "abv" | "juiciness" | "tenderness" | "aroma" | "bitterness" | "saltiness" | "sourness"
+            | "sweetness" | "umami" | "richness" | "smoothness" | "doneness" => Some(Dim::Dimensionless),
             "safe" => None,
             other => {
                 diags.push(Diagnostic::error(
@@ -413,7 +458,7 @@ fn check_expects(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
 
         match (&e.cmp, &e.value) {
             (None, None) => {
-                if e.target != "safe" {
+                if e.kind == ObsKind::Assert && e.target != "safe" {
                     diags.push(Diagnostic::error(
                         e.line,
                         format!(
@@ -421,16 +466,42 @@ fn check_expects(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
                             e.target
                         ),
                     ));
+                } else if e.kind != ObsKind::Assert {
+                    diags.push(Diagnostic::error(
+                        e.line,
+                        format!(
+                            "`{}({})` needs a `value: …`",
+                            e.kind.name(),
+                            e.target
+                        ),
+                    ));
                 }
             }
             (Some(cmp), Some(v)) => {
-                if cmp != "at_least" && cmp != "at_most" {
-                    diags.push(Diagnostic::error(
-                        e.line,
-                        format!("unknown comparison `{cmp}` — use `at_least` or `at_most`"),
-                    ));
+                match e.kind {
+                    ObsKind::Assert => {
+                        if cmp != "at_least" && cmp != "at_most" {
+                            diags.push(Diagnostic::error(
+                                e.line,
+                                format!(
+                                    "unknown comparison `{cmp}` — use `at_least` or `at_most`"
+                                ),
+                            ));
+                        }
+                    }
+                    _ => {
+                        if cmp != "value" {
+                            diags.push(Diagnostic::error(
+                                e.line,
+                                format!(
+                                    "`{}` takes `value:`, not `{cmp}:`",
+                                    e.kind.name()
+                                ),
+                            ));
+                        }
+                    }
                 }
-                if e.target == "safe" {
+                if e.target == "safe" && e.kind == ObsKind::Assert {
                     diags.push(Diagnostic::error(
                         e.line,
                         "`expect(safe)` takes no comparison",
@@ -443,7 +514,8 @@ fn check_expects(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
                         diags.push(Diagnostic::error(
                             e.line,
                             format!(
-                                "`expect({})` wants {} but got {}",
+                                "`{}({})` wants {} but got {}",
+                                e.kind.name(),
                                 e.target,
                                 want.name(),
                                 got
@@ -454,7 +526,7 @@ fn check_expects(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
             }
             _ => diags.push(Diagnostic::error(
                 e.line,
-                format!("`expect({})` is malformed", e.target),
+                format!("`{}({})` is malformed", e.kind.name(), e.target),
             )),
         }
     }
@@ -797,7 +869,7 @@ fn check_safety(recipe: &Recipe, ing: &[(String, Type)], diags: &mut Vec<Diagnos
             };
             for prim in prims {
                 match prim {
-                    Prim::Heat { vessel, .. } | Prim::HoldAt { vessel, .. } => {
+                    Prim::Heat { vessel, .. } | Prim::HoldAt { vessel, .. } | Prim::Fry { vessel, .. } => {
                         hot.insert(vessel.clone());
                         for (f, v) in in_vessel.iter() {
                             if *v == vessel {
@@ -827,6 +899,14 @@ fn check_safety(recipe: &Recipe, ing: &[(String, Type)], diags: &mut Vec<Diagnos
                             cooked.insert(f.clone());
                         }
                     }
+                    // Mashing converts the whole batch, so the food counts as processed.
+                    Prim::Mash { .. } => {
+                        for (name, ty) in ing.iter() {
+                            if ty.is_food() {
+                                cooked.insert(name.clone());
+                            }
+                        }
+                    }
                     Prim::WaitTime { .. } => {
                         if let Some(f) = &active {
                             cooked.insert(f.clone());
@@ -840,7 +920,7 @@ fn check_safety(recipe: &Recipe, ing: &[(String, Type)], diags: &mut Vec<Diagnos
                         cooked.insert(food.clone());
                         rested.insert(food);
                     }
-                    Prim::Cool { .. } | Prim::Season { .. } | Prim::Stir { .. } | Prim::Request { .. } => {}
+                    Prim::Cool { .. } | Prim::Season { .. } | Prim::Stir { .. } | Prim::Blend { .. } | Prim::Dry { .. } | Prim::Temper { .. } | Prim::Chop { .. } | Prim::Mash { .. } | Prim::Ferment { .. } | Prim::Press { .. } | Prim::Request { .. } => {}
                 }
             }
         }

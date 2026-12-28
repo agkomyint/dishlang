@@ -93,6 +93,47 @@ impl Cooker for PrintDriver {
         Ok(())
     }
 
+    fn blend(&mut self, food: &str) -> Result<(), String> {
+        self.next_step(format!("blend `{food}` until smooth"));
+        Ok(())
+    }
+
+    fn dry(&mut self, food: &str) -> Result<(), String> {
+        self.next_step(format!("pat `{food}` dry"));
+        Ok(())
+    }
+
+    fn temper(&mut self, food: &str, to_c: f64) -> Result<(), String> {
+        self.next_step(format!("bring `{food}` to {to_c:.0} °C before cooking"));
+        Ok(())
+    }
+
+    fn chop(&mut self, food: &str, factor: f64) -> Result<(), String> {
+        let size = if factor <= 0.3 { "mince" } else if factor <= 0.55 { "dice" } else { "slice" };
+        self.next_step(format!("{size} `{food}`"));
+        Ok(())
+    }
+
+    fn fry(&mut self, vessel: &str, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.next_step(format!("fry in `{vessel}` at {at_c:.0} °C for {seconds:.0} s"));
+        Ok(())
+    }
+
+    fn mash(&mut self, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.next_step(format!("mash at {at_c:.0} °C for {seconds:.0} s"));
+        Ok(())
+    }
+
+    fn ferment(&mut self, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.next_step(format!("ferment at {at_c:.0} °C for {seconds:.0} s"));
+        Ok(())
+    }
+
+    fn press(&mut self, food: &str) -> Result<(), String> {
+        self.next_step(format!("press `{food}`"));
+        Ok(())
+    }
+
     fn rest(&mut self, food: &str, until_c: f64) -> Result<(), String> {
         self.next_step(format!(
             "rest `{food}` off the heat until carryover reaches {until_c:.0} °C"
@@ -212,6 +253,58 @@ impl Cooker for ProseDriver {
         Ok(())
     }
 
+    fn blend(&mut self, food: &str) -> Result<(), String> {
+        self.say(format!("Blend the {food} until smooth."));
+        Ok(())
+    }
+
+    fn dry(&mut self, food: &str) -> Result<(), String> {
+        self.say(format!("Pat the {food} dry with kitchen paper."));
+        Ok(())
+    }
+
+    fn temper(&mut self, food: &str, to_c: f64) -> Result<(), String> {
+        self.say(format!(
+            "Take the {food} out of the fridge and let it come to {to_c:.0} °C."
+        ));
+        Ok(())
+    }
+
+    fn chop(&mut self, food: &str, factor: f64) -> Result<(), String> {
+        let size = if factor <= 0.3 { "finely" } else if factor <= 0.55 { "roughly " } else { "" };
+        self.say(format!("{size}chop the {food}."));
+        Ok(())
+    }
+
+    fn fry(&mut self, vessel: &str, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.say(format!(
+            "Fry in the {vessel} at {at_c:.0} °C for {}.",
+            dur(seconds)
+        ));
+        Ok(())
+    }
+
+    fn mash(&mut self, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.say(format!(
+            "Mash at {at_c:.0} °C for {} — this sets how dry the beer finishes.",
+            dur(seconds)
+        ));
+        Ok(())
+    }
+
+    fn ferment(&mut self, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.say(format!(
+            "Ferment at {at_c:.0} °C for {}.",
+            dur(seconds)
+        ));
+        Ok(())
+    }
+
+    fn press(&mut self, food: &str) -> Result<(), String> {
+        self.say(format!("Press the {food} and strain the juice."));
+        Ok(())
+    }
+
     fn rest(&mut self, food: &str, until_c: f64) -> Result<(), String> {
         self.say(format!(
             "Take the {food} off the heat and rest it until carryover reaches {until_c:.0} °C."
@@ -251,7 +344,7 @@ impl SimDriver {
         let props = Props::for_class(class);
         let shape = Props::shape_factor_for_class(class);
         Self {
-            sim: Sim::new(Food::new(name, mass_g, props, shape)),
+            sim: Sim::new(Food::new(name, mass_g, props, shape, class)),
             composition,
         }
     }
@@ -272,6 +365,16 @@ impl SimDriver {
     /// Total simulated time, in seconds.
     pub fn duration(&self) -> f64 {
         self.sim.t_s
+    }
+
+    /// Alcohol by volume of the finished liquid, %.
+    pub fn abv(&self) -> f64 {
+        self.sim.abv()
+    }
+
+    /// Seconds the core spent between 4 and 60 °C.
+    pub fn danger_zone_seconds(&self) -> f64 {
+        self.sim.danger_s
     }
 
     /// Highest surface temperature seen over the whole cook.
@@ -315,6 +418,46 @@ impl Cooker for SimDriver {
 
     fn stir(&mut self, _vessel: &str) -> Result<(), String> {
         self.sim.stir();
+        Ok(())
+    }
+
+    fn blend(&mut self, _food: &str) -> Result<(), String> {
+        self.sim.blend();
+        Ok(())
+    }
+
+    fn dry(&mut self, _food: &str) -> Result<(), String> {
+        self.sim.dry();
+        Ok(())
+    }
+
+    fn temper(&mut self, _food: &str, to_c: f64) -> Result<(), String> {
+        self.sim.temper(to_c);
+        Ok(())
+    }
+
+    fn chop(&mut self, _food: &str, factor: f64) -> Result<(), String> {
+        self.sim.chop(factor);
+        Ok(())
+    }
+
+    fn fry(&mut self, _vessel: &str, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.sim.fry(at_c, seconds);
+        Ok(())
+    }
+
+    fn mash(&mut self, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.sim.mash(at_c, seconds);
+        Ok(())
+    }
+
+    fn ferment(&mut self, at_c: f64, seconds: f64) -> Result<(), String> {
+        self.sim.ferment(at_c, seconds);
+        Ok(())
+    }
+
+    fn press(&mut self, _food: &str) -> Result<(), String> {
+        self.sim.press();
         Ok(())
     }
 

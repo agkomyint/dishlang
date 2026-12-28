@@ -1,0 +1,38 @@
+# How to prepare a steak.
+#
+# The three steps that decide whether a steak browns at all:
+#   temper — take it out of the fridge, or the core lags and the outside overcooks
+#   dry    — a wet surface cannot pass 100 °C, so it steams instead of searing
+#   season — salt and pepper, before it hits the pan
+
+recipe SteakDinner {
+  serves 2
+
+  ingredient steak: Meat = 250 g
+  ingredient salt: Seasoning = 3 g
+  ingredient black_pepper: Seasoning = 1 g
+  ingredient pan: Vessel [conduction]
+
+  step prepare {
+    temper(steak, to: 20 °C)
+    dry(steak)
+    season(steak, with: salt)
+    season(steak, with: black_pepper)
+  }
+
+  step sear {
+    heat(pan, power: 1.2 kW, until: 200 °C)
+    place(steak, in: pan)
+    wait(until: 54 °C)
+  }
+
+  step finish {
+    rest(steak, until: 57 °C)
+  }
+
+  serve steak
+
+  expect(browning, at_least: 0.35)
+  expect(juiciness, at_least: 0.70)
+  expect(tenderness, at_least: 0.60)
+}

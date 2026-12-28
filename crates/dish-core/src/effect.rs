@@ -30,6 +30,30 @@ pub trait Cooker {
     /// Agitate the contents of a vessel.
     fn stir(&mut self, vessel: &str) -> Result<(), String>;
 
+    /// Break the structure down until the texture is smooth. Mechanical, not thermal.
+    fn blend(&mut self, food: &str) -> Result<(), String>;
+
+    /// Pat the surface dry, so it can pass 100 °C and brown.
+    fn dry(&mut self, food: &str) -> Result<(), String>;
+
+    /// Bring the food to a temperature before cooking.
+    fn temper(&mut self, food: &str, to_c: f64) -> Result<(), String>;
+
+    /// Cut the food down, shortening the conduction path.
+    fn chop(&mut self, food: &str, factor: f64) -> Result<(), String>;
+
+    /// Immerse in hot oil at a temperature for a duration.
+    fn fry(&mut self, vessel: &str, at_c: f64, seconds: f64) -> Result<(), String>;
+
+    /// Convert starch to fermentable sugar at a temperature.
+    fn mash(&mut self, at_c: f64, seconds: f64) -> Result<(), String>;
+
+    /// Ferment sugar to ethanol at a temperature.
+    fn ferment(&mut self, at_c: f64, seconds: f64) -> Result<(), String>;
+
+    /// Extract juice.
+    fn press(&mut self, food: &str) -> Result<(), String>;
+
     /// Off the heat; finish by carryover.
     fn rest(&mut self, food: &str, until_c: f64) -> Result<(), String>;
 

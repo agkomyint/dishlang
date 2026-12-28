@@ -14,6 +14,19 @@
 //! surface roughness and oil film. The *structure* is now right; the constants
 //! still need a thermocouple.
 
+/// Yeast activity as a function of temperature: 0 at the ends, 1 in the window.
+fn temp_factor(t: f64) -> f64 {
+    if t < 8.0 || t > 40.0 {
+        0.0
+    } else if t < 18.0 {
+        (t - 8.0) / 10.0
+    } else if t <= 24.0 {
+        1.0
+    } else {
+        1.0 - (t - 24.0) / 16.0
+    }
+}
+
 /// Thermal properties of a food.
 #[derive(Clone, Copy, Debug)]
 pub struct Props {
@@ -85,10 +98,23 @@ pub struct Food {
     pub collagen_s: f64,
     /// Highest surface temperature seen, for pyrolysis.
     pub peak_surface_c: f64,
+    /// 0..1, how smooth the texture is. Only blending sets this.
+    pub smoothness: f64,
+    /// Is the surface still wet? A wet surface cannot brown above 100 °C.
+    pub surface_wet: bool,
+    /// Fermentable sugar present, g.
+    pub sugar_g: f64,
+    /// Ethanol produced, g.
+    pub ethanol_g: f64,
+    /// Liquid volume, ml. Set by pressing or by the declared volume.
+    pub volume_ml: f64,
+
+    /// The ingredient class, so sensory terms can apply only where they mean something.
+    pub class: String,
 }
 
 impl Food {
-    pub fn new(name: &str, mass_g: f64, props: Props, shape_factor: f64) -> Self {
+    pub fn new(name: &str, mass_g: f64, props: Props, shape_factor: f64, class: &str) -> Self {
         // Isometric scaling: keep the shape similar, so footprint grows as
         // mass^(2/3) and thickness as mass^(1/3). A fixed footprint would make a
         // 900 g chicken absurdly thick and heat far too slowly.
@@ -111,6 +137,12 @@ impl Food {
             browning: 0.0,
             collagen_s: 0.0,
             peak_surface_c: 5.0,
+            smoothness: 0.0,
+            surface_wet: true,
+            sugar_g: 0.0,
+            ethanol_g: 0.0,
+            volume_ml: 0.0,
+            class: class.to_string(),
         }
     }
 
@@ -145,6 +177,8 @@ pub struct Composition {
     pub fat_g: f64,
     /// Summed umami potency (pantry units × mass).
     pub umami: f64,
+    /// Summed volatile-aroma potency (pantry units × mass).
+    pub aroma: f64,
 }
 
 /// A sensory profile. **These are proxies, not perception.**
@@ -171,6 +205,8 @@ pub struct Sensory {
     pub umami: f64,
     /// Fat content — mouthfeel and "richness".
     pub richness: f64,
+    /// How smooth the texture is. Only blending sets this.
+    pub smoothness: f64,
     /// How far through its class's temperature range the core got.
     pub doneness: f64,
 }
@@ -184,6 +220,7 @@ impl Sensory {
             ("aroma", self.aroma),
             ("umami", self.umami),
             ("richness", self.richness),
+            ("smoothness", self.smoothness),
             ("saltiness", self.saltiness),
             ("sourness", self.sourness),
             ("sweetness", self.sweetness),
@@ -216,6 +253,8 @@ pub struct Sim {
     pub ambient_c: f64,
     pub t_s: f64,
     pub log: Vec<Sample>,
+    /// Seconds the core has spent in the 4–60 °C danger zone.
+    pub danger_s: f64,
 }
 
 impl Sim {
@@ -226,6 +265,7 @@ impl Sim {
             ambient_c: 20.0,
             t_s: 0.0,
             log: Vec::new(),
+            danger_s: 0.0,
         }
     }
 
@@ -276,7 +316,7 @@ impl Sim {
         let ts = self.food.nodes[0];
         let h = 1200.0 * contact + 8.0;
         let mut q = h * (self.pan_c - ts);
-        if ts > 100.0 {
+        if ts > 100.0 && self.food.surface_wet {
             // Latent heat leaves with the water. It has to scale with how much
             // water is left, or the surface pins at ~140 °C forever and can
             // never brown — which is what a wet surface does, but not a dry one.
@@ -317,6 +357,11 @@ impl Sim {
         if s > self.food.peak_surface_c {
             self.food.peak_surface_c = s;
         }
+        // The danger zone is a clock, not a temperature: 4–60 °C, two hours max.
+        let core = self.food.core_c();
+        if core > 4.0 && core < 60.0 {
+            self.danger_s += dt;
+        }
     }
 
     /// Apply power to a pan until its surface reaches a temperature.
@@ -324,7 +369,10 @@ impl Sim {
         let target = self.ambient_c + power_w * 0.15;
         let mut last_log = self.t_s;
 
-        while self.pan_c < until_surface_c {
+        // A pan approaches its equilibrium asymptotically, so a target equal to
+        // the equilibrium would never be reached. Use a tolerance.
+        let goal = until_surface_c - 0.5;
+        while self.pan_c < goal {
             self.pan_c += (target - self.pan_c) * 0.05;
             self.advance(1.0, 0.0);
             if self.t_s - last_log >= 30.0 {
@@ -395,6 +443,114 @@ impl Sim {
         self.sample();
     }
 
+    /// Pat the surface dry. Water has to evaporate before the surface can pass
+    /// 100 °C, which is why a wet steak steams instead of browning.
+    pub fn dry(&mut self) {
+        self.food.surface_wet = false;
+        self.sample();
+    }
+
+    /// Bring the food to a temperature before cooking (tempering).
+    pub fn temper(&mut self, to_c: f64) {
+        for t in self.food.nodes.iter_mut() {
+            *t = to_c;
+        }
+        self.sample();
+    }
+
+    /// Cut the food down. Smaller pieces present more surface per unit mass, so
+    /// the effective conduction path shortens.
+    pub fn chop(&mut self, factor: f64) {
+        self.food.thickness_m = (self.food.thickness_m * factor).max(0.002);
+        self.sample();
+    }
+
+    /// Immersion in hot oil: a strong, isothermal medium.
+    pub fn fry(&mut self, at_c: f64, seconds: f64) {
+        let mut remaining = seconds;
+        let mut last_log = self.t_s;
+        while remaining > 0.0 {
+            self.pan_c = at_c;
+            let step = remaining.min(1.0);
+            self.advance(step, 0.85);
+            remaining -= step;
+            if self.t_s - last_log >= 30.0 {
+                self.sample();
+                last_log = self.t_s;
+            }
+        }
+        self.sample();
+    }
+
+    /// Mash: convert starch to fermentable sugar.
+    ///
+    /// Temperature sets how fermentable the result is, which is why the same
+    /// grain makes a dry beer at 63 °C and a full-bodied one at 68 °C.
+    pub fn mash(&mut self, at_c: f64, seconds: f64) {
+        let fermentability = if !(55.0..=78.0).contains(&at_c) {
+            0.25
+        } else {
+            ((72.0 - at_c) / 9.0).clamp(0.45, 0.78)
+        };
+        let converted = self.food.mass_g * 0.30 * fermentability;
+        self.food.sugar_g += converted;
+        if self.food.volume_ml == 0.0 {
+            self.food.volume_ml = self.food.mass_g * 3.0;
+        }
+        // Holding the mash is a real process, but it is not a thermal one.
+        self.advance(seconds.min(3600.0), 0.0);
+        self.sample();
+    }
+
+    /// Ferment: yeast converts sugar to ethanol and carbon dioxide.
+    ///
+    /// Rate is temperature-dependent. Below 8 °C yeast stalls, above 40 °C it dies,
+    /// and the window between is where the flavour is decided.
+    pub fn ferment(&mut self, at_c: f64, seconds: f64) {
+        let f = temp_factor(at_c);
+        if self.food.volume_ml == 0.0 {
+            self.food.volume_ml = self.food.mass_g;
+        }
+        if f > 0.0 {
+            let k = 2.5e-6 * f;
+            let consumed = self.food.sugar_g * (1.0 - (-k * seconds).exp());
+            self.food.sugar_g -= consumed;
+            // ~0.51 g ethanol per g of sugar.
+            self.food.ethanol_g += consumed * 0.511;
+        }
+        self.advance(seconds.min(3600.0), 0.0);
+        self.sample();
+    }
+
+    /// Press: extract juice. Fruit yields roughly 70 % of its mass as liquid.
+    pub fn press(&mut self) {
+        self.food.volume_ml = self.food.mass_g * 0.70;
+        self.food.surface_wet = true;
+        self.sample();
+    }
+
+    /// Alcohol by volume, %.
+    pub fn abv(&self) -> f64 {
+        let volume = if self.food.volume_ml > 0.0 {
+            self.food.volume_ml
+        } else {
+            self.food.mass_g
+        };
+        if volume <= 0.0 {
+            return 0.0;
+        }
+        (self.food.ethanol_g / 0.789) / volume * 100.0
+    }
+
+    /// Blend: break the structure down until the texture is smooth.
+    ///
+    /// The one texture operation the language has, and it is not a heat process —
+    /// a purée is made by mechanical work, so it does not belong in `stir`.
+    pub fn blend(&mut self) {
+        self.food.smoothness = 1.0;
+        self.sample();
+    }
+
     pub fn stir(&mut self) {
         let mean = self.food.nodes.iter().sum::<f64>() / self.food.nodes.len() as f64;
         for t in self.food.nodes.iter_mut() {
@@ -457,17 +613,21 @@ impl Sim {
         // Retained water.
         let juiciness = (self.food.moisture / moisture0).clamp(0.0, 1.0);
 
-        // Tenderness is three mechanisms, not one:
-        //   myosin denaturing (40–52 °C) makes meat firm but pleasant,
-        //   collagen converting to gelatin (hours above 70 °C) makes it soft,
-        //   actin denaturing above ~73 °C makes it dry and chalky.
-        let myosin = ((core - 40.0) / 12.0).clamp(0.0, 1.0);
-        let collagen = 1.0 - (-self.food.collagen_s / 5400.0).exp();
-        let actin = ((core - 73.0) / 25.0).clamp(0.0, 1.0);
-        let tenderness = (0.25 + 0.45 * myosin + 0.40 * collagen - 0.35 * actin).clamp(0.0, 1.0);
-
-        let aroma = self.food.browning.clamp(0.0, 1.0);
-        let bitterness = ((self.food.peak_surface_c - 200.0) / 80.0).clamp(0.0, 1.0);
+        // Tenderness means different things by class. For meat it is three
+        // proteins. For vegetables, grains and liquids it is cell-wall breakdown
+        // with heat — applying myosin chemistry to a soup is meaningless.
+        let is_meat = matches!(
+            self.food.class.as_str(),
+            "Meat" | "Poultry" | "GroundMeat" | "Seafood"
+        );
+        let tenderness = if is_meat {
+            let myosin = ((core - 40.0) / 12.0).clamp(0.0, 1.0);
+            let collagen = 1.0 - (-self.food.collagen_s / 5400.0).exp();
+            let actin = ((core - 73.0) / 25.0).clamp(0.0, 1.0);
+            (0.25 + 0.45 * myosin + 0.40 * collagen - 0.35 * actin).clamp(0.0, 1.0)
+        } else {
+            1.0 - (-self.food.collagen_s / 2400.0).exp()
+        };
 
         let total = comp.total_g.max(1.0);
         let salt_pct = comp.salt_g / total * 100.0;
@@ -475,6 +635,18 @@ impl Sim {
         let sugar_pct = comp.sugar_g / total * 100.0;
         let fat_pct = comp.fat_g / total * 100.0;
         let umami_pct = comp.umami / total * 100.0;
+
+
+        // Aroma has two independent sources: Maillard browning, and volatile
+        // aromatics (herbs, garlic, spices). A soup with basil is aromatic
+        // without browning a single thing, so these combine rather than average.
+        let browning = self.food.browning.clamp(0.0, 1.0);
+        // Aromatics are potent in small amounts, so this normalises on absolute
+        // potency rather than concentration: a pot with onion, garlic and basil
+        // reads as aromatic however much stock is in it.
+        let comp_aroma = (comp.aroma / 12.0).clamp(0.0, 1.0);
+        let aroma = 1.0 - (1.0 - browning) * (1.0 - comp_aroma);
+        let bitterness = ((self.food.peak_surface_c - 200.0) / 80.0).clamp(0.0, 1.0);
 
         // 1.5 % salt by mass reads as fully seasoned; 0.8 % acid as fully sour.
         let saltiness = (salt_pct / 1.5).clamp(0.0, 1.0);
@@ -501,6 +673,7 @@ impl Sim {
             sweetness,
             umami,
             richness,
+            smoothness: self.food.smoothness,
             doneness,
         }
     }

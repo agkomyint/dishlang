@@ -7,7 +7,7 @@ not have it.
 
 ```ebnf
 recipe      := "recipe" IDENT "{" item* "}"
-item        := ingredient | step | serve | exclude | expect
+item        := ingredient | step | serve | serves | exclude | expect
 
 ingredient  := "ingredient" IDENT ":" type ("=" value)? taglist? ";"?
 taglist     := "[" tag ("," tag)* "]"
@@ -22,6 +22,7 @@ value       := NUMBER unit? | STRING | IDENT
 unit        := IDENT
 
 serve       := "serve" IDENT ";"?
+serves      := "serves" NUMBER ";"?
 exclude     := "exclude" IDENT ("," IDENT)* ";"?
 expect      := "expect" "(" IDENT ("," IDENT ":" value)? ")" ";"?
 ```
@@ -94,6 +95,11 @@ pantry if the ingredient name is known.
 | `cool` | `food`, `to: Temperature` | — |
 | `season` | `food`, `with: Seasoning` | — |
 | `combine` | `food`, `into: Vessel` | — |
+| `blend` | `food` | — |
+| `dry` | `food` — removes surface water so it can brown | — |
+| `temper` | `food`, `to: Temperature` — before cooking | — |
+| `chop` | `food`, `size: "dice"` / `"mince"` / `"slice"` | — |
+| `fry` | `vessel`, `at: Temperature`, `for: Time` | vessel `holds_oil` |
 | `request` | `item`, `qty: Mass` or `Volume` | — |
 
 ### Techniques
@@ -108,6 +114,7 @@ Techniques are compositions. They expand into primitives, so they cost the gramm
 | `braise` | `food`, `in: Vessel`, `until: Temperature`, `for: Time` | heat → place → wait → hold_at |
 | `roast` | `food`, `in: Vessel`, `at: Temperature`, `for: Time` | place → hold_at |
 | `sous_vide` | `food`, `in: Vessel`, `at: Temperature`, `for: Time` | place → hold_at |
+| `deep_fry` | `food`, `in: Vessel`, `at: Temperature`, `for: Time` | place → fry |
 
 ## Assertions
 
@@ -118,12 +125,30 @@ Techniques are compositions. They expand into primitives, so they cost the gramm
 | `core` | Temperature | final core temperature |
 | `surface` | Temperature | peak surface temperature |
 | `duration` | Time | total simulated time |
+| `danger_zone` | Time | seconds the core spent between 4 and 60 °C |
 | `browning` | number 0–1 | Maillard development |
 | `moisture` | number 0–1 | retained water |
 | `juiciness` `tenderness` `aroma` `umami` `richness` `saltiness` `sourness` `sweetness` `bitterness` `doneness` | number 0–1 | sensory proxies |
 | `safe` | — | final core meets the class minimum |
 
 Comparisons are `at_least` or `at_most`.
+
+### Predict and measure are not the same thing
+
+A simulation must never claim a measurement. The language separates them:
+
+| Keyword | Means | Effect |
+|---|---|---|
+| `expect(t, at_least: X)` | **assert** — a requirement | failing it fails the build |
+| `predict(t, value: X)` | **predict** — what the author expects the model to say | drift beyond 10 % is reported |
+| `measure(t, value: X)` | **measure** — an observation from a real cook | compared to the prediction; never fails |
+
+```
+predict(aroma, value: 0.89)     # model should say 0.89
+measure(core, value: 94 °C)     # I measured 94 °C with a probe
+```
+
+`measure` is how the model gets calibrated: it records the error instead of hiding it.
 
 ## A complete recipe
 

@@ -40,6 +40,36 @@ pub enum Prim {
     Stir {
         vessel: String,
     },
+    Blend {
+        food: String,
+    },
+    Dry {
+        food: String,
+    },
+    Temper {
+        food: String,
+        to_c: f64,
+    },
+    Chop {
+        food: String,
+        factor: f64,
+    },
+    Fry {
+        vessel: String,
+        at_c: f64,
+        seconds: f64,
+    },
+    Mash {
+        at_c: f64,
+        seconds: f64,
+    },
+    Ferment {
+        at_c: f64,
+        seconds: f64,
+    },
+    Press {
+        food: String,
+    },
     Rest {
         food: String,
         until_c: f64,
@@ -126,6 +156,51 @@ pub fn expand(a: &Action) -> Result<Vec<Prim>, String> {
         "stir" => vec![Prim::Stir {
             vessel: vessel("vessel", 0)?,
         }],
+        "blend" => vec![Prim::Blend {
+            food: food("food", 0)?,
+        }],
+        "dry" => vec![Prim::Dry {
+            food: food("food", 0)?,
+        }],
+        "temper" => vec![Prim::Temper {
+            food: food("food", 0)?,
+            to_c: temp("to", 1)?,
+        }],
+        "chop" => {
+            let size = get(a, "size", 1)
+                .and_then(|v| match v {
+                    Value::Text(s) => Some(s.clone()),
+                    _ => None,
+                })
+                .unwrap_or_default();
+            let factor = match size.as_str() {
+                "mince" => 0.25,
+                "dice" => 0.5,
+                "julienne" => 0.6,
+                "slice" => 0.7,
+                _ => 0.5,
+            };
+            vec![Prim::Chop {
+                food: food("food", 0)?,
+                factor,
+            }]
+        }
+        "mash" => vec![Prim::Mash {
+            at_c: temp("at", 0)?,
+            seconds: secs("for", 1)?,
+        }],
+        "ferment" => vec![Prim::Ferment {
+            at_c: temp("at", 0)?,
+            seconds: secs("for", 1)?,
+        }],
+        "press" => vec![Prim::Press {
+            food: food("food", 0)?,
+        }],
+        "fry" => vec![Prim::Fry {
+            vessel: vessel("vessel", 0)?,
+            at_c: temp("at", 1)?,
+            seconds: secs("for", 2)?,
+        }],
         "rest" => vec![Prim::Rest {
             food: food("food", 0)?,
             until_c: temp("until", 1)?,
@@ -179,6 +254,20 @@ pub fn expand(a: &Action) -> Result<Vec<Prim>, String> {
             ]
         }
         // Boil: bring a vessel to a rolling boil. Water caps at 100 °C.
+        "deep_fry" => {
+            let v = vessel("in", 1)?;
+            vec![
+                Prim::Place {
+                    food: food("food", 0)?,
+                    vessel: v.clone(),
+                },
+                Prim::Fry {
+                    vessel: v,
+                    at_c: temp("at", 2)?,
+                    seconds: secs("for", 3)?,
+                },
+            ]
+        }
         "boil" => vec![Prim::Heat {
             vessel: vessel("vessel", 0)?,
             power_w: power("power", 1)?,

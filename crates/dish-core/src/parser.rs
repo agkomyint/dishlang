@@ -14,7 +14,7 @@
 //! serve      := "serve" IDENT ";"?
 //! ```
 
-use crate::ast::{Action, Arg, Expect, Ingredient, Recipe, Step, Tag, Type, Value};
+use crate::ast::{Action, Arg, Expect, Ingredient, ObsKind, Recipe, Step, Tag, Type, Value};
 use crate::error::Error;
 use crate::lexer::{lex, Spanned, Tok};
 use crate::unit::{unit, Dim};
@@ -81,6 +81,15 @@ impl Parser {
         }
     }
 
+    /// A bare number, with no unit. `serves 4`.
+    fn number(&mut self) -> Result<f64, Error> {
+        let sp = self.advance();
+        match sp.tok {
+            Tok::Num(v) => Ok(v),
+            _ => Err(Error::new(sp.line, "expected a number")),
+        }
+    }
+
     fn recipe(&mut self) -> Result<Recipe, Error> {
         let line = self.peek().line;
         self.eat_kw("recipe")?;
@@ -92,6 +101,7 @@ impl Parser {
         let mut serve = None;
         let mut excludes = Vec::new();
         let mut expects = Vec::new();
+        let mut serves = None;
 
         loop {
             if self.at_sym('}') {
@@ -102,8 +112,16 @@ impl Parser {
                 ingredients.push(self.ingredient()?);
             } else if self.at_kw("step") {
                 steps.push(self.step()?);
+            } else if self.at_kw("serves") {
+                self.advance();
+                serves = Some(self.number()?);
+                let _ = self.eat_sym(';');
             } else if self.at_kw("expect") {
-                expects.push(self.expect()?);
+                expects.push(self.expect(ObsKind::Assert)?);
+            } else if self.at_kw("predict") {
+                expects.push(self.expect(ObsKind::Predict)?);
+            } else if self.at_kw("measure") {
+                expects.push(self.expect(ObsKind::Measure)?);
             } else if self.at_kw("serve") {
                 self.advance();
                 serve = Some(self.ident()?);
@@ -134,13 +152,14 @@ impl Parser {
             serve,
             excludes,
             expects,
+            serves,
             line,
         })
     }
 
-    fn expect(&mut self) -> Result<Expect, Error> {
+    fn expect(&mut self, kind: ObsKind) -> Result<Expect, Error> {
         let line = self.peek().line;
-        self.eat_kw("expect")?;
+        self.advance(); // the keyword
         self.eat_sym('(')?;
         let target = self.ident()?;
 
@@ -156,6 +175,7 @@ impl Parser {
         let _ = self.eat_sym(';');
 
         Ok(Expect {
+            kind,
             target,
             cmp,
             value,

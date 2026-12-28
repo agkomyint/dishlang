@@ -6,7 +6,7 @@
 //!   dish methods
 //!   dish help
 
-use dish_core::ast::{Recipe, Type, Value};
+use dish_core::ast::{ObsKind, Recipe, Type, Value};
 use dish_driver::{PrintDriver, ProseDriver, SimDriver};
 use dish_sim::{Composition, Sensory};
 
@@ -29,6 +29,7 @@ usage:
   dish menu <a.dish> <b.dish> ...
   dish render <recipe.dish> [--format html|md] [--out <path>]
   dish plan   <a.dish> ... [--times N]
+  dish evaluate <recipe.dish>
   dish methods
   dish help"
     );
@@ -55,6 +56,7 @@ fn run(args: &[String]) -> Result<(), String> {
         "menu" => run_menu(args),
         "render" => run_render(args),
         "plan" => run_plan(args),
+        "evaluate" => run_evaluate(args),
         other => Err(format!("unknown command `{other}` (try `dish help`)")),
     }
 }
@@ -159,6 +161,7 @@ fn run_test(args: &[String]) -> Result<(), String> {
     );
 
     let mut failed = 0usize;
+    let mut drifted = 0usize;
 
     for e in &recipe.expects {
         if e.target == "safe" {
@@ -186,6 +189,8 @@ fn run_test(args: &[String]) -> Result<(), String> {
             "browning" => d.food().browning,
             "moisture" => d.food().moisture,
             "duration" => d.duration(),
+            "danger_zone" => d.danger_zone_seconds(),
+            "abv" => d.abv(),
             other => match taste_of(other, &d) {
                 Some(v) => v,
                 None => continue,
@@ -196,24 +201,54 @@ fn run_test(args: &[String]) -> Result<(), String> {
             Some(Value::Quantity { base, .. }) => *base,
             _ => 0.0,
         };
-        let cmp = e.cmp.clone().unwrap_or_default();
-        let ok = match cmp.as_str() {
-            "at_least" => actual + 1e-9 >= want,
-            "at_most" => actual <= want + 1e-9,
-            _ => false,
-        };
-        if !ok {
-            failed += 1;
-        }
 
-        println!(
-            "  {}  {:<11} {} {:<10} actual {}",
-            mark(ok),
-            e.target,
-            cmp,
-            fmt(&e.target, want),
-            fmt(&e.target, actual)
-        );
+        match e.kind {
+            ObsKind::Assert => {
+                let cmp = e.cmp.clone().unwrap_or_default();
+                let ok = match cmp.as_str() {
+                    "at_least" => actual + 1e-9 >= want,
+                    "at_most" => actual <= want + 1e-9,
+                    _ => false,
+                };
+                if !ok {
+                    failed += 1;
+                }
+                println!(
+                    "  {}  {:<11} {:<8} {:<10} actual {}",
+                    mark(ok),
+                    e.target,
+                    cmp,
+                    fmt(&e.target, want),
+                    fmt(&e.target, actual)
+                );
+            }
+            ObsKind::Predict => {
+                let delta = actual - want;
+                let tol = (want.abs() * 0.10).max(1e-6);
+                let ok = delta.abs() <= tol;
+                if !ok {
+                    drifted += 1;
+                }
+                println!(
+                    "  {}  {:<11} predict  {:<10} model {}  (Δ {})",
+                    mark(ok),
+                    e.target,
+                    fmt(&e.target, want),
+                    fmt(&e.target, actual),
+                    signed(&e.target, delta)
+                );
+            }
+            ObsKind::Measure => {
+                let error = actual - want;
+                println!(
+                    "  --   {:<11} measured {:<10} model {}  (model error {})",
+                    e.target,
+                    fmt(&e.target, want),
+                    fmt(&e.target, actual),
+                    signed(&e.target, error)
+                );
+            }
+        }
     }
 
     if failed > 0 {
@@ -663,17 +698,27 @@ fn run_plan(args: &[String]) -> Result<(), String> {
 
     let mut paths: Vec<String> = Vec::new();
     let mut times = 1.0_f64;
+    let mut covers: Option<f64> = None;
 
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
-            "--times" | "--covers" => {
+            "--times" => {
                 i += 1;
                 times = args
                     .get(i)
                     .ok_or("`--times` needs a number")?
                     .parse::<f64>()
                     .map_err(|_| "`--times` needs a number")?;
+            }
+            "--covers" => {
+                i += 1;
+                covers = Some(
+                    args.get(i)
+                        .ok_or("`--covers` needs a number")?
+                        .parse::<f64>()
+                        .map_err(|_| "`--covers` needs a number")?,
+                );
             }
             other => paths.push(other.to_string()),
         }
@@ -684,25 +729,33 @@ fn run_plan(args: &[String]) -> Result<(), String> {
     }
 
     let mut demand: BTreeMap<String, (f64, dish_core::unit::Dim)> = BTreeMap::new();
+    let mut servings = 0.0_f64;
 
     for p in &paths {
         let recipe = load(p)?;
+        let mult = match covers {
+            Some(c) => c / recipe.serves.unwrap_or(1.0),
+            None => times,
+        };
+        servings += recipe.serves.unwrap_or(1.0) * mult;
+
         for ing in &recipe.ingredients {
             if !ing.ty.is_food() && ing.ty != Type::Seasoning {
                 continue;
             }
             if let Some(Value::Quantity { base, dim, .. }) = &ing.init {
                 let e = demand.entry(ing.name.clone()).or_insert((0.0, *dim));
-                e.0 += base * times;
+                e.0 += base * mult;
             }
         }
     }
 
-    println!(
-        "\n  demand — {} recipe(s) × {:.0}\n",
-        paths.len(),
-        times
-    );
+    let scale = match covers {
+        Some(c) => format!("{c:.0} covers"),
+        None => format!("×{times:.0}"),
+    };
+    println!("\n  demand — {} recipe(s), {scale}\n", paths.len());
+    let _ = servings;
     println!("  {:<20} {:>12}", "item", "quantity");
     println!("  {:-<20} {:->12}", "", "");
     for (name, (qty, dim)) in &demand {
@@ -733,6 +786,118 @@ fn human_qty(base: f64, dim: dish_core::unit::Dim) -> String {
     }
 }
 
+fn signed(target: &str, v: f64) -> String {
+    let sign = if v >= 0.0 { "+" } else { "-" };
+    let a = v.abs();
+    match target {
+        "core" | "surface" => format!("{sign}{a:.1} °C"),
+        "duration" | "danger_zone" => format!("{sign}{a:.0} s"),
+        "abv" => format!("{sign}{a:.1} %"),
+        _ => format!("{sign}{a:.2}"),
+    }
+}
+
+/// `dish evaluate <recipe.dish>` — what is weak, and what would fix it.
+fn run_evaluate(args: &[String]) -> Result<(), String> {
+    let path = args.get(1).ok_or("no recipe file given")?.clone();
+    let recipe = load(&path)?;
+
+    let (name, mass, class) = food_of(&recipe);
+    let comp = composition_of(&recipe);
+    let mut d = SimDriver::new(&name, mass, class.name(), comp);
+    dish_core::interp::run(&recipe, &mut d)?;
+    let s = d.sensory();
+
+    println!("\n  evaluation — {}\n", recipe.name);
+
+    // Not every dimension is "higher is better". Bitterness is the opposite, and
+    // salt/sour/sweet are balance axes judged by `dish menu`, not by a threshold.
+    let better_high = [
+        "juiciness",
+        "tenderness",
+        "aroma",
+        "umami",
+        "richness",
+        "smoothness",
+        "doneness",
+    ];
+
+    let mut weak = 0usize;
+    for (dim, v) in s.profile() {
+        if dim == "bitterness" {
+            let verdict = if v > 0.50 { "CRITICAL" } else { "GOOD" };
+            println!("  {:<11} {:.2}  {verdict}  (lower is better)", dim, v);
+            continue;
+        }
+
+        if !better_high.contains(&dim) {
+            println!("  {:<11} {:.2}  balance", dim, v);
+            continue;
+        }
+
+        let verdict = if v < 0.15 {
+            "CRITICAL"
+        } else if v < 0.35 {
+            "LOW"
+        } else if v < 0.60 {
+            "OK"
+        } else {
+            "GOOD"
+        };
+        println!("  {:<11} {:.2}  {verdict}", dim, v);
+
+        if v < 0.35 {
+            weak += 1;
+            let sug = suggestions(dim, &recipe);
+            if !sug.is_empty() {
+                println!("              try: {}", sug.join(", "));
+            }
+        }
+    }
+
+    println!(
+        "\n  {weak} dimension(s) below 0.35. These are model predictions, not measurements."
+    );
+    println!("  Record a real cook with `measure(target, value: …)` to test the model.");
+    Ok(())
+}
+
+/// Heuristic suggestions: pantry items strong in a weak dimension that the recipe
+/// does not already use. Not an optimiser — an uncalibrated model should not be
+/// optimised against.
+fn suggestions(dim: &str, recipe: &Recipe) -> Vec<String> {
+    let present: Vec<String> = recipe
+        .ingredients
+        .iter()
+        .map(|i| i.name.to_lowercase())
+        .collect();
+
+    let mut scored: Vec<(&str, f64)> = Vec::new();
+    for item in dish_core::pantry::PANTRY {
+        if present.iter().any(|p| p == item.name) {
+            continue;
+        }
+        let score = match dim {
+            "aroma" => dish_core::pantry::aroma(item.name),
+            "umami" => item.umami,
+            "saltiness" => item.salt_g,
+            "sourness" => item.acid_g,
+            "sweetness" => item.sugar_g,
+            "richness" => item.fat_g,
+            _ => 0.0,
+        };
+        if score > 0.0 {
+            scored.push((item.name, score));
+        }
+    }
+    scored.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+    scored
+        .iter()
+        .take(3)
+        .map(|(n, _)| n.replace('_', " "))
+        .collect()
+}
+
 fn mark(ok: bool) -> &'static str {    if ok {
         "pass"
     } else {
@@ -743,7 +908,8 @@ fn mark(ok: bool) -> &'static str {    if ok {
 fn fmt(target: &str, v: f64) -> String {
     match target {
         "core" | "surface" => format!("{v:.1} °C"),
-        "duration" => format!("{:.0} s", v),
+        "duration" | "danger_zone" => format!("{:.0} s", v),
+        "abv" => format!("{v:.1} %"),
         _ => format!("{v:.2}"),
     }
 }
@@ -785,6 +951,7 @@ fn taste_of(target: &str, d: &SimDriver) -> Option<f64> {
         "sweetness" => s.sweetness,
         "umami" => s.umami,
         "richness" => s.richness,
+        "smoothness" => s.smoothness,
         "doneness" => s.doneness,
         _ => return None,
     })
@@ -825,6 +992,7 @@ fn composition_of(recipe: &Recipe) -> Composition {
         c.sugar_g += sugar * k;
         c.fat_g += fat * k;
         c.umami += umami * k;
+        c.aroma += dish_core::pantry::aroma(&ing.name) * k;
     }
 
     c

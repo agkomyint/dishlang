@@ -72,6 +72,17 @@ pub const PANTRY: &[Item] = &[
     i("cinnamon", Type::Seasoning, &["sweet"], 0.0, 0.0, 2.0, 0.0, 2.0),
     i("cardamom", Type::Seasoning, &[], 0.0, 0.0, 0.0, 0.0, 7.0),
     i("saffron", Type::Seasoning, &["bitter"], 0.0, 0.0, 0.0, 1.0, 5.0),
+    // ---- spice blends: a combination is itself an ingredient ----
+    i("garam_masala", Type::Seasoning, &[], 0.0, 0.0, 2.0, 3.0, 12.0),
+    i("curry_powder", Type::Seasoning, &[], 0.1, 0.0, 3.0, 3.0, 10.0),
+    i("five_spice", Type::Seasoning, &[], 0.0, 0.0, 2.0, 2.0, 5.0),
+    i("zaatar", Type::Seasoning, &["allergen:sesame"], 2.0, 0.5, 1.0, 3.0, 20.0),
+    i("ras_el_hanout", Type::Seasoning, &[], 0.0, 0.0, 3.0, 3.0, 8.0),
+    i("harissa", Type::Seasoning, &["pungent"], 4.0, 2.0, 3.0, 3.0, 10.0),
+    i("chili_powder", Type::Seasoning, &["pungent"], 0.0, 0.0, 4.0, 3.0, 10.0),
+    i("baharat", Type::Seasoning, &[], 0.0, 0.0, 2.0, 3.0, 9.0),
+    i("herbes_de_provence", Type::Seasoning, &[], 0.0, 0.0, 1.0, 2.0, 4.0),
+    i("shichimi", Type::Seasoning, &["pungent"], 0.0, 0.0, 1.0, 2.0, 5.0),
     i("sesame", Type::Seasoning, &["allergen:sesame"], 0.0, 0.0, 0.0, 3.0, 50.0),
     // ---- fats ----
     i("butter", Type::Fat, &["fat"], 0.6, 0.0, 0.1, 2.0, 81.0),
@@ -94,6 +105,9 @@ pub const PANTRY: &[Item] = &[
     i("shrimp", Type::Seafood, &[], 0.3, 0.0, 0.0, 7.0, 1.0),
     // ---- starches ----
     i("rice", Type::Grain, &[], 0.0, 0.0, 0.0, 0.0, 0.5),
+    i("barley", Type::Grain, &["gluten"], 0.0, 0.0, 2.0, 2.0, 2.0),
+    i("hops", Type::Hop, &["bitter"], 0.0, 0.0, 0.0, 0.0, 2.0),
+    i("yeast", Type::Yeast, &["live_yeast"], 0.0, 0.0, 0.0, 2.0, 5.0),
     i("flour", Type::Grain, &["gluten"], 0.0, 0.0, 0.0, 0.0, 1.0),
     i("corn", Type::Grain, &[], 0.0, 0.0, 3.0, 0.0, 1.0),
     i("potato", Type::Vegetable, &[], 0.0, 0.0, 1.0, 0.0, 0.1),
@@ -107,6 +121,7 @@ pub const PANTRY: &[Item] = &[
     i("chocolate", Type::Sweetener, &["fat"], 0.0, 0.0, 50.0, 2.0, 30.0),
     // ---- vegetables & fruit ----
     i("tomato", Type::Fruit, &["acidic", "umami"], 0.0, 0.5, 3.0, 5.0, 0.2),
+    i("tomato_paste", Type::Fruit, &["acidic", "umami"], 0.1, 1.0, 8.0, 9.0, 0.5),
     i("bell_pepper", Type::Vegetable, &[], 0.0, 0.0, 4.0, 2.0, 0.3),
     i("eggplant", Type::Vegetable, &[], 0.0, 0.0, 3.0, 1.0, 0.2),
     i("cabbage", Type::Vegetable, &[], 0.0, 0.0, 3.0, 1.0, 0.1),
@@ -120,6 +135,7 @@ pub const PANTRY: &[Item] = &[
     i("banana", Type::Fruit, &[], 0.0, 0.0, 12.0, 0.0, 0.3),
     i("mango", Type::Fruit, &["acidic", "sweet"], 0.0, 0.4, 14.0, 0.0, 0.4),
     i("apple", Type::Fruit, &["acidic"], 0.0, 0.5, 10.0, 0.0, 0.2),
+    i("grape", Type::Fruit, &["acidic", "sweet"], 0.0, 0.8, 16.0, 0.0, 0.2),
     i("orange", Type::Fruit, &["acidic"], 0.0, 1.0, 9.0, 0.0, 0.1),
     i("date", Type::Fruit, &["sweet"], 0.0, 0.0, 63.0, 1.0, 0.4),
     i("plantain", Type::Fruit, &[], 0.0, 0.0, 15.0, 0.0, 0.4),
@@ -143,6 +159,55 @@ pub fn lookup(name: &str) -> Option<&'static Item> {
         .map(|c| if c == ' ' { '_' } else { c })
         .collect();
     PANTRY.iter().find(|item| item.name == key)
+}
+
+/// Volatile-aroma potency, 0–10 per 100 g.
+///
+/// Aroma is a different axis from umami and from browning: herbs and spices are
+/// intensely aromatic while contributing almost nothing else. Only aromatics are
+/// listed; everything else returns 0.
+pub fn aroma(name: &str) -> f64 {
+    let key: String = name
+        .to_lowercase()
+        .chars()
+        .map(|c| if c == ' ' { '_' } else { c })
+        .collect();
+    match key.as_str() {
+        "basil" => 9.0,
+        "mint" => 8.0,
+        "cilantro" => 7.5,
+        "dill" => 8.0,
+        "parsley" => 6.0,
+        "garlic" => 7.0,
+        "onion" => 5.0,
+        "ginger" => 6.0,
+        "chili" => 4.0,
+        "black_pepper" => 6.0,
+        "cumin" => 5.0,
+        "coriander" => 5.0,
+        "cardamom" => 6.0,
+        "cinnamon" => 5.0,
+        "saffron" => 7.0,
+        "paprika" => 4.0,
+        "turmeric" => 3.0,
+        "tomato_paste" => 6.0,
+        "cheese" => 4.0,
+        "miso" => 5.0,
+        "coffee" => 6.0,
+        "wine" => 4.0,
+        "sesame" => 4.0,
+        "garam_masala" => 9.0,
+        "curry_powder" => 8.0,
+        "five_spice" => 8.0,
+        "zaatar" => 8.5,
+        "ras_el_hanout" => 9.0,
+        "harissa" => 7.0,
+        "chili_powder" => 6.5,
+        "baharat" => 8.0,
+        "herbes_de_provence" => 9.0,
+        "shichimi" => 7.0,
+        _ => 0.0,
+    }
 }
 
 /// Fallback markers for an ingredient the pantry does not know, from its class.

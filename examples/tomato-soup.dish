@@ -1,15 +1,23 @@
-# Tomato soup — written from docs/language.md, then built.
+# Tomato soup — revised after critique.
 #
-# Nothing here is special-cased. It uses only the vocabulary in the reference:
-# Fruit, Vegetable, Liquid, Fat, Seasoning, Vessel with capabilities, the
-# primitives heat/place/combine/season/wait, and three assertions.
+# The first version scored aroma 0.00 and had no blending step. Both were real
+# gaps: aroma came only from browning, and the language had no texture operation
+# at all. This version adds the aromatics, a `blend`, and the assertions that
+# hold it to the improvement.
 
 recipe TomatoSoup {
+  serves 4
+
   ingredient tomato: Fruit = 800 g
+  ingredient tomato_paste: Fruit = 25 g
   ingredient onion: Vegetable = 150 g
+  ingredient garlic: Vegetable = 10 g
+  ingredient basil: Vegetable = 10 g
+  ingredient cream: Dairy = 120 g
   ingredient stock: Liquid = 500 ml
   ingredient butter: Fat = 40 g
-  ingredient salt: Seasoning = 12 g
+  ingredient salt: Seasoning = 14 g
+  ingredient black_pepper: Seasoning = 2 g
   ingredient pot: Vessel [conduction, holds_liquid]
 
   step sweat {
@@ -20,15 +28,37 @@ recipe TomatoSoup {
   }
 
   step build {
+    place(garlic, in: pot)
+    place(tomato_paste, in: pot)
+    wait(until: 2 min)
     combine(tomato, into: pot)
+    wait(until: 5 min)
     combine(stock, into: pot)
     season(tomato, with: salt)
-    wait(until: 25 min)
+    season(tomato, with: black_pepper)
+    wait(until: 20 min)
+  }
+
+  step finish {
+    blend(tomato)
+    combine(cream, into: pot)
+    place(basil, in: pot)
   }
 
   serve tomato
 
+  expect(aroma, at_least: 0.60)
+  expect(richness, at_least: 0.15)
+  expect(umami, at_least: 0.55)
+  expect(smoothness, at_least: 0.90)
   expect(saltiness, at_least: 0.60)
-  expect(umami, at_least: 0.40)
-  expect(duration, at_most: 45 min)
+  expect(danger_zone, at_most: 2 h)
+
+  # What the author expects the model to say. If this drifts, the recipe or the
+  # model changed — it does not fail the build.
+  predict(aroma, value: 0.89)
+  predict(umami, value: 0.61)
+
+  # A real cook. Never conflated with the prediction above.
+  measure(core, value: 94 °C)
 }
