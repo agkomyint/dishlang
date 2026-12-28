@@ -389,6 +389,52 @@ fn harmless_pairings_are_silent() {
     assert!(d.is_empty(), "{d:?}");
 }
 
+#[test]
+fn heating_clears_the_proteolytic_tag() {
+    // Same pair as the failing example, but the fruit is heated to 75 °C first,
+    // which denatures bromelain. No conflict should be reported.
+    let d = diags(
+        r#"
+        recipe Jelly {
+          ingredient pineapple: Fruit = 200 g [proteolytic]
+          ingredient gelatin: Food = 10 g [gelling]
+          ingredient pot: Vessel
+          step go {
+            place(pineapple, in: pot)
+            heat(pot, power: 800 W, until: 95 °C)
+            wait(until: 75 °C)
+            place(gelatin, in: pot)
+          }
+          serve pineapple
+        }
+    "#,
+    );
+    assert!(d.is_empty(), "{d:?}");
+}
+
+#[test]
+fn a_gentle_heat_does_not_clear_the_proteolytic_tag() {
+    // 60 °C is below the ~70 °C denaturation point, so the enzyme survives.
+    let e = errors(
+        r#"
+        recipe Jelly {
+          ingredient pineapple: Fruit = 200 g [proteolytic]
+          ingredient gelatin: Food = 10 g [gelling]
+          ingredient pot: Vessel
+          step go {
+            place(pineapple, in: pot)
+            heat(pot, power: 400 W, until: 70 °C)
+            wait(until: 60 °C)
+            place(gelatin, in: pot)
+          }
+          serve pineapple
+        }
+    "#,
+    );
+    assert_eq!(e.len(), 1, "{e:?}");
+    assert!(e[0].contains("will never set"), "{e:?}");
+}
+
 // ------------------------------------------------------------ techniques ----
 
 #[test]

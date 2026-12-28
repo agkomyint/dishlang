@@ -1,0 +1,23 @@
+# The same pineapple and gelatin — but heated first, so it works.
+#
+# Bromelain denatures above ~70 °C. Once the recipe *guarantees* the fruit
+# reached 75 °C, the `proteolytic` tag is cleared and the conflict disappears.
+# This is chemistry as a state transition, not a lookup table.
+
+recipe RescuedJelly {
+  ingredient pineapple: Fruit = 200 g [proteolytic]
+  ingredient gelatin: Food = 10 g [gelling]
+  ingredient pot: Vessel
+
+  step denature {
+    place(pineapple, in: pot)
+    heat(pot, power: 800 W, until: 95 °C)
+    wait(until: 75 °C)
+  }
+
+  step set {
+    place(gelatin, in: pot)
+  }
+
+  serve pineapple
+}

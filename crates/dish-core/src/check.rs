@@ -334,6 +334,30 @@ pub const CONFLICTS: &[Conflict] = &[
     },
 ];
 
+/// A process transition: a tag that heat *removes*.
+///
+/// This is the "chemistry layer". Not atoms — measured thresholds at which a
+/// mechanism stops applying. Bromelain denatures above ~70 °C, so a heated
+/// pineapple no longer digests gelatin.
+pub struct Transition {
+    pub tag: &'static str,
+    pub cleared_at_c: f64,
+    pub note: &'static str,
+}
+
+pub const TRANSITIONS: &[Transition] = &[
+    Transition {
+        tag: "proteolytic",
+        cleared_at_c: 70.0,
+        note: "bromelain, papain and actinidin denature above ~70 °C",
+    },
+    Transition {
+        tag: "live_yeast",
+        cleared_at_c: 55.0,
+        note: "yeast dies above ~55 °C",
+    },
+];
+
 /// Traits implied by an ingredient's class, so `ingredient lemon: Acid` is
 /// acidic without saying so twice.
 fn implied_tags(ty: Type) -> &'static [&'static str] {
@@ -344,65 +368,114 @@ fn implied_tags(ty: Type) -> &'static [&'static str] {
     }
 }
 
-fn tag_names(recipe: &Recipe, name: &str) -> Vec<String> {
+/// The tags that currently apply to an ingredient, after any clearing.
+fn effective_tags(
+    recipe: &Recipe,
+    name: &str,
+    cleared: &HashMap<String, HashSet<&'static str>>,
+) -> Vec<String> {
     let mut out = Vec::new();
-    if let Some(ing) = recipe.ingredients.iter().find(|i| i.name == name) {
-        for t in &ing.tags {
+    let Some(ing) = recipe.ingredients.iter().find(|i| i.name == name) else {
+        return out;
+    };
+    let gone = cleared.get(name);
+
+    for t in &ing.tags {
+        if !is_cleared(gone, &t.name) {
             out.push(t.name.clone());
         }
-        for t in implied_tags(ing.ty) {
+    }
+    for t in implied_tags(ing.ty) {
+        if !is_cleared(gone, t) {
             out.push((*t).to_string());
         }
     }
     out
 }
 
-/// Check what is mixed together, and what ends up on the plate.
+fn is_cleared(gone: Option<&HashSet<&'static str>>, tag: &str) -> bool {
+    gone.map(|s| s.contains(tag)).unwrap_or(false)
+}
+
+/// Record that `name` reached `temp`, clearing every tag whose threshold is met.
+fn clear_above(
+    name: &str,
+    temp: f64,
+    cleared: &mut HashMap<String, HashSet<&'static str>>,
+) {
+    for t in TRANSITIONS {
+        if temp + 1e-9 >= t.cleared_at_c {
+            cleared.entry(name.to_string()).or_default().insert(t.tag);
+        }
+    }
+}
+
+/// Check what is mixed together — at the moment it is mixed — and what ends up
+/// on the plate.
 fn check_conflicts(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
     let mut contents: HashMap<String, Vec<String>> = HashMap::new();
     let mut last_vessel_of: HashMap<String, String> = HashMap::new();
+    let mut cleared: HashMap<String, HashSet<&'static str>> = HashMap::new();
+    let mut active: Option<String> = None;
+    let mut reported: HashSet<(String, String, &'static str)> = HashSet::new();
 
     for step in &recipe.steps {
         for action in &step.actions {
             let Ok(prims) = expand(action) else { continue };
             for prim in prims {
-                if let Prim::Place { food, vessel } | Prim::Combine { food, vessel } = prim {
-                    let members = contents.entry(vessel.clone()).or_default();
-                    if !members.iter().any(|m| m == &food) {
-                        members.push(food.clone());
+                match prim {
+                    Prim::Place { food, vessel } | Prim::Combine { food, vessel } => {
+                        {
+                            let members = contents.entry(vessel.clone()).or_default();
+                            if !members.iter().any(|m| m == &food) {
+                                members.push(food.clone());
+                            }
+                            let others: Vec<String> =
+                                members.iter().filter(|m| **m != food).cloned().collect();
+                            for other in &others {
+                                report_pair(recipe, &food, other, &cleared, diags, &mut reported);
+                            }
+                        }
+                        last_vessel_of.insert(food.clone(), vessel);
+                        active = Some(food);
                     }
-                    last_vessel_of.insert(food, vessel);
+                    Prim::WaitTemp { target_c } => {
+                        if let Some(f) = active.clone() {
+                            clear_above(&f, target_c, &mut cleared);
+                        }
+                    }
+                    Prim::Rest { food, until_c } => {
+                        clear_above(&food, until_c, &mut cleared);
+                    }
+                    _ => {}
                 }
             }
         }
-    }
-
-    let mut reported: HashSet<(String, String, &'static str)> = HashSet::new();
-
-    for members in contents.values() {
-        report_pairs(recipe, members, diags, &mut reported);
     }
 
     let Some(served) = recipe.serve.clone() else {
         return;
     };
 
-    // Everything sharing the served food's vessel is on the plate.
-    let mut served_set = vec![served.clone()];
+    let mut plate = vec![served.clone()];
     if let Some(vessel) = last_vessel_of.get(&served) {
         if let Some(members) = contents.get(vessel) {
             for m in members {
-                if !served_set.contains(m) {
-                    served_set.push(m.clone());
+                if !plate.contains(m) {
+                    plate.push(m.clone());
                 }
             }
         }
     }
 
-    report_pairs(recipe, &served_set, diags, &mut reported);
+    for i in 0..plate.len() {
+        for j in (i + 1)..plate.len() {
+            report_pair(recipe, &plate[i], &plate[j], &cleared, diags, &mut reported);
+        }
+    }
 
-    // Allergens the recipe promised to avoid.
-    for name in &served_set {
+    // Allergens the recipe promised to avoid. Allergens are never cleared.
+    for name in &plate {
         let Some(ing) = recipe.ingredients.iter().find(|i| &i.name == name) else {
             continue;
         };
@@ -423,31 +496,31 @@ fn check_conflicts(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
     }
 }
 
-fn report_pairs(
+fn report_pair(
     recipe: &Recipe,
-    members: &[String],
+    a: &str,
+    b: &str,
+    cleared: &HashMap<String, HashSet<&'static str>>,
     diags: &mut Vec<Diagnostic>,
     reported: &mut HashSet<(String, String, &'static str)>,
 ) {
-    for i in 0..members.len() {
-        for j in (i + 1)..members.len() {
-            let (a, b) = (&members[i], &members[j]);
-            let ta = tag_names(recipe, a);
-            let tb = tag_names(recipe, b);
+    let ta = effective_tags(recipe, a, cleared);
+    let tb = effective_tags(recipe, b, cleared);
 
-            for rule in CONFLICTS {
-                let hit = (ta.iter().any(|t| t == rule.a) && tb.iter().any(|t| t == rule.b))
-                    || (tb.iter().any(|t| t == rule.a) && ta.iter().any(|t| t == rule.b));
-                if !hit {
-                    continue;
-                }
-                if !reported.insert((a.clone(), b.clone(), rule.mechanism)) {
-                    continue;
-                }
-                let msg = format!("`{a}` and `{b}`: {}", rule.mechanism);
-                diags_push(diags, rule.severity, recipe.line, msg);
-            }
+    // Canonical order, so the same pair is never reported twice in two directions.
+    let (first, second) = if a <= b { (a, b) } else { (b, a) };
+
+    for rule in CONFLICTS {
+        let hit = (ta.iter().any(|t| t == rule.a) && tb.iter().any(|t| t == rule.b))
+            || (tb.iter().any(|t| t == rule.a) && ta.iter().any(|t| t == rule.b));
+        if !hit {
+            continue;
         }
+        if !reported.insert((first.to_string(), second.to_string(), rule.mechanism)) {
+            continue;
+        }
+        let msg = format!("`{first}` and `{second}`: {}", rule.mechanism);
+        diags_push(diags, rule.severity, recipe.line, msg);
     }
 }
 

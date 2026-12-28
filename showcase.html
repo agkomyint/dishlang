@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dish — a language for executable recipes</title>
+<style>
+  :root{
+    --bg:#0c0c0d;
+    --panel:#121214;
+    --panel-2:#17171a;
+    --line:#26262b;
+    --text:#e8e5df;
+    --dim:#918c84;
+    --faint:#615d57;
+    --ember:#e0823a;
+    --ok:#71b07f;
+    --err:#d9604f;
+    --warn:#d9a94f;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px 120px}
+
+  /* ---------- header ---------- */
+  .top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:26px 0 22px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim);
+  }
+  .top b{color:var(--text);font-weight:600;letter-spacing:.22em}
+  .top span{color:var(--faint)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:84px 0 64px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ember);margin:0 0 22px;
+  }
+  h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(34px,5.2vw,58px);line-height:1.1;
+    letter-spacing:-.015em;margin:0 0 26px;max-width:19ch;
+  }
+  h1 em{font-style:italic;color:var(--ember)}
+  .lede{
+    font-size:18px;line-height:1.65;color:var(--dim);
+    max-width:62ch;margin:0;
+  }
+  .lede b{color:var(--text);font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .sec-head{
+    display:grid;grid-template-columns:64px 1fr;gap:24px;margin-bottom:34px;
+  }
+  .num{
+    font-family:var(--mono);font-size:12px;color:var(--faint);
+    letter-spacing:.14em;padding-top:8px;
+  }
+  h2{
+    font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,32px);
+    line-height:1.2;margin:0 0 10px;letter-spacing:-.01em;
+  }
+  .sec-sub{margin:0;color:var(--dim);max-width:66ch;font-size:15.5px}
+  .body{display:grid;grid-template-columns:64px 1fr;gap:24px}
+  .body > div{min-width:0}
+
+  /* ---------- code ---------- */
+  pre{
+    background:var(--panel);border:1px solid var(--line);
+    padding:20px 22px;overflow-x:auto;margin:0;
+    font-family:var(--mono);font-size:13px;line-height:1.72;
+    tab-size:2;border-radius:3px;
+  }
+  code{font-family:var(--mono);font-size:.92em}
+  p code,li code{background:#1b1b1f;border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:#dcd7ce}
+  .k{color:var(--ember)}
+  .s{color:#b9c9a8}
+  .c{color:var(--faint);font-style:italic}
+  .n{color:#d9c07a}
+  .t{color:#8fb0c9}
+
+  /* ---------- output ---------- */
+  .out{
+    background:#0a0a0b;border:1px solid var(--line);border-left:2px solid var(--line);
+    padding:16px 18px;font-family:var(--mono);font-size:12.6px;line-height:1.7;
+    white-space:pre-wrap;overflow-x:auto;border-radius:3px;color:#cdc8c0;
+  }
+  .out.err{border-left-color:var(--err)}
+  .out.ok{border-left-color:var(--ok)}
+  .out.warn{border-left-color:var(--warn)}
+  .e{color:var(--err)}
+  .o{color:var(--ok)}
+  .w{color:var(--warn)}
+  .muted{color:var(--faint)}
+  .stack{display:grid;gap:14px}
+  .label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--faint);margin:0 0 8px;
+  }
+
+  /* ---------- two col ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  @media(max-width:820px){
+    .two{grid-template-columns:1fr}
+    .sec-head,.body{grid-template-columns:1fr;gap:10px}
+    .num{padding-top:0}
+  }
+
+  /* ---------- tables ---------- */
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);font-weight:500;
+  }
+  td.num-col{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .pill{
+    display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+    padding:2px 7px;border-radius:2px;border:1px solid;text-transform:uppercase;
+  }
+  .pill.err{color:var(--err);border-color:#4a2723;background:#1a0f0e}
+  .pill.warn{color:var(--warn);border-color:#4a3d22;background:#181307}
+  .pill.ok{color:var(--ok);border-color:#26402c;background:#0e1710}
+
+  /* ---------- timeline bars ---------- */
+  .bars{display:grid;gap:3px;margin-top:6px}
+  .bar-row{display:grid;grid-template-columns:52px 1fr 46px;gap:10px;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .bar{height:9px;background:#1c1c20;border-radius:1px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#8a4b21,var(--ember))}
+  .bar-row .v{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+
+  /* ---------- limits ---------- */
+  .limits{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+  @media(max-width:820px){.limits{grid-template-columns:1fr}}
+  .limits li{margin-bottom:12px;color:var(--dim);font-size:15px}
+  .limits li b{color:var(--text);font-weight:600}
+  ul{margin:0;padding-left:18px}
+  li{color:var(--dim)}
+  li b{color:var(--text)}
+
+  footer{
+    padding:56px 0 0;display:flex;justify-content:space-between;gap:20px;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--faint);
+    text-transform:uppercase;flex-wrap:wrap;
+  }
+  a{color:var(--ember);text-decoration:none;border-bottom:1px solid #4a3018}
+  a:hover{border-bottom-color:var(--ember)}
+  .note{font-size:13px;color:var(--faint);font-family:var(--mono);font-size:11.5px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <b>DISH</b>
+    <span>v0.1 · 22 tests passing · rust</span>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">A language for executable recipes</p>
+    <h1>A recipe that states its intent can be <em>checked</em> before it is cooked.</h1>
+    <p class="lede">
+      Dish is a small language whose programs are recipes. It type-checks units, enforces
+      USDA safe temperatures, models heat and moisture, and runs the same file on a printer,
+      a physics engine, or — later — a real hob. Nothing in a recipe names a device.
+    </p>
+  </header>
+
+  <!-- 01 -->
+  <section>
+    <div class="sec-head">
+      <div class="num">01</div>
+      <div>
+        <h2>The whole idea in one command</h2>
+        <p class="sec-sub">A chicken thigh, written properly. Change the <code>74</code> to <code>60</code> and the recipe stops compiling.</p>
+      </div>
+    </div>
+    <div class="body"><div></div><div>
+      <div class="two">
+        <div>
+          <p class="label">roast-chicken.dish</p>
+<pre><span class="k">recipe</span> RoastChicken {
+  <span class="k">ingredient</span> chicken: <span class="t">Poultry</span> = <span class="n">900</span> g
+  <span class="k">ingredient</span> oven: <span class="t">Vessel</span>
+  <span class="k">ingredient</span> salt: <span class="t">Seasoning</span>
+
+  <span class="k">step</span> prep {
+    season(chicken, with: salt)
+    place(chicken, in: oven)
+  }
+
+  <span class="k">step</span> roast {
+    hold_at(oven, at: <span class="n">200</span> °C, for: <span class="n">45</span> min)
+    wait(until: <span class="n">74</span> °C)
+  }
+
+  <span class="k">serve</span> chicken
+}</pre>
+        </div>
+        <div class="stack">
+          <div>
+            <p class="label">$ dish check unsafe-chicken.dish</p>
+            <div class="out err"><span class="e">dish: examples/unsafe-chicken.dish: 1 problem(s)</span>
+  <span class="e">error (line 5):</span> `chicken` (Poultry) must reach 74 °C,
+  but this recipe only guarantees 60 °C — USDA: poultry
+  165 °F / 74 °C, all parts. Add `wait(until: 74 °C)`.</div>
+          </div>
+          <div>
+            <p class="label">$ dish check roast-chicken.dish</p>
+            <div class="out ok"><span class="muted">recipe `RoastChicken` — 3 ingredient(s), 2 step(s)</span>
+  <span class="o">checks passed.</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Exit code 1 on the first, 0 on the second. This is a build failure, not a warning.</p>
+    </div></div>
+  </section>
+
+  <!-- 02 -->
+  <section>
+    <div class="sec-head">
+      <div class="num">02</div>
+      <div>
+        <h2>Units are types, not strings</h2>
+        <p class="sec-sub">Every number carries a dimension. A temperature cannot be added to a mass, so the mistake is caught at check time instead of at the stove.</p>
+      </div>
+    </div>
+    <div class="body"><div></div><div>
+      <div class="two">
+        <div>
+          <table>
+            <tr><th>Dimension</th><th>Units</th></tr>
+            <tr><td>Mass</td><td><code>g</code> <code>kg</code></td></tr>
+            <tr><td>Volume</td><td><code>ml</code> <code>l</code></td></tr>
+            <tr><td>Temperature</td><td><code>°C</code></td></tr>
+            <tr><td>Power</td><td><code>W</code> <code>kW</code></td></tr>
+            <tr><td>Time</td><td><code>s</code> <code>min</code> <code>h</code></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="label">rejected before anything is cooked</p>
+          <div class="out err"><span class="e">error</span>  heat(pan, power: <span class="w">20 °C</span>, …)
+       → `power` expects Power but got Temperature
+
+<span class="e">error</span>  rest(steak, until: <span class="w">250 g</span>)
+       → `until` expects Temperature but got Mass
+
+<span class="e">error</span>  steam(thigh, for: <span class="w">180 °C</span>)
+       → `for` expects Time but got Temperature</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 03 -->
+  <section>
+    <div class="sec-head">
+      <div class="num">03</div>
+      <div>
+        <h2>Chemistry is a state transition</h2>
+        <p class="sec-sub">Bromelain in fresh pineapple digests gelatin. Above about 70 °C the enzyme denatures — so the same two ingredients stop conflicting. The checker models that.</p>
+      </div>
+    </div>
+    <div class="body"><div></div><div>
+      <div class="two">
+        <div>
+          <p class="label">cold: cannot be mixed</p>
+<pre><span class="k">ingredient</span> pineapple: <span class="t">Fruit</span> = <span class="n">200</span> g [proteolytic]
+<span class="k">ingredient</span> gelatin:   <span class="t">Food</span>  = <span class="n">10</span> g  [gelling]
+
+place(pineapple, in: bowl)
+place(gelatin,   in: bowl)</pre>
+          <div class="out err" style="margin-top:12px"><span class="e">error (line 7):</span> `gelatin` and `pineapple`:
+proteases (bromelain, papain, actinidin) digest gelatin,
+so it will never set — heat the fruit first, or use
+canned</div>
+        </div>
+        <div>
+          <p class="label">heated to 75 °C: enzyme denatured</p>
+<pre>place(pineapple, in: pot)
+heat(pot, power: <span class="n">800</span> W, until: <span class="n">95</span> °C)
+wait(until: <span class="n">75</span> °C)   <span class="c"># clears `proteolytic`</span>
+place(gelatin, in: pot)</pre>
+          <div class="out ok" style="margin-top:12px"><span class="muted">recipe `RescuedJelly` — 3 ingredient(s), 2 step(s)</span>
+<span class="o">checks passed.</span></div>
+        </div>
+      </div>
+      <p class="note">The tag is cleared only when the recipe <em>guarantees</em> the core temperature. A 60 °C cook does not clear it — and the test suite proves both directions.</p>
+    </div></div>
+  </section>
+
+  <!-- 04 -->
+  <section>
+    <div class="sec-head">
+      <div class="num">04</div>
+      <div>
+        <h2>Allergens are a promise about the plate</h2>
+        <p class="sec-sub">The only failure mode that harms one identifiable person. A recipe declares what it must not contain, and the checker refuses to let it through.</p>
+      </div>
+    </div>
+    <div class="body"><div></div><div>
+      <div class="two">
+        <div>
+<pre><span class="k">recipe</span> SesameFreeHummus {
+  <span class="k">exclude</span> sesame
+  <span class="k">ingredient</span> chickpeas: <span class="t">Grain</span> = <span class="n">400</span> g
+  <span class="k">ingredient</span> tahini:    <span class="t">Food</span>  = <span class="n">60</span> g [allergen:sesame]
+  …
+}</pre>
+        </div>
+        <div>
+          <p class="label">$ dish check allergen.dish</p>
+          <div class="out err"><span class="e">error (line 6):</span> `tahini` contains allergen
+`sesame`, which this recipe excludes</div>
+          <p class="note">Allergens are never cleared by heat. There is no process that makes sesame stop being sesame.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 05 -->
+  <section>
+    <div class="sec-head">
+      <div class="num">05</div>
+      <div>
+        <h2>Techniques are compositions, not keywords</h2>
+        <p class="sec-sub">Ten techniques ship today. None of them are in the grammar — they expand into five primitives. That is how one small language covers world cooking without growing.</p>
+      </div>
+    </div>
+    <div class="body"><div></div><div>
+      <table>
+        <tr><th>Technique</th><th>Family</th><th>Heat transfer</th><th class="num-col">Ceiling</th><th>Expands to</th></tr>
+        <tr><td><code>sear</code></td><td>DryHeat</td><td>Conduction</td><td class="num-col">260 °C</td><td><code>heat → place → wait</code></td></tr>
+        <tr><td><code>deep_fry</code></td><td>DryHeat</td><td>Convection</td><td class="num-col">200 °C</td><td><code>heat → place → wait</code></td></tr>
+        <tr><td><code>roast</code></td><td>DryHeat</td><td>Convection</td><td class="num-col">250 °C</td><td><code>place → hold_at</code></td></tr>
+        <tr><td><code>grill</code></td><td>DryHeat</td><td>Radiation</td><td class="num-col">300 °C</td><td><code>heat → place → wait</code></td></tr>
+        <tr><td><code>boil</code></td><td>MoistHeat</td><td>Convection</td><td class="num-col">100 °C</td><td><code>heat</code></td></tr>
+        <tr><td><code>steam</code></td><td>MoistHeat</td><td>Convection</td><td class="num-col">100 °C</td><td><code>heat → place → wait</code></td></tr>
+        <tr><td><code>braise</code></td><td>Combination</td><td>Convection</td><td class="num-col">100 °C</td><td><code>heat → place → wait → hold_at</code></td></tr>
+        <tr><td><code>sous_vide</code></td><td>Combination</td><td>Convection</td><td class="num-col">100 °C</td><td><code>place → hold_at</code></td></tr>
+      </table>
+      <p class="note">Water cannot exceed 100 °C at sea level, which is why moist heat cannot brown. Maillard needs ~140 °C. Both ceilings are in the model.</p>
+    </div></div>
+  </section>
+
+  <!-- 06 -->
+  <section>
+    <div class="sec-head">
+      <div class="num">06</div>
+      <div>
+        <h2>One recipe, two drivers</h2>
+        <p class="sec-sub">The same file, unchanged, produces human instructions or a physical simulation. A hardware driver implements the same trait and nothing above it changes.</p>
+      </div>
+    </div>
+    <div class="body"><div></div><div>
+      <div class="two">
+        <div>
+          <p class="label">--driver print</p>
+          <div class="out">1. season `steak` with `salt`
+2. heat `pan` at 1200 W until its surface reads 180 °C
+3. place `steak` into `pan`
+4. cook until the core of `steak` reaches 54 °C
+   — verify with a thermometer
+5. rest `steak` off the heat until carryover
+   reaches 57 °C
+
+<span class="muted">done — serve it.</span></div>
+        </div>
+        <div>
+          <p class="label">--driver sim · core temperature</p>
+          <div class="bars">
+            <div class="bar-row"><span>30s</span><span class="bar"><i style="width:6.3%"></i></span><span class="v">6.3°</span></div>
+            <div class="bar-row"><span>90s</span><span class="bar"><i style="width:15.7%"></i></span><span class="v">15.7°</span></div>
+            <div class="bar-row"><span>150s</span><span class="bar"><i style="width:27.3%"></i></span><span class="v">27.3°</span></div>
+            <div class="bar-row"><span>210s</span><span class="bar"><i style="width:36.8%"></i></span><span class="v">36.8°</span></div>
+            <div class="bar-row"><span>270s</span><span class="bar"><i style="width:45.7%"></i></span><span class="v">45.7°</span></div>
+            <div class="bar-row"><span>330s</span><span class="bar"><i style="width:54.1%"></i></span><span class="v">54.1°</span></div>
+            <div class="bar-row"><span>354s</span><span class="bar"><i style="width:57.1%"></i></span><span class="v">57.1°</span></div>
+          </div>
+          <p class="note">Surface and core are separate nodes. Browning accumulates only above 140 °C; moisture leaves above 100 °C. The constants are tuned by eye and are not validated — see 07.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 07 -->
+  <section style="border-bottom:none">
+    <div class="sec-head">
+      <div class="num">07</div>
+      <div>
+        <h2>What it does not do</h2>
+        <p class="sec-sub">Listed here so nobody trusts it further than it deserves. A wrong checker is worse than no checker.</p>
+      </div>
+    </div>
+    <div class="body"><div></div><div>
+      <div class="limits">
+        <ul>
+          <li><b>It cannot taste.</b> Flavour, seasoning balance and texture are not derivable from heat and moisture.</li>
+          <li><b>The physics is a placeholder.</b> Two nodes, six constants tuned by eye. Not measured, not validated, not safe for food-safety decisions.</li>
+          <li><b>Peak temperature only.</b> Real pasteurisation is time-at-temperature, so sous-vide is modelled conservatively and wrongly.</li>
+        </ul>
+        <ul>
+          <li><b>Home cooks will not write this.</b> The value is B2B: publishers verifying recipes at scale, commercial kitchens documenting HACCP limits, appliance vendors wanting a portable format.</li>
+          <li><b>No pantry yet.</b> The language does not know pineapple is proteolytic unless you say so.</li>
+          <li><b>Drug–food interactions are out of scope.</b> They depend on a prescription, not a recipe.</li>
+        </ul>
+      </div>
+    </div></div>
+  </section>
+
+  <footer>
+    <span>dishlang · github.com/agkomyint/dishlang</span>
+    <span>outputs captured from a real run · 2026-12-29</span>
+  </footer>
+
+</div>
+</body>
+</html>
