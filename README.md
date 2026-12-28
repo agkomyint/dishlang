@@ -6,69 +6,69 @@ A recipe is a program. Running it simulates real cooking — heat, moisture, bro
 the same program can later drive real hardware, because a recipe never names a device.
 
 ```
-recipe SearSteak {
-  ingredient steak: Food = 250 g
-  ingredient pan: Vessel
+recipe RoastChicken {
+  ingredient chicken: Poultry = 900 g
+  ingredient oven: Vessel
+  ingredient salt: Seasoning
 
-  step heat_pan {
-    heat(pan, power: 1.2 kW, until: 180 °C)
+  step prep {
+    season(chicken, with: salt)
+    place(chicken, in: oven)
   }
 
-  step sear {
-    place(steak, in: pan)
-    wait(until: 54 °C)
+  step roast {
+    hold_at(oven, at: 200 °C, for: 45 min)
+    wait(until: 74 °C)
   }
 
-  step finish {
-    rest(steak, until: 57 °C)
-  }
-
-  serve steak
+  serve chicken
 }
 ```
 
-```
-$ chef run examples/sear-steak.chef --driver sim
-recipe `SearSteak` — 2 ingredient(s), 3 step(s)
+Change that `74` to `60` and the recipe **stops compiling**:
 
-  simulation timeline
-     time     pan   surface     core   browning  moisture
-   ------   -----   -------   ------   --------  --------
-      30s    135°       87°     6.3°       0.00      0.75
-      90s    191°      173°    15.7°       0.14      0.62
-     180s    195°      168°    31.8°       0.73      0.28
-     330s    195°      166°    54.1°       1.00      0.00
-     354s    137°      153°    57.1°       1.00      0.00
-
-  final: core 57.1 °C, surface 152.8 °C, browning 1.00, moisture 0.00
 ```
+error (line 14): `chicken` (Poultry) must reach 74 °C, but this recipe only guarantees
+60 °C — USDA: poultry 165 °F / 74 °C, all parts. Add `wait(until: 74 °C)`.
+```
+
+That is the point of the project: **food safety is a type rule, checked before you cook.**
 
 ## Status
 
-Early, but real. It parses, type-checks, and simulates. It does **not** yet model
-conduction through a solid, evaporation, or Maillard kinetics properly — see
-[Limits](#limits).
+Early, but real. It parses, type-checks, safety-checks, and simulates. The physics is a
+placeholder — see [Limits](#limits).
 
-## The one idea that matters
+## Three ideas
 
-A recipe states an **intent**, not a device:
+**1. Recipes state intent, never devices.**
 
 ```
 heat(pan, power: 1.2 kW, until: 180 °C)
 ```
 
 Whether that becomes a printed instruction, a simulation, or a GPIO write is decided by a
-**driver**. That is what makes "works today, drives a cooker tomorrow" possible without
-rewriting the language.
+**driver**. That is what makes "works today, drives a cooker tomorrow" possible.
+
+**2. Techniques are compositions, not keywords.**
+
+`sear` is not in the grammar. It expands to `heat → place → wait`. Adding a cuisine never
+means changing the syntax, which is how one small language can cover world cooking.
+
+**3. The checker enforces the parts that can hurt you.**
+
+Units, argument shape, and USDA safe internal temperatures — all at check time.
 
 ```
   recipe source (.chef)
           │
    lexer → parser → AST           pure
           │
-   checker: units + shape         pure
+   checker: units · shape · safety   pure
           │
-   interpreter ──► trait Cooker   the effect boundary
+   expand: techniques → primitives   pure
+          │
+   interpreter ──► trait Cooker      the effect boundary
           │
    ┌──────┴───────┬──────────────┐
    │ print        │ sim          │ hardware (later)
@@ -76,69 +76,129 @@ rewriting the language.
    └──────────────┴──────────────┘
 ```
 
-## Why the checker matters
+## The type system
 
-Every number carries a dimension. `250 g` and `180 °C` are different types, so this is
-rejected before anything is cooked:
+Every number carries a dimension, and every ingredient carries a class.
+
+| Declared as | Initialised with | Safety rule |
+|---|---|---|
+| `Mass`, `Volume`, `Temperature`, `Power`, `Time` | same dimension only | — |
+| `Vessel` | — | — |
+| `Seasoning` | — | — |
+| `Poultry` | mass | **error** below 74 °C |
+| `GroundMeat` | mass | **error** below 71 °C |
+| `Egg` | mass | **error** below 71 °C |
+| `Meat` | mass | warning below 63 °C, warns without a rest |
+| `Seafood` | mass | warning below 63 °C |
+| `Vegetable`, `Grain`, `Fruit`, `Dairy`, `Liquid`, `Fat`, `Acid`, `Leavener`, `Sweetener` | mass or volume | none |
+
+So these are all rejected before anything is cooked:
 
 ```
-heat(pan, power: 20 °C, until: 180 °C)
-  → line 4: `power` expects Power but got Temperature
+heat(pan, power: 20 °C, until: 180 °C)        → `power` expects Power but got Temperature
+rest(steak, until: 250 g)                     → `until` expects Temperature but got Mass
+steam(thigh, in: pan, for: 180 °C)            → `for` expects Time but got Temperature
+serve pan                                     → only food can be served
+serve chicken   (never cooked)                → served without being cooked at all
 ```
 
-A missing argument, an unknown action, an undeclared ingredient, serving a pan — all
-caught at check time. See [`crates/chef-core/tests/checker.rs`](crates/chef-core/tests/checker.rs);
-the tests are the spec.
+### Why the checker demands an explicit core temperature
 
-## Small language, large pantry
+It cannot know a core temperature from "roast at 200 °C for 45 minutes" — oven air is not
+food. So a recipe must state the core temperature it claims to reach, and the checker
+verifies the claim against the class. A recipe that never states one has not proven
+anything, and the language will not pretend it has.
 
-The grammar is deliberately tiny — ingredients, steps, actions, quantities, serve. It is
-not meant to grow into a list of cuisines. Soup and steak are both *heat + water + time*
-with different parameters, so world cuisine is covered by **composition**, and by growing
-the pantry (ingredient definitions, techniques, physics parameters) rather than the syntax.
+### The medium-rare exception
 
-Action vocabulary today:
+USDA says whole-muscle beef reaches 63 °C. Chefs serve steak at 54 °C. Both are true, so
+Chef **warns** rather than refusing, and says plainly that it is not a safety guarantee:
 
-| Action | Meaning |
+```
+warning (line 6): `steak` (Meat) is served at 57 °C, below the USDA figure of 63 °C —
+USDA: steaks, roasts, chops 145 °F / 63 °C + 3 min rest.
+Allowed as a chef's choice; this is not a safety guarantee.
+```
+
+Poultry, ground meat and eggs get no such latitude. Details and sources:
+[`docs/food-safety.md`](docs/food-safety.md).
+
+## Cooking methods
+
+Three families — dry heat, moist heat, combination — and the physically meaningful axis is
+heat transfer: conduction, convection, radiation. Chef exposes 10 techniques as documented
+compositions:
+
+```
+$ chef methods
+technique    family        heat         max
+sear         DryHeat       Conduction   260 °C
+  Very hot pan, short time, surface only. Maillard starts around 140–150 °C.
+  expands to: heat → place → wait
+...
+```
+
+Two ceilings explain most of cooking, and both are in the model: **water cannot exceed
+100 °C**, so moist heat cannot brown; and **Maillard starts near 140 °C**, so `browning`
+only accumulates above it. Full taxonomy with sources:
+[`docs/cooking-methods.md`](docs/cooking-methods.md).
+
+## Primitives
+
+| Primitive | Meaning |
 |---|---|
 | `heat(vessel, power, until)` | apply power until the surface reaches a temperature |
-| `place(food, in: vessel)` | put food into a vessel |
-| `wait(until)` | cook until a core temperature, or hold for a duration |
+| `hold_at(vessel, at, for)` | hold a vessel at a temperature for a duration |
+| `place(food, in)` / `remove(food, from)` | move food in or out of a vessel |
+| `wait(until)` | cook to a core temperature, or hold for a duration |
 | `stir(vessel)` | agitate |
 | `rest(food, until)` | off the heat, finish by carryover |
+| `cool(food, to)` | chill |
+| `season(food, with)` | add seasoning |
+| `combine(food, into)` | add to a vessel |
+
+Techniques (`sear`, `pan_fry`, `deep_fry`, `roast`, `grill`, `boil`, `steam`, `poach`,
+`braise`, `sous_vide`) expand into these.
 
 ## Build and run
 
-Rust 1.75+ (no external crates).
+Rust 1.75+, no external crates.
 
 ```
 cargo build
 cargo test
-cargo run -p chef-cli -- check examples/sear-steak.chef
+cargo run -p chef-cli -- check examples/roast-chicken.chef
+cargo run -p chef-cli -- check examples/unsafe-chicken.chef   # must fail
 cargo run -p chef-cli -- run   examples/sear-steak.chef --driver print
 cargo run -p chef-cli -- run   examples/sear-steak.chef --driver sim
+cargo run -p chef-cli -- methods
 ```
 
 ## Layout
 
 ```
-crates/chef-core/     lexer, parser, AST, checker, effect trait, interpreter   (pure)
+crates/chef-core/     lexer, parser, AST, checker, expansion, effect trait, interpreter
 crates/chef-sim/      lumped-capacitance heat model, state timeline
 crates/chef-driver/   PrintDriver, SimDriver
 crates/chef-cli/      the `chef` binary
-examples/             recipes
+examples/             recipes, including one that must be rejected
+docs/                 cooking methods and food safety, with sources
 ```
 
 ## Limits
 
 Honest list, so nobody trusts this further than it deserves:
 
-- **The physics is a placeholder.** Two nodes, surface and core, tuned by eye for a 250 g
-  steak. It is not measured, not validated, and **not safe for food-safety decisions**.
-- No conduction through a solid, no evaporation cooling, no Maillard kinetics, no pH.
+- **The physics is a placeholder.** Two nodes, surface and core, six constants tuned by
+  eye. Not measured, not validated, **not safe for food-safety decisions**.
+- **Peak temperature only.** Real pasteurisation is time-at-temperature. Sous-vide is
+  therefore modelled wrongly, conservatively.
+- No danger-zone clock, no cross-contamination, no allergens.
 - No pantry yet — ingredients are declared, not looked up.
 - No `if`, no loops, no sub-recipes. Deliberately: semantics first.
-- Windows console is assumed UTF-8 for `°`.
+- 10 techniques, not the full repertoire. `blanch`, `smoke`, `cure`, `ferment`, `reduce`,
+  `temper` are compositions of existing primitives, each awaiting real parameters.
+- No pressure cooking, which is the one addition that breaks the 100 °C ceiling.
 
 The next real step is not more language. It is a thermocouple and a pan of water, so the
 model has something true to be checked against.

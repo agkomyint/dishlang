@@ -1,11 +1,16 @@
 # Sear a steak.
 #
-# The language says what it wants ("surface 180 °C"), never how. The driver
-# decides whether that is a printed instruction, a simulation, or a hob.
+# `sear` is a technique, not a keyword: it expands to heat → place → wait.
+# The driver decides whether that is a printed instruction, a simulation, or a hob.
 
 recipe SearSteak {
-  ingredient steak: Food = 250 g
+  ingredient steak: Meat = 250 g
   ingredient pan: Vessel
+  ingredient salt: Seasoning
+
+  step season_it {
+    season(steak, with: salt)
+  }
 
   step heat_pan {
     heat(pan, power: 1.2 kW, until: 180 °C)

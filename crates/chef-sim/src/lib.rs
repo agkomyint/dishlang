@@ -178,6 +178,43 @@ impl Sim {
         self.sample();
     }
 
+    /// Chill toward a target temperature (fridge, ice bath, blast chiller).
+    pub fn cool(&mut self, target_c: f64) {
+        let dt = 1.0;
+        let mut last_log = self.t_s;
+        let saved = self.ambient_c;
+        self.ambient_c = target_c;
+
+        while self.food.core_c > target_c && self.t_s < 86_400.0 {
+            self.integrate(dt, 0.0);
+            if self.t_s - last_log >= 30.0 {
+                self.sample();
+                last_log = self.t_s;
+            }
+        }
+
+        self.ambient_c = saved;
+        self.sample();
+    }
+
+    /// Hold a vessel at a fixed temperature for a duration (oven, water bath).
+    pub fn hold_at(&mut self, at_c: f64, seconds: f64) {
+        let dt = 1.0;
+        let mut remaining = seconds;
+        let mut last_log = self.t_s;
+        self.pan_c = at_c;
+        while remaining > 0.0 {
+            self.pan_c = at_c;
+            self.integrate(dt, 0.05);
+            remaining -= dt;
+            if self.t_s - last_log >= 30.0 {
+                self.sample();
+                last_log = self.t_s;
+            }
+        }
+        self.sample();
+    }
+
     pub fn rest(&mut self, until_c: f64) {
         let dt = 1.0;
         let mut last_log = self.t_s;

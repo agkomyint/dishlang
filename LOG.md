@@ -2,6 +2,46 @@
 
 Small, dated notes on what changed, what broke, and what I learned. Newest first.
 
+## 2026-12-29 — Day 2: types that know about food, and a checker that refuses to poison you
+
+Researched culinary classification and USDA food safety, then made the type system carry
+the result.
+
+**Added.**
+- Ingredient **classes**: `Poultry`, `Meat`, `GroundMeat`, `Seafood`, `Egg`, `Dairy`,
+  `Vegetable`, `Grain`, `Fruit`, `Liquid`, `Fat`, `Acid`, `Leavener`, `Sweetener`,
+  `Seasoning`.
+- **Safety pass.** The checker walks the recipe symbolically — which food is in which
+  vessel, which vessels are hot, the highest core temperature the recipe explicitly
+  guarantees — and compares it to the USDA table at `serve`.
+- **Expansion.** Techniques are now compositions expanded into primitives by
+  `expand.rs`, which is the single source of truth for both the interpreter and the
+  checker. They cannot disagree about what a recipe does.
+- 10 techniques: sear, pan_fry, deep_fry, roast, grill, boil, steam, poach, braise,
+  sous_vide. New primitives: `hold_at`, `remove`, `cool`, `season`, `combine`.
+- `chef methods` prints the taxonomy with sources.
+- `docs/cooking-methods.md`, `docs/food-safety.md` — every rule traceable.
+
+**Decisions.**
+- **Techniques are not syntax.** `sear` expands to `heat → place → wait`. Adding a cuisine
+  must never change the grammar, or "all world cuisine" becomes an unbounded grammar.
+- **The checker requires an explicit core temperature.** It cannot infer core temp from
+  "oven at 200 °C for 45 min", so a recipe must state what it claims and the checker
+  verifies the claim. A recipe that never states one has proven nothing.
+- **Severity depends on class, not on convenience.** Poultry, ground meat and eggs are
+  hard errors below the USDA minimum. Whole cuts and fish warn instead, because serving
+  beef at 54 °C is a real chef's choice — but the warning says plainly it is not a safety
+  guarantee. Silently picking either side would be lying to somebody.
+- `Liquid` is initialised with `Volume`, not `Mass`. Found by the onion-soup example
+  failing to compile — the checker was right, the model of "a litre of stock" was missing.
+
+**Known wrong.** Safety is peak-temperature only. Real pasteurisation is
+time-at-temperature, so sous-vide is modelled conservatively and incorrectly. Documented
+rather than hidden.
+
+**Next.** Time-at-temperature, then pressure cooking (the one change that breaks the
+100 °C ceiling).
+
 ## 2026-12-29 — Day 1: the scaffold runs
 
 Built the first working implementation in Rust. Workspace, four crates:

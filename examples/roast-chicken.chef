@@ -1,0 +1,22 @@
+# A chicken thigh, cooked properly.
+#
+# The checker knows `Poultry` requires 74 °C (USDA 165 °F). Change the 74 below
+# to 60 and the recipe stops compiling.
+
+recipe RoastChicken {
+  ingredient chicken: Poultry = 900 g
+  ingredient oven: Vessel
+  ingredient salt: Seasoning
+
+  step prep {
+    season(chicken, with: salt)
+    place(chicken, in: oven)
+  }
+
+  step roast {
+    hold_at(oven, at: 200 °C, for: 45 min)
+    wait(until: 74 °C)
+  }
+
+  serve chicken
+}

@@ -1,0 +1,28 @@
+# A soup: moist heat, no browning, combining things into one vessel.
+#
+# Note what is *not* here: no `simmer` keyword, no `soup` keyword. Soup is
+# "heat liquid + put things in + wait", which is exactly what a stew is too.
+
+recipe OnionSoup {
+  ingredient onions: Vegetable = 600 g
+  ingredient stock: Liquid = 1 l
+  ingredient butter: Fat = 40 g
+  ingredient pot: Vessel
+  ingredient salt: Seasoning
+
+  step sweat {
+    heat(pot, power: 800 W, until: 110 °C)
+    place(butter, in: pot)
+    place(onions, in: pot)
+    stir(pot)
+    wait(until: 20 min)
+  }
+
+  step build {
+    combine(stock, into: pot)
+    season(onions, with: salt)
+    wait(until: 30 min)
+  }
+
+  serve onions
+}

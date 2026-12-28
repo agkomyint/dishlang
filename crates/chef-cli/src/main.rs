@@ -2,9 +2,10 @@
 //!
 //!   chef run <recipe.chef> [--driver print|sim]
 //!   chef check <recipe.chef>
+//!   chef methods
 //!   chef help
 
-use chef_core::ast::{Recipe, Type, Value};
+use chef_core::ast::{Recipe, Value};
 use chef_driver::{PrintDriver, SimDriver};
 
 fn main() {
@@ -22,6 +23,7 @@ fn usage() {
 usage:
   chef run <recipe.chef> [--driver print|sim]
   chef check <recipe.chef>
+  chef methods
   chef help"
     );
 }
@@ -35,6 +37,10 @@ fn run(args: &[String]) -> Result<(), String> {
     match cmd.as_str() {
         "help" | "--help" | "-h" => {
             usage();
+            Ok(())
+        }
+        "methods" => {
+            print_methods();
             Ok(())
         }
         "run" => run_recipe(args, true),
@@ -67,15 +73,19 @@ fn run_recipe(args: &[String], execute: bool) -> Result<(), String> {
 
     let recipe = chef_core::parser::parse(&src).map_err(|e| format!("{path}: {e}"))?;
 
-    let errors = chef_core::check::check(&recipe);
-    if !errors.is_empty() {
-        let mut msg = format!("{path}: {} problem(s)\n", errors.len());
-        for e in &errors {
+    let diags = chef_core::check::check(&recipe);
+    let errors = diags.iter().filter(|d| d.is_error()).count();
+    if errors > 0 {
+        let mut msg = format!("{path}: {errors} problem(s)\n");
+        for d in &diags {
             msg.push_str("  ");
-            msg.push_str(e);
+            msg.push_str(&d.to_string());
             msg.push('\n');
         }
         return Err(msg.trim_end().to_string());
+    }
+    for d in &diags {
+        println!("  {}", d);
     }
 
     println!(
@@ -115,7 +125,7 @@ fn food_of(recipe: &Recipe) -> (String, f64) {
     let mut mass = 250.0;
 
     for ing in &recipe.ingredients {
-        if ing.ty != Type::Food {
+        if !ing.ty.is_food() {
             continue;
         }
         let is_served = served.as_deref() == Some(ing.name.as_str());
@@ -131,6 +141,23 @@ fn food_of(recipe: &Recipe) -> (String, f64) {
     }
 
     (name, mass)
+}
+
+fn print_methods() {
+    println!("\n  {:<12} {:<13} {:<12} {}", "technique", "family", "heat", "max");
+    println!("  {:-<12} {:-<13} {:-<12} {:-<5}", "", "", "", "");
+    for t in chef_core::methods::TECHNIQUES {
+        println!(
+            "  {:<12} {:<13} {:<12} {:.0} °C",
+            t.name,
+            format!("{:?}", t.family),
+            format!("{:?}", t.transfer),
+            t.medium_max_c
+        );
+        println!("      {}", t.note);
+        println!("      expands to: {}", t.primitives);
+    }
+    println!("\n  Moist heat cannot brown: water caps at 100 °C and Maillard needs ~140 °C.");
 }
 
 fn print_timeline(d: &SimDriver) {

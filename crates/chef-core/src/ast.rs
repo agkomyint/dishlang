@@ -13,14 +13,13 @@ pub enum Value {
         dim: Dim,
         base: f64,
     },
-    /// A quoted string. Reserved for future pantry lookups.
+    /// A quoted string.
     Text(String),
     /// A bare name referring to an ingredient, e.g. `steak`.
     Ref(String),
 }
 
 impl Value {
-    /// The dimension of this value, if it is a quantity.
     pub fn dim(&self) -> Option<Dim> {
         match self {
             Value::Quantity { dim, .. } => Some(*dim),
@@ -29,16 +28,54 @@ impl Value {
     }
 }
 
+/// A minimum safe internal temperature, from USDA FSIS.
+///
+/// This is the one place where the type system earns its keep on *safety*
+/// rather than convenience: a recipe cannot serve poultry below 74 °C, because
+/// the checker knows `Poultry` requires it.
+#[derive(Clone, Copy, Debug)]
+pub struct Safety {
+    pub min_c: f64,
+    /// Minimum rest time before serving, in seconds.
+    pub rest_s: f64,
+    /// If true, falling below `min_c` is an error. If false it is a warning:
+    /// the class has a legitimate chef's-choice range below the USDA figure
+    /// (intact muscle is lower risk than ground), so the language warns loudly
+    /// rather than refusing.
+    pub strict: bool,
+    pub note: &'static str,
+}
+
 /// The declared type of an ingredient.
+///
+/// Food classes carry safety rules; the rest carry dimensions or roles.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Type {
+    // dimensions
     Mass,
     Volume,
     Temperature,
     Power,
     Time,
+    // roles
     Vessel,
+    Seasoning,
+    // food classes
     Food,
+    Poultry,
+    Meat,
+    GroundMeat,
+    Seafood,
+    Egg,
+    Dairy,
+    Vegetable,
+    Grain,
+    Fruit,
+    Liquid,
+    Fat,
+    Acid,
+    Leavener,
+    Sweetener,
 }
 
 impl Type {
@@ -50,7 +87,22 @@ impl Type {
             "Power" => Type::Power,
             "Time" => Type::Time,
             "Vessel" => Type::Vessel,
+            "Seasoning" => Type::Seasoning,
             "Food" => Type::Food,
+            "Poultry" => Type::Poultry,
+            "Meat" => Type::Meat,
+            "GroundMeat" => Type::GroundMeat,
+            "Seafood" => Type::Seafood,
+            "Egg" => Type::Egg,
+            "Dairy" => Type::Dairy,
+            "Vegetable" => Type::Vegetable,
+            "Grain" => Type::Grain,
+            "Fruit" => Type::Fruit,
+            "Liquid" => Type::Liquid,
+            "Fat" => Type::Fat,
+            "Acid" => Type::Acid,
+            "Leavener" => Type::Leavener,
+            "Sweetener" => Type::Sweetener,
             _ => return None,
         })
     }
@@ -63,8 +115,87 @@ impl Type {
             Type::Power => "Power",
             Type::Time => "Time",
             Type::Vessel => "Vessel",
+            Type::Seasoning => "Seasoning",
             Type::Food => "Food",
+            Type::Poultry => "Poultry",
+            Type::Meat => "Meat",
+            Type::GroundMeat => "GroundMeat",
+            Type::Seafood => "Seafood",
+            Type::Egg => "Egg",
+            Type::Dairy => "Dairy",
+            Type::Vegetable => "Vegetable",
+            Type::Grain => "Grain",
+            Type::Fruit => "Fruit",
+            Type::Liquid => "Liquid",
+            Type::Fat => "Fat",
+            Type::Acid => "Acid",
+            Type::Leavener => "Leavener",
+            Type::Sweetener => "Sweetener",
         }
+    }
+
+    /// Is this something you can cook and eat?
+    pub fn is_food(self) -> bool {
+        matches!(
+            self,
+            Type::Food
+                | Type::Poultry
+                | Type::Meat
+                | Type::GroundMeat
+                | Type::Seafood
+                | Type::Egg
+                | Type::Dairy
+                | Type::Vegetable
+                | Type::Grain
+                | Type::Fruit
+                | Type::Liquid
+                | Type::Fat
+                | Type::Acid
+                | Type::Leavener
+                | Type::Sweetener
+        )
+    }
+
+    /// The USDA FSIS minimum safe internal temperature for this class.
+    ///
+    /// Source: FoodSafety.gov, "Cook to a Safe Minimum Internal Temperature"
+    /// https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
+    /// (reviewed 2024-11-21)
+    pub fn safe_temp(self) -> Option<Safety> {
+        let s = match self {
+            Type::Poultry => Safety {
+                min_c: 74.0,
+                rest_s: 0.0,
+                strict: true,
+                note: "USDA: poultry 165 °F / 74 °C, all parts",
+            },
+            Type::Meat => Safety {
+                min_c: 63.0,
+                rest_s: 180.0,
+                strict: false,
+                note: "USDA: steaks, roasts, chops 145 °F / 63 °C + 3 min rest",
+            },
+            Type::GroundMeat => Safety {
+                min_c: 71.0,
+                rest_s: 0.0,
+                strict: true,
+                note: "USDA: ground meat and sausage 160 °F / 71 °C",
+            },
+            Type::Seafood => Safety {
+                min_c: 63.0,
+                rest_s: 0.0,
+                strict: false,
+                note: "USDA: fish 145 °F / 63 °C or until it flakes",
+            },
+            Type::Egg => Safety {
+                min_c: 71.0,
+                rest_s: 0.0,
+                strict: true,
+                note: "USDA: egg dishes 160 °F / 71 °C",
+            },
+            _ => return None,
+        };
+        Some(s)
     }
 }
 
