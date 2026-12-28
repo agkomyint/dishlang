@@ -1,0 +1,24 @@
+# Sear a steak.
+#
+# The language says what it wants ("surface 180 °C"), never how. The driver
+# decides whether that is a printed instruction, a simulation, or a hob.
+
+recipe SearSteak {
+  ingredient steak: Food = 250 g
+  ingredient pan: Vessel
+
+  step heat_pan {
+    heat(pan, power: 1.2 kW, until: 180 °C)
+  }
+
+  step sear {
+    place(steak, in: pan)
+    wait(until: 54 °C)
+  }
+
+  step finish {
+    rest(steak, until: 57 °C)
+  }
+
+  serve steak
+}

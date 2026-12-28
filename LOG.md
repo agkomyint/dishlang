@@ -2,6 +2,42 @@
 
 Small, dated notes on what changed, what broke, and what I learned. Newest first.
 
+## 2026-12-29 — Day 1: the scaffold runs
+
+Built the first working implementation in Rust. Workspace, four crates:
+
+- `chef-core` — lexer, parser, AST, checker, `trait Cooker`, interpreter. Pure, no I/O.
+- `chef-sim` — lumped-capacitance model, emits a state timeline.
+- `chef-driver` — `PrintDriver` (human steps) and `SimDriver` (physics).
+- `chef-cli` — the `chef` binary.
+
+**What works.** `chef run examples/sear-steak.chef --driver sim` parses, checks, interprets
+and simulates a steak end to end. 8 checker tests pass.
+
+**Decisions made while building.**
+- The action vocabulary stays tiny: `heat`, `place`, `wait`, `stir`, `rest`. World cuisine
+  comes from composition and from growing the pantry, not from growing the grammar. If a
+  new dish needs new syntax, the design is wrong.
+- Interpret the recipe, compile the engine. The `.chef` file is walked; units, physics and
+  drivers are compiled Rust. Fast iteration without giving up a fast runtime.
+- `trait Cooker` lives in `chef-core`, not in `chef-driver`. The effect boundary is part of
+  the language's definition, not an implementation detail.
+- A `Food` may be initialised with a `Mass` — the first exception the checker needed. Kept
+  narrow and explicit rather than loosening the rule generally.
+
+**Bugs found and fixed while testing.**
+- Checker rejected `ingredient steak: Food = 250 g` (declared Food, initialised Mass).
+  Fixed by allowing exactly that pair.
+- Browning accumulated past 1.0; clamped.
+- Timeline recorded the same instant twice at driver hand-offs; deduplicated.
+
+**Honest state of the model.** Two nodes, surface and core, six constants tuned by eye.
+The numbers look plausible for a steak and mean nothing. It is not validated and must not
+be used for food safety.
+
+**Next.** One thermocouple and a pan of water. Calibrate before adding features — a bigger
+language on top of a fictional model is just a bigger fiction.
+
 ## 2026-12-29 — ADR 002: Rust, with a hardware-agnostic effect boundary
 
 **Supersedes ADR 001 (Go).** ADR 001 was written for a toy tree-walking interpreter.

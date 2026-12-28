@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/chef-core",
+    "crates/chef-sim",
+    "crates/chef-driver",
+    "crates/chef-cli",
+]

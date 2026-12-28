@@ -1,0 +1,13 @@
+[package]
+name = "chef-cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "chef"
+path = "src/main.rs"
+
+[dependencies]
+chef-core = { path = "../chef-core" }
+chef-sim = { path = "../chef-sim" }
+chef-driver = { path = "../chef-driver" }

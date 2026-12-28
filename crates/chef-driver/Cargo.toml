@@ -1,0 +1,8 @@
+[package]
+name = "chef-driver"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+chef-core = { path = "../chef-core" }
+chef-sim = { path = "../chef-sim" }

@@ -1,0 +1,2 @@
+# Normalise line endings so the repo doesn't warn on every add.
+* text=auto eol=lf

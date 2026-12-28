@@ -1,0 +1,231 @@
+//! Recursive-descent parser.
+//!
+//! Grammar (v0):
+//!
+//! ```text
+//! recipe     := "recipe" IDENT "{" item* "}"
+//! item       := ingredient | step | serve
+//! ingredient := "ingredient" IDENT ":" IDENT ("=" value)? ";"?
+//! step       := "step" IDENT "{" action* "}"
+//! action     := IDENT "(" arglist? ")" ";"?
+//! arglist    := arg ("," arg)*
+//! arg        := IDENT ":" value | value
+//! value      := NUMBER IDENT | STRING | IDENT
+//! serve      := "serve" IDENT ";"?
+//! ```
+
+use crate::ast::{Action, Arg, Ingredient, Recipe, Step, Type, Value};
+use crate::error::Error;
+use crate::lexer::{lex, Spanned, Tok};
+use crate::unit::unit;
+
+pub fn parse(src: &str) -> Result<Recipe, Error> {
+    let toks = lex(src)?;
+    let mut p = Parser { toks, pos: 0 };
+    p.recipe()
+}
+
+struct Parser {
+    toks: Vec<Spanned>,
+    pos: usize,
+}
+
+impl Parser {
+    fn peek(&self) -> &Spanned {
+        &self.toks[self.pos.min(self.toks.len() - 1)]
+    }
+
+    fn peek_at(&self, n: usize) -> &Spanned {
+        &self.toks[(self.pos + n).min(self.toks.len() - 1)]
+    }
+
+    fn advance(&mut self) -> Spanned {
+        let t = self.toks[self.pos.min(self.toks.len() - 1)].clone();
+        if self.pos < self.toks.len() {
+            self.pos += 1;
+        }
+        t
+    }
+
+    fn at_sym(&self, c: char) -> bool {
+        matches!(self.peek().tok, Tok::Sym(x) if x == c)
+    }
+
+    fn at_kw(&self, k: &str) -> bool {
+        matches!(&self.peek().tok, Tok::Ident(s) if s == k)
+    }
+
+    fn eat_sym(&mut self, c: char) -> Result<(), Error> {
+        if self.at_sym(c) {
+            self.advance();
+            Ok(())
+        } else {
+            Err(Error::new(self.peek().line, format!("expected `{c}`")))
+        }
+    }
+
+    fn eat_kw(&mut self, k: &str) -> Result<(), Error> {
+        if self.at_kw(k) {
+            self.advance();
+            Ok(())
+        } else {
+            Err(Error::new(self.peek().line, format!("expected `{k}`")))
+        }
+    }
+
+    fn ident(&mut self) -> Result<String, Error> {
+        let sp = self.advance();
+        match sp.tok {
+            Tok::Ident(s) => Ok(s),
+            _ => Err(Error::new(sp.line, "expected a name")),
+        }
+    }
+
+    fn recipe(&mut self) -> Result<Recipe, Error> {
+        let line = self.peek().line;
+        self.eat_kw("recipe")?;
+        let name = self.ident()?;
+        self.eat_sym('{')?;
+
+        let mut ingredients = Vec::new();
+        let mut steps = Vec::new();
+        let mut serve = None;
+
+        loop {
+            if self.at_sym('}') {
+                self.advance();
+                break;
+            }
+            if self.at_kw("ingredient") {
+                ingredients.push(self.ingredient()?);
+            } else if self.at_kw("step") {
+                steps.push(self.step()?);
+            } else if self.at_kw("serve") {
+                self.advance();
+                serve = Some(self.ident()?);
+                let _ = self.eat_sym(';');
+            } else {
+                return Err(Error::new(
+                    self.peek().line,
+                    "expected `ingredient`, `step`, `serve`, or `}`",
+                ));
+            }
+        }
+
+        Ok(Recipe {
+            name,
+            ingredients,
+            steps,
+            serve,
+            line,
+        })
+    }
+
+    fn ingredient(&mut self) -> Result<Ingredient, Error> {
+        let line = self.peek().line;
+        self.eat_kw("ingredient")?;
+        let name = self.ident()?;
+        self.eat_sym(':')?;
+        let ty_ident = self.ident()?;
+        let ty = Type::from_ident(&ty_ident)
+            .ok_or_else(|| Error::new(line, format!("unknown type `{ty_ident}`")))?;
+
+        let init = if self.at_sym('=') {
+            self.advance();
+            Some(self.value()?)
+        } else {
+            None
+        };
+        let _ = self.eat_sym(';');
+
+        Ok(Ingredient {
+            name,
+            ty,
+            init,
+            line,
+        })
+    }
+
+    fn step(&mut self) -> Result<Step, Error> {
+        let line = self.peek().line;
+        self.eat_kw("step")?;
+        let name = self.ident()?;
+        self.eat_sym('{')?;
+
+        let mut actions = Vec::new();
+        while !self.at_sym('}') {
+            actions.push(self.action()?);
+        }
+        self.eat_sym('}')?;
+
+        Ok(Step {
+            name,
+            actions,
+            line,
+        })
+    }
+
+    fn action(&mut self) -> Result<Action, Error> {
+        let line = self.peek().line;
+        let name = self.ident()?;
+        self.eat_sym('(')?;
+
+        let mut args = Vec::new();
+        if !self.at_sym(')') {
+            loop {
+                args.push(self.arg()?);
+                if self.at_sym(',') {
+                    self.advance();
+                } else {
+                    break;
+                }
+            }
+        }
+        self.eat_sym(')')?;
+        let _ = self.eat_sym(';');
+
+        Ok(Action { name, args, line })
+    }
+
+    fn arg(&mut self) -> Result<Arg, Error> {
+        if let Tok::Ident(key) = self.peek().tok.clone() {
+            if matches!(self.peek_at(1).tok, Tok::Sym(':')) {
+                self.advance(); // the key
+                self.advance(); // the colon
+                let v = self.value()?;
+                return Ok(Arg::Named(key, v));
+            }
+        }
+        Ok(Arg::Pos(self.value()?))
+    }
+
+    fn value(&mut self) -> Result<Value, Error> {
+        let sp = self.advance();
+        match sp.tok {
+            Tok::Num(v) => {
+                let unit_sp = self.advance();
+                let unit_name = match unit_sp.tok {
+                    Tok::Ident(s) => s,
+                    _ => {
+                        return Err(Error::new(
+                            unit_sp.line,
+                            "expected a unit after the number",
+                        ))
+                    }
+                };
+                let (dim, factor) = unit(&unit_name).ok_or_else(|| {
+                    Error::new(unit_sp.line, format!("unknown unit `{unit_name}`"))
+                })?;
+                Ok(Value::Quantity {
+                    value: v,
+                    unit: unit_name,
+                    dim,
+                    base: v * factor,
+                })
+            }
+            Tok::Text(s) => Ok(Value::Text(s)),
+            Tok::Ident(s) => Ok(Value::Ref(s)),
+            _ => Err(Error::new(sp.line, "expected a value")),
+        }
+    }
+}
