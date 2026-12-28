@@ -251,6 +251,22 @@ fn run_test(args: &[String]) -> Result<(), String> {
         }
     }
 
+    // Safety is computed from the simulated temperature history, not looked up.
+    for r in d.safety() {
+        let ok = r.pass();
+        if !ok {
+            failed += 1;
+        }
+        println!(
+            "  {}  {:<11} {:<10} achieved {:.1} log, target {:.1}",
+            mark(ok),
+            "safety",
+            r.name,
+            r.achieved,
+            r.target
+        );
+    }
+
     if drifted > 0 {
         println!("\n  {drifted} prediction(s) drifted — the recipe or the model changed.");
     }

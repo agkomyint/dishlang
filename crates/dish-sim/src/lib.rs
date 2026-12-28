@@ -5,6 +5,8 @@
 //! enters at the surface by contact convection, leaves by evaporation above
 //! 100 °C, and the core is an insulated symmetry plane.
 //!
+//! Safety is computed, not asserted: see [`lethality`].
+//!
 //! What is physical: the spatial gradient, thickness dependence, the surface/core
 //! lag, and the fact that a thicker piece takes longer than the square of its
 //! thickness.
@@ -13,6 +15,8 @@
 //! for lean meat and vegetables, and the contact coefficient is a fudge factor for
 //! surface roughness and oil film. The *structure* is now right; the constants
 //! still need a thermocouple.
+
+pub mod lethality;
 
 /// Yeast activity as a function of temperature: 0 at the ends, 1 in the window.
 fn temp_factor(t: f64) -> f64 {
@@ -108,6 +112,8 @@ pub struct Food {
     pub ethanol_g: f64,
     /// Liquid volume, ml. Set by pressing or by the declared volume.
     pub volume_ml: f64,
+    /// Accumulated log reductions, parallel to the pathogen list for this class.
+    pub log_reduction: Vec<f64>,
 
     /// The ingredient class, so sensory terms can apply only where they mean something.
     pub class: String,
@@ -142,6 +148,7 @@ impl Food {
             sugar_g: 0.0,
             ethanol_g: 0.0,
             volume_ml: 0.0,
+            log_reduction: vec![0.0; lethality::pathogens_for(class).len()],
             class: class.to_string(),
         }
     }
@@ -362,6 +369,19 @@ impl Sim {
         if core > 4.0 && core < 60.0 {
             self.danger_s += dt;
         }
+
+        // Lethality accumulates at the coldest contaminated point: the surface for
+        // whole muscle, the core for ground meat and poultry.
+        let lethal_at = if lethality::contamination_is_surface(&self.food.class) {
+            s
+        } else {
+            core
+        };
+        for (i, p) in lethality::pathogens_for(&self.food.class).iter().enumerate() {
+            if let Some(slot) = self.food.log_reduction.get_mut(i) {
+                *slot = (*slot + p.log_reduction(lethal_at, dt)).min(lethality::MAX_LOGGED_REDUCTION);
+            }
+        }
     }
 
     /// Apply power to a pan until its surface reaches a temperature.
@@ -527,6 +547,19 @@ impl Sim {
         self.food.volume_ml = self.food.mass_g * 0.70;
         self.food.surface_wet = true;
         self.sample();
+    }
+
+    /// What the cook actually achieved, per pathogen.
+    pub fn safety(&self) -> Vec<lethality::SafetyResult> {
+        lethality::pathogens_for(&self.food.class)
+            .iter()
+            .enumerate()
+            .map(|(i, p)| lethality::SafetyResult {
+                name: p.name,
+                achieved: self.food.log_reduction.get(i).copied().unwrap_or(0.0),
+                target: p.target_log,
+            })
+            .collect()
     }
 
     /// Alcohol by volume, %.

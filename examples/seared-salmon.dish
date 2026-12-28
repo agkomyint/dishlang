@@ -1,8 +1,11 @@
 # Pan-seared salmon with lemon butter.
 #
-# A complete, cookable recipe in Dish. Every number here is real: 300 g of fish,
-# a 1 kW pan, 54 °C in the centre. The checker will tell you the truth about it
-# rather than flattering it.
+# A complete, cookable recipe in Dish.
+#
+# 63 °C is the USDA figure for fish. A chef would pull it at 52 °C, and this
+# recipe used to: the computed lethality model refused to certify that, because
+# below 54.4 °C the pathogen reduction is effectively zero. The number changed,
+# not the model.
 
 recipe SearedSalmon {
   serves 2
@@ -25,11 +28,11 @@ recipe SearedSalmon {
   step sear {
     heat(pan, power: 1.4 kW, until: 200 °C)
     place(salmon, in: pan)
-    wait(until: 50 °C)
+    wait(until: 60 °C)
   }
 
   step finish {
-    rest(salmon, until: 52 °C)
+    rest(salmon, until: 63 °C)
     combine(butter, into: pan)
     combine(lemon, into: pan)
     combine(parsley, into: pan)
@@ -37,11 +40,11 @@ recipe SearedSalmon {
 
   serve salmon
 
-  expect(core, at_least: 50 °C)
+  expect(core, at_least: 60 °C)
   expect(browning, at_least: 0.30)
   expect(juiciness, at_least: 0.70)
   expect(danger_zone, at_most: 2 h)
 
-  predict(browning, value: 0.56)
-  measure(core, value: 52 °C)
+  predict(browning, value: 0.67)
+  measure(core, value: 63 °C)
 }

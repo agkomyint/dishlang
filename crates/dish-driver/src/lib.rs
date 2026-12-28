@@ -367,6 +367,11 @@ impl SimDriver {
         self.sim.t_s
     }
 
+    /// What the cook actually achieved, per pathogen.
+    pub fn safety(&self) -> Vec<dish_sim::lethality::SafetyResult> {
+        self.sim.safety()
+    }
+
     /// Alcohol by volume of the finished liquid, %.
     pub fn abv(&self) -> f64 {
         self.sim.abv()
