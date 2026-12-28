@@ -1,4 +1,4 @@
-# This recipe is WRONG on purpose. `chef check` must reject it.
+# This recipe is WRONG on purpose. `dish check` must reject it.
 #
 # Chicken must reach 74 °C (USDA 165 °F). This one stops at 60 °C.
 

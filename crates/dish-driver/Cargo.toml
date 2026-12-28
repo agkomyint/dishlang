@@ -1,0 +1,8 @@
+[package]
+name = "dish-driver"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+dish-core = { path = "../dish-core" }
+dish-sim = { path = "../dish-sim" }

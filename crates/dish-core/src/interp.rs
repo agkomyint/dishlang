@@ -1,7 +1,7 @@
 //! The interpreter.
 //!
 //! Walks the checked recipe, expands each action into primitives, and applies
-//! them to a [`Cooker`]. This is the "interpreted" half: edit a `.chef` file,
+//! them to a [`Cooker`]. This is the "interpreted" half: edit a `.dish` file,
 //! re-run it, no build.
 
 use crate::ast::{Recipe, Type};

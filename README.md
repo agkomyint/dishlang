@@ -1,4 +1,4 @@
-# Chef
+# Dish
 
 A language for **programmable recipes**.
 
@@ -60,7 +60,7 @@ means changing the syntax, which is how one small language can cover world cooki
 Units, argument shape, and USDA safe internal temperatures — all at check time.
 
 ```
-  recipe source (.chef)
+  recipe source (.dish)
           │
    lexer → parser → AST           pure
           │
@@ -111,8 +111,8 @@ anything, and the language will not pretend it has.
 
 ### The medium-rare exception
 
-USDA says whole-muscle beef reaches 63 °C. Chefs serve steak at 54 °C. Both are true, so
-Chef **warns** rather than refusing, and says plainly that it is not a safety guarantee:
+USDA says whole-muscle beef reaches 63 °C. Dishs serve steak at 54 °C. Both are true, so
+Dish **warns** rather than refusing, and says plainly that it is not a safety guarantee:
 
 ```
 warning (line 6): `steak` (Meat) is served at 57 °C, below the USDA figure of 63 °C —
@@ -126,11 +126,11 @@ Poultry, ground meat and eggs get no such latitude. Details and sources:
 ## Cooking methods
 
 Three families — dry heat, moist heat, combination — and the physically meaningful axis is
-heat transfer: conduction, convection, radiation. Chef exposes 10 techniques as documented
+heat transfer: conduction, convection, radiation. Dish exposes 10 techniques as documented
 compositions:
 
 ```
-$ chef methods
+$ dish methods
 technique    family        heat         max
 sear         DryHeat       Conduction   260 °C
   Very hot pan, short time, surface only. Maillard starts around 140–150 °C.
@@ -167,20 +167,20 @@ Rust 1.75+, no external crates.
 ```
 cargo build
 cargo test
-cargo run -p chef-cli -- check examples/roast-chicken.chef
-cargo run -p chef-cli -- check examples/unsafe-chicken.chef   # must fail
-cargo run -p chef-cli -- run   examples/sear-steak.chef --driver print
-cargo run -p chef-cli -- run   examples/sear-steak.chef --driver sim
-cargo run -p chef-cli -- methods
+cargo run -p dish-cli -- check examples/roast-chicken.dish
+cargo run -p dish-cli -- check examples/unsafe-chicken.dish   # must fail
+cargo run -p dish-cli -- run   examples/sear-steak.dish --driver print
+cargo run -p dish-cli -- run   examples/sear-steak.dish --driver sim
+cargo run -p dish-cli -- methods
 ```
 
 ## Layout
 
 ```
-crates/chef-core/     lexer, parser, AST, checker, expansion, effect trait, interpreter
-crates/chef-sim/      lumped-capacitance heat model, state timeline
-crates/chef-driver/   PrintDriver, SimDriver
-crates/chef-cli/      the `chef` binary
+crates/dish-core/     lexer, parser, AST, checker, expansion, effect trait, interpreter
+crates/dish-sim/      lumped-capacitance heat model, state timeline
+crates/dish-driver/   PrintDriver, SimDriver
+crates/dish-cli/      the `dish` binary
 examples/             recipes, including one that must be rejected
 docs/                 cooking methods and food safety, with sources
 ```

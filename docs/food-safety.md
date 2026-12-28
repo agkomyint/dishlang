@@ -1,6 +1,6 @@
 # Food safety
 
-Why this file exists: Chef makes a safety claim, so the claim needs a source and a stated
+Why this file exists: Dish makes a safety claim, so the claim needs a source and a stated
 limit. Everything below is from USDA FSIS / FoodSafety.gov. Nothing here is a substitute
 for a thermometer.
 
@@ -10,7 +10,7 @@ Source: FoodSafety.gov, *Cook to a Safe Minimum Internal Temperature*
 (<https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures>,
 last reviewed 2024-11-21).
 
-| Food | Minimum | Rest | Chef type | Severity |
+| Food | Minimum | Rest | Dish type | Severity |
 |---|---|---|---|---|
 | Poultry — all parts, ground, stuffing | 74 °C / 165 °F | — | `Poultry` | **error** |
 | Ground meat and sausage | 71 °C / 160 °F | — | `GroundMeat` | **error** |
@@ -31,7 +31,7 @@ ambient).
 Source: USDA FSIS, *"Danger Zone" (40 °F–140 °F)*
 (<https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f>).
 
-## How Chef enforces this
+## How Dish enforces this
 
 The checker walks the recipe symbolically, tracking:
 
@@ -57,10 +57,10 @@ proven anything**, and the language will not pretend it has.
 
 ## The medium-rare exception, stated honestly
 
-USDA says whole-muscle beef should reach 63 °C. Chefs serve steak at 54 °C. Both of those
+USDA says whole-muscle beef should reach 63 °C. Dishs serve steak at 54 °C. Both of those
 are true, and a language that silently picks one is lying to somebody.
 
-Chef's rule:
+Dish's rule:
 
 - **Poultry, ground meat, eggs → error.** There is no safe alternative; the risk is not a
   matter of taste.
@@ -71,7 +71,7 @@ The distinction is not arbitrary: pathogens live on the *surface* of intact musc
 seared exterior plus a 54 °C interior is a lower-risk proposition than the same
 temperature in ground meat, where surface contamination is mixed throughout.
 
-## What Chef does **not** do
+## What Dish does **not** do
 
 - **No time-at-temperature model.** Pasteurisation is a function of both temperature and
   time (a chicken held at 60 °C for 30 minutes is safe; at 60 °C for 30 seconds it is not).

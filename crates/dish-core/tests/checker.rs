@@ -1,7 +1,7 @@
 //! The checker is the whole point of the language. These tests are the spec.
 
-use chef_core::check::{check, Diagnostic};
-use chef_core::parser::parse;
+use dish_core::check::{check, Diagnostic};
+use dish_core::parser::parse;
 
 fn diags(src: &str) -> Vec<Diagnostic> {
     let recipe = parse(src).expect("should parse");
@@ -75,9 +75,9 @@ fn units_convert_to_base() {
     let action = &recipe.steps[0].actions[0];
     let mut power = None;
     for arg in &action.args {
-        if let chef_core::ast::Arg::Named(name, v) = arg {
+        if let dish_core::ast::Arg::Named(name, v) = arg {
             if name == "power" {
-                if let chef_core::ast::Value::Quantity { base, .. } = v {
+                if let dish_core::ast::Value::Quantity { base, .. } = v {
                     power = Some(*base);
                 }
             }

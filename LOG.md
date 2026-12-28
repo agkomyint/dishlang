@@ -2,6 +2,27 @@
 
 Small, dated notes on what changed, what broke, and what I learned. Newest first.
 
+## 2026-12-29 — ADR 003: renamed Chef → Dish
+
+**Decided:** the project is **Dish**. Repo and crates are `dishlang` / `dish-*`; the CLI is
+`dish`; recipes are `.dish` files.
+
+**Why.** "Chef" collided with two established projects — an esoteric programming language
+where programs are recipes, and a configuration-management product. Searchability was near
+zero and trademark risk was real. The whitepaper flagged this as the highest-severity risk
+and the cheapest to fix.
+
+**Why "Dish".** A program produces a dish. "Dish up" means to serve, which is literally the
+last action in the language. Everyone knows the word, and `steak.dish` reads well.
+
+**Searchability mitigation.** Plain "dish" is a common English word and would be as
+unfindable as "Chef". So the repo, crates and docs use **`dishlang`** / `dish-*`, which is a
+distinct search token, while the binary stays short: `dish run steak.dish`.
+
+**Mechanical changes.** Workspace and crate directories renamed, `use dish_core::` paths,
+binary name, example extensions, all docs. History preserved with `git mv`. 15/15 tests
+still pass after the rename.
+
 ## 2026-12-29 — Day 3: whitepaper, and an uncomfortable finding
 
 Wrote `docs/whitepaper.md`. Research turned up three things worth acting on.
@@ -9,7 +30,7 @@ Wrote `docs/whitepaper.md`. Research turned up three things worth acting on.
 **Prior art is closer than assumed.**
 - **Cooklang** is a mature recipe *markup* language with a formal grammar and parser
   ecosystem. It is the nearest neighbour. The distinction that survives scrutiny: Cooklang
-  says what a token **is**; Chef says what a process **does**. Markup cannot answer "does
+  says what a token **is**; Dish says what a process **does**. Markup cannot answer "does
   this reach 74 °C". That is a real difference, but it is narrower than I had assumed.
 - **schema.org Recipe / RecipeML** are metadata for search engines. `recipeIngredient` is a
   `Text` field — the unit lives inside the string, so nothing is checkable.
@@ -18,7 +39,7 @@ Wrote `docs/whitepaper.md`. Research turned up three things worth acting on.
 - **Cookidoo (100k+ guided recipes) and Moley** are executable but vendor-locked. Their
   formats are moats, not products. That is the actual opening for a portable format.
 
-**The name is a problem.** "Chef" is already (a) a well-known esoteric programming language
+**The name is a problem.** "Dish" is already (a) a well-known esoteric programming language
 where programs are recipes, and (b) a major configuration-management product. Searchability
 is near zero and trademark risk is real. Recorded as a high-severity risk. Cheap to fix now,
 expensive later.
@@ -49,7 +70,7 @@ the result.
   checker. They cannot disagree about what a recipe does.
 - 10 techniques: sear, pan_fry, deep_fry, roast, grill, boil, steam, poach, braise,
   sous_vide. New primitives: `hold_at`, `remove`, `cool`, `season`, `combine`.
-- `chef methods` prints the taxonomy with sources.
+- `dish methods` prints the taxonomy with sources.
 - `docs/cooking-methods.md`, `docs/food-safety.md` — every rule traceable.
 
 **Decisions.**
@@ -76,21 +97,21 @@ rather than hidden.
 
 Built the first working implementation in Rust. Workspace, four crates:
 
-- `chef-core` — lexer, parser, AST, checker, `trait Cooker`, interpreter. Pure, no I/O.
-- `chef-sim` — lumped-capacitance model, emits a state timeline.
-- `chef-driver` — `PrintDriver` (human steps) and `SimDriver` (physics).
-- `chef-cli` — the `chef` binary.
+- `dish-core` — lexer, parser, AST, checker, `trait Cooker`, interpreter. Pure, no I/O.
+- `dish-sim` — lumped-capacitance model, emits a state timeline.
+- `dish-driver` — `PrintDriver` (human steps) and `SimDriver` (physics).
+- `dish-cli` — the `dish` binary.
 
-**What works.** `chef run examples/sear-steak.chef --driver sim` parses, checks, interprets
+**What works.** `dish run examples/sear-steak.dish --driver sim` parses, checks, interprets
 and simulates a steak end to end. 8 checker tests pass.
 
 **Decisions made while building.**
 - The action vocabulary stays tiny: `heat`, `place`, `wait`, `stir`, `rest`. World cuisine
   comes from composition and from growing the pantry, not from growing the grammar. If a
   new dish needs new syntax, the design is wrong.
-- Interpret the recipe, compile the engine. The `.chef` file is walked; units, physics and
+- Interpret the recipe, compile the engine. The `.dish` file is walked; units, physics and
   drivers are compiled Rust. Fast iteration without giving up a fast runtime.
-- `trait Cooker` lives in `chef-core`, not in `chef-driver`. The effect boundary is part of
+- `trait Cooker` lives in `dish-core`, not in `dish-driver`. The effect boundary is part of
   the language's definition, not an implementation detail.
 - A `Food` may be initialised with a `Mass` — the first exception the checker needed. Kept
   narrow and explicit rather than loosening the rule generally.
@@ -111,11 +132,11 @@ language on top of a fictional model is just a bigger fiction.
 ## 2026-12-29 — ADR 002: Rust, with a hardware-agnostic effect boundary
 
 **Supersedes ADR 001 (Go).** ADR 001 was written for a toy tree-walking interpreter.
-The actual goal is different: Chef programs describe **real cooking that people eat**,
+The actual goal is different: Dish programs describe **real cooking that people eat**,
 with a physical simulation of heat, moisture and browning — and the language must be
 able to drive real cooking hardware later without being rewritten.
 
-**Decided:** Chef's reference implementation is written in **Rust**, structured as a
+**Decided:** Dish's reference implementation is written in **Rust**, structured as a
 pure core behind an effect boundary.
 
 **Why the goal changed the answer.**
@@ -132,7 +153,7 @@ pure core behind an effect boundary.
 - **Embedded path.** `no_std` + `embassy` lets the same code run on a cooker's MCU.
 
 **Architecture (the important part).**
-A Chef program never names a device. It names an *intent*: `heat(pan, power: 1.2 kW,
+A Dish program never names a device. It names an *intent*: `heat(pan, power: 1.2 kW,
 until: surface 180 °C)`. Resolution happens in a driver.
 
 ```
@@ -162,7 +183,7 @@ and months of calibration. Rust supplies the frame, not the model.
 
 ## 2026-12-28 — Day 0 (later) — ADR 001: implementation language is Go
 
-**Decided:** Chef's reference implementation is written in **Go**.
+**Decided:** Dish's reference implementation is written in **Go**.
 
 **Context.** This is a lifetime project, so the decision was made on decade-scale
 maintenance risk rather than build speed. Measured build times on the dev machine
@@ -182,9 +203,9 @@ is not compiler-checked. Mitigation: every AST node implements a marker method
 is handled keeps the gap covered.
 
 **Would revisit Go → Rust if any of these become true:**
-1. Chef must be embeddable as a library where a garbage collector is unacceptable.
-2. Chef must be performance-competitive with Go or C itself.
-3. Chef must compile to native code with no runtime.
+1. Dish must be embeddable as a library where a garbage collector is unacceptable.
+2. Dish must be performance-competitive with Go or C itself.
+3. Dish must compile to native code with no runtime.
 
 **Rejected:** Rust (borrow checker fights shared/cyclic AST structures early; crate churn
 and editions are a decade-scale tax for a solo maintainer). C (memory safety burden is
@@ -195,7 +216,7 @@ not the host language. A working implementation is what proves the design deserv
 
 ## 2026-12-28 — Day 0
 
-- Created the project. Name: **Chef**.
+- Created the project. Name: **Dish**.
 - Wrote the first README with the core vocabulary: recipe, ingredient, yield, step, pantry, kitchen.
 - Decision: no mutable global state in the language. State lives in values passed between steps.
 - Decision: one kind of callable — the recipe. No separate "function" vs "method" split.

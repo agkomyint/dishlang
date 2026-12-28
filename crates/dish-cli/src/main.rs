@@ -1,17 +1,17 @@
-//! `chef` — the command line.
+//! `dish` — the command line.
 //!
-//!   chef run <recipe.chef> [--driver print|sim]
-//!   chef check <recipe.chef>
-//!   chef methods
-//!   chef help
+//!   dish run <recipe.dish> [--driver print|sim]
+//!   dish check <recipe.dish>
+//!   dish methods
+//!   dish help
 
-use chef_core::ast::{Recipe, Value};
-use chef_driver::{PrintDriver, SimDriver};
+use dish_core::ast::{Recipe, Value};
+use dish_driver::{PrintDriver, SimDriver};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if let Err(e) = run(&args) {
-        eprintln!("chef: {e}");
+        eprintln!("dish: {e}");
         std::process::exit(1);
     }
 }
@@ -21,10 +21,10 @@ fn usage() {
         "chef — programmable recipes
 
 usage:
-  chef run <recipe.chef> [--driver print|sim]
-  chef check <recipe.chef>
-  chef methods
-  chef help"
+  dish run <recipe.dish> [--driver print|sim]
+  dish check <recipe.dish>
+  dish methods
+  dish help"
     );
 }
 
@@ -45,7 +45,7 @@ fn run(args: &[String]) -> Result<(), String> {
         }
         "run" => run_recipe(args, true),
         "check" => run_recipe(args, false),
-        other => Err(format!("unknown command `{other}` (try `chef help`)")),
+        other => Err(format!("unknown command `{other}` (try `dish help`)")),
     }
 }
 
@@ -71,9 +71,9 @@ fn run_recipe(args: &[String], execute: bool) -> Result<(), String> {
     let path = path.ok_or("no recipe file given")?;
     let src = std::fs::read_to_string(&path).map_err(|e| format!("cannot read {path}: {e}"))?;
 
-    let recipe = chef_core::parser::parse(&src).map_err(|e| format!("{path}: {e}"))?;
+    let recipe = dish_core::parser::parse(&src).map_err(|e| format!("{path}: {e}"))?;
 
-    let diags = chef_core::check::check(&recipe);
+    let diags = dish_core::check::check(&recipe);
     let errors = diags.iter().filter(|d| d.is_error()).count();
     if errors > 0 {
         let mut msg = format!("{path}: {errors} problem(s)\n");
@@ -103,13 +103,13 @@ fn run_recipe(args: &[String], execute: bool) -> Result<(), String> {
     match driver.as_str() {
         "print" => {
             let mut d = PrintDriver::new();
-            chef_core::interp::run(&recipe, &mut d)?;
+            dish_core::interp::run(&recipe, &mut d)?;
             println!("\n  done — serve it.");
         }
         "sim" => {
             let (name, mass) = food_of(&recipe);
             let mut d = SimDriver::new(&name, mass);
-            chef_core::interp::run(&recipe, &mut d)?;
+            dish_core::interp::run(&recipe, &mut d)?;
             print_timeline(&d);
         }
         other => return Err(format!("unknown driver `{other}` (print | sim)")),
@@ -146,7 +146,7 @@ fn food_of(recipe: &Recipe) -> (String, f64) {
 fn print_methods() {
     println!("\n  {:<12} {:<13} {:<12} {}", "technique", "family", "heat", "max");
     println!("  {:-<12} {:-<13} {:-<12} {:-<5}", "", "", "", "");
-    for t in chef_core::methods::TECHNIQUES {
+    for t in dish_core::methods::TECHNIQUES {
         println!(
             "  {:<12} {:<13} {:<12} {:.0} °C",
             t.name,

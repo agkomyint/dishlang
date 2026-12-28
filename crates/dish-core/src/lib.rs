@@ -1,4 +1,4 @@
-//! Chef core: lexer, parser, AST, checker, expansion, and the effect boundary.
+//! Dish core: lexer, parser, AST, checker, expansion, and the effect boundary.
 //!
 //! Everything in this crate is pure. No file I/O, no clock, no hardware.
 //! The only side effects a recipe can cause go through [`effect::Cooker`].

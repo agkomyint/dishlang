@@ -1,6 +1,6 @@
 # Cooking methods
 
-Why this file exists: the language must not invent technique names. Everything Chef
+Why this file exists: the language must not invent technique names. Everything Dish
 exposes has to trace back to how cooking actually works, or the simulation is fiction.
 
 ## The claim this file defends
@@ -42,7 +42,7 @@ Source: WebstaurantStore, *Types of Heat Transfer in Cooking*
 
 Real cooking uses all three at once: an oven heats the surface by radiation from the
 element and walls, convection moves the air, and conduction carries heat inward through
-the food. Chef models them one at a time, and says so.
+the food. Dish models them one at a time, and says so.
 
 ## Two temperature ceilings that explain most of cooking
 
@@ -54,9 +54,9 @@ the food. Chef models them one at a time, and says so.
 Both are encoded in the model: `browning` only accumulates above 140 °C, and the `boil`
 technique targets 100 °C.
 
-## Techniques Chef exposes
+## Techniques Dish exposes
 
-`chef methods` prints this table from `crates/chef-core/src/methods.rs`, which is the
+`dish methods` prints this table from `crates/dish-core/src/methods.rs`, which is the
 single source of truth.
 
 | Technique | Family | Transfer | Ceiling | Expands to |

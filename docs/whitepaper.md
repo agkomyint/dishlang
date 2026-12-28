@@ -1,4 +1,4 @@
-# Chef: a language for executable recipes
+# Dish: a language for executable recipes
 
 **A whitepaper — what this is for, what it is not for, and whether it should exist**
 
@@ -14,7 +14,7 @@ problem: recipe markup languages made recipes parseable, computational gastronom
 flavour computable, appliance platforms made cooking guided — but none of them made a
 recipe *executable with a physical model and a safety guarantee*.
 
-Chef is a small language whose programs are recipes. It states intent rather than device
+Dish is a small language whose programs are recipes. It states intent rather than device
 settings, composes named techniques from a handful of physical primitives, simulates heat
 and moisture, and — most importantly — **checks food-safety temperatures at compile time**.
 
@@ -64,7 +64,7 @@ nothing can be checked. RecipeML tried XML around 2000 and died of verbosity
 
 **Cooklang.** The best current answer to "structure inside prose." Ingredient annotations
 inside readable text, a formal grammar, a parser ecosystem. Genuinely good, and the closest
-prior art to Chef. But it is a *markup language*: it tells software what a token **is**, not
+prior art to Dish. But it is a *markup language*: it tells software what a token **is**, not
 what a process **does**. Its own authors note it does not encode nutrition, leaving that to
 external databases ([Cooklang][cooklang-design]). Nothing in it can answer "does this
 recipe reach 74 °C?"
@@ -91,12 +91,12 @@ holds one or two of the four.
 
 ---
 
-## 2. What Chef is
+## 2. What Dish is
 
 ### 2.1 The shape
 
 ```
-  recipe source (.chef)
+  recipe source (.dish)
           │
    lexer → parser → AST                    pure
           │
@@ -160,17 +160,17 @@ Silently picking a side would be lying to somebody.
 
 ---
 
-## 3. Where Chef is useful
+## 3. Where Dish is useful
 
 Ordered by how defensible the case is.
 
 ### 3.1 Strongest: recipe verification at scale
 
-A publisher with 5,000 recipes has no way to know which ones are unsafe. Chef makes that a
+A publisher with 5,000 recipes has no way to know which ones are unsafe. Dish makes that a
 CI job:
 
 ```
-for f in recipes/*.chef; do chef check "$f" || exit 1; done
+for f in recipes/*.dish; do dish check "$f" || exit 1; done
 ```
 
 Any recipe serving poultry below 74 °C fails the build. This is the same argument as
@@ -183,7 +183,7 @@ aggregators, supermarket recipe platforms.
 ### 3.2 Strong: commercial kitchen documentation and HACCP
 
 HACCP plans require documented critical limits and monitoring. Today that is a binder of
-prose plus a log sheet. A Chef recipe *is* the critical limit, in machine-readable form, and
+prose plus a log sheet. A Dish recipe *is* the critical limit, in machine-readable form, and
 the sim driver emits a monitoring timeline. The recipe and its verification stop being
 separate documents that drift apart.
 
@@ -199,7 +199,7 @@ products.
 
 Sous-vide is already computational: temperature, time, and pasteurisation tables. It is the
 one technique where the physical model is simple, well-understood, and where cooks already
-accept numbers over judgement. Chef's current model is *wrong* here (peak temperature only,
+accept numbers over judgement. Dish's current model is *wrong* here (peak temperature only,
 no time-at-temperature), which makes this the highest-value technical gap — see §6.
 
 ### 3.5 Moderate: teaching
@@ -216,7 +216,7 @@ what a recipe does, so process models can be compared against each other.
 
 ---
 
-## 4. Where Chef is *not* useful
+## 4. Where Dish is *not* useful
 
 This section is the reason to trust the rest of the paper.
 
@@ -224,14 +224,14 @@ This section is the reason to trust the rest of the paper.
 
 Flavour, seasoning balance, texture, aroma, and whether a dish is *good* are not derivable
 from heat and moisture. FlavorDB-style molecular data is a separate science with separate
-data. Chef can tell you the chicken is safe. It cannot tell you it is delicious, and any
+data. Dish can tell you the chicken is safe. It cannot tell you it is delicious, and any
 claim otherwise would be dishonest.
 
 ### 4.2 Home cooks will not write code
 
 This is the largest adoption risk, and it is fatal if ignored. Nobody types
 `hold_at(oven, at: 200 °C, for: 45 min)` on a Tuesday. The realistic authoring paths are a
-graphical editor, an LLM front-end that emits Chef, or import from existing recipe text —
+graphical editor, an LLM front-end that emits Dish, or import from existing recipe text —
 none of which exist yet. **A language without an authoring story has no users**, regardless
 of its merits.
 
@@ -239,7 +239,7 @@ of its merits.
 
 Most of cooking is judgement: knife work, when the onions are "done," how a dough feels,
 whether a pan is hot enough. These are not expressible as primitives without losing the
-thing that makes them work. Chef models the *thermal* process, which is the part that is
+thing that makes them work. Dish models the *thermal* process, which is the part that is
 physical and checkable. It does not model craft.
 
 ### 4.4 The simulation is the bottleneck, not the language
@@ -254,7 +254,7 @@ fictional model produce a larger fiction.**
 If the safety pass has a false negative — a recipe that passes but is unsafe — it grants
 false confidence, which is worse than the honest ambiguity of prose. The current model
 already has a known false-negative class: sous-vide, where safety is time-at-temperature and
-Chef only compares peak temperature. Any deployment that implies safety guarantees without
+Dish only compares peak temperature. Any deployment that implies safety guarantees without
 addressing this is negligent.
 
 ### 4.6 Liability
@@ -274,7 +274,7 @@ The grammar must stay small or the project dies of its own scope.
 ### 4.8 Complexity is not free
 
 A sandwich does not need a compiler. For most cooking, prose is better: faster to write,
-richer in nuance, and human-optimised. Chef's value appears only where verification,
+richer in nuance, and human-optimised. Dish's value appears only where verification,
 automation, or scale is required. Applying it everywhere would be a net loss.
 
 ---
@@ -283,7 +283,7 @@ automation, or scale is required. Applying it everywhere would be a net loss.
 
 | Risk | Severity | Mitigation |
 |---|---|---|
-| **Name collision** | High | "Chef" is already a well-known esoteric programming language (recipes as programs, 2002) *and* a major configuration-management product. Searchability is near zero and trademark risk is real. **Rename before publishing.** |
+| **Name collision** | ~~High~~ Resolved | Originally named "Chef", which collides with an established esoteric language (recipes as programs, 2002) *and* a major configuration-management product. **Renamed to Dish on 2026-12-29.** Repo and crates are `dishlang` / `dish-*` so the name is searchable; the CLI is `dish`; recipes are `.dish`. |
 | False safety confidence | High | Never imply guarantee; document known false negatives; validate against thermocouples |
 | Model invalidity | High | Calibration harness before more features |
 | No authoring story | High | Editor / LLM front-end / import path |
@@ -291,8 +291,10 @@ automation, or scale is required. Applying it everywhere would be a net loss.
 | Scope creep | Medium | Grammar frozen; pantry only |
 | Solo-maintainer sustainability | Medium | Small core, no external dependencies, ADR log |
 
-The name problem deserves emphasis: it is the cheapest problem to fix and the most expensive
-to ignore. Two established projects already own the name.
+The name problem deserved emphasis, and it was fixed first: it was the cheapest problem to
+solve and the most expensive to ignore. Two established projects already owned "Chef". The
+project is now **Dish** — a program produces a dish, and "dish up" is to serve, which is
+literally the last action in the language.
 
 ---
 
@@ -300,7 +302,7 @@ to ignore. Two established projects already own the name.
 
 In order, with the reasoning:
 
-1. **Rename.** Free, and unblocks everything downstream.
+1. ~~**Rename.**~~ Done — 2026-12-29, "Chef" → "Dish".
 2. **Time-at-temperature safety.** Peak temperature is the wrong model for sous-vide and
    for any long low cook. Needs `wait(until:, for:)` plus a pasteurisation table (D-value
    and z-value per pathogen). This closes the most serious known false negative.

@@ -3,8 +3,8 @@
 //! Today there are two. A hardware driver would implement the same trait and
 //! change nothing about the language, the checker or the recipe.
 
-use chef_core::effect::Cooker;
-use chef_sim::{Food, Sample, Sim};
+use dish_core::effect::Cooker;
+use dish_sim::{Food, Sample, Sim};
 
 /// Writes instructions for a person to follow.
 pub struct PrintDriver {

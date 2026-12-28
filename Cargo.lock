@@ -3,29 +3,29 @@
 version = 4
 
 [[package]]
-name = "chef-cli"
+name = "dish-cli"
 version = "0.1.0"
 dependencies = [
- "chef-core",
- "chef-driver",
- "chef-sim",
+ "dish-core",
+ "dish-driver",
+ "dish-sim",
 ]
 
 [[package]]
-name = "chef-core"
+name = "dish-core"
 version = "0.1.0"
 
 [[package]]
-name = "chef-driver"
+name = "dish-driver"
 version = "0.1.0"
 dependencies = [
- "chef-core",
- "chef-sim",
+ "dish-core",
+ "dish-sim",
 ]
 
 [[package]]
-name = "chef-sim"
+name = "dish-sim"
 version = "0.1.0"
 dependencies = [
- "chef-core",
+ "dish-core",
 ]

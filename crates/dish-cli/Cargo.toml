@@ -1,0 +1,13 @@
+[package]
+name = "dish-cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "dish"
+path = "src/main.rs"
+
+[dependencies]
+dish-core = { path = "../dish-core" }
+dish-sim = { path = "../dish-sim" }
+dish-driver = { path = "../dish-driver" }
