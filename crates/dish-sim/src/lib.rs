@@ -142,6 +142,9 @@ pub struct Composition {
     pub salt_g: f64,
     pub acid_g: f64,
     pub sugar_g: f64,
+    pub fat_g: f64,
+    /// Summed umami potency (pantry units × mass).
+    pub umami: f64,
 }
 
 /// A sensory profile. **These are proxies, not perception.**
@@ -166,6 +169,8 @@ pub struct Sensory {
     pub sweetness: f64,
     /// Maillard umami plus the concentration that comes with water loss.
     pub umami: f64,
+    /// Fat content — mouthfeel and "richness".
+    pub richness: f64,
     /// How far through its class's temperature range the core got.
     pub doneness: f64,
 }
@@ -178,6 +183,7 @@ impl Sensory {
             ("tenderness", self.tenderness),
             ("aroma", self.aroma),
             ("umami", self.umami),
+            ("richness", self.richness),
             ("saltiness", self.saltiness),
             ("sourness", self.sourness),
             ("sweetness", self.sweetness),
@@ -467,15 +473,21 @@ impl Sim {
         let salt_pct = comp.salt_g / total * 100.0;
         let acid_pct = comp.acid_g / total * 100.0;
         let sugar_pct = comp.sugar_g / total * 100.0;
+        let fat_pct = comp.fat_g / total * 100.0;
+        let umami_pct = comp.umami / total * 100.0;
 
         // 1.5 % salt by mass reads as fully seasoned; 0.8 % acid as fully sour.
         let saltiness = (salt_pct / 1.5).clamp(0.0, 1.0);
         let sourness = (acid_pct / 0.8).clamp(0.0, 1.0);
         let sweetness = (sugar_pct / 8.0).clamp(0.0, 1.0);
+        let richness = (fat_pct / 25.0).clamp(0.0, 1.0);
 
-        // Umami: Maillard products plus the concentration that comes with water loss.
+        // Umami: mostly the glutamate already in the ingredients, plus the
+        // concentration that comes with water loss, plus Maillard products.
+        // A miso soup is intensely umami without browning a single thing.
         let concentration = (1.0 - self.food.moisture / moisture0).clamp(0.0, 1.0);
-        let umami = (0.55 * aroma + 0.45 * concentration).clamp(0.0, 1.0);
+        let comp_umami = (umami_pct / 8.0).clamp(0.0, 1.0);
+        let umami = (0.70 * comp_umami + 0.20 * concentration + 0.10 * aroma).clamp(0.0, 1.0);
 
         let doneness = ((core - 45.0) / 35.0).clamp(0.0, 1.0);
 
@@ -488,6 +500,7 @@ impl Sim {
             sourness,
             sweetness,
             umami,
+            richness,
             doneness,
         }
     }

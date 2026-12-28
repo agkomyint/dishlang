@@ -11,5 +11,6 @@ pub mod expand;
 pub mod interp;
 pub mod lexer;
 pub mod methods;
+pub mod pantry;
 pub mod parser;
 pub mod unit;

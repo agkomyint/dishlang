@@ -26,6 +26,7 @@ usage:
   dish run  <recipe.dish> [--driver print|sim]
   dish check <recipe.dish>
   dish test <recipe.dish>
+  dish menu <a.dish> <b.dish> ...
   dish methods
   dish help"
     );
@@ -49,6 +50,7 @@ fn run(args: &[String]) -> Result<(), String> {
         "run" => run_recipe(args, true),
         "check" => run_recipe(args, false),
         "test" => run_test(args),
+        "menu" => run_menu(args),
         other => Err(format!("unknown command `{other}` (try `dish help`)")),
     }
 }
@@ -217,8 +219,121 @@ fn run_test(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-fn mark(ok: bool) -> &'static str {
-    if ok {
+fn bar(label: &str, v: f64) {
+    let filled = (v.clamp(0.0, 1.0) * 20.0).round() as usize;
+    println!(
+        "  {:<11} {}{} {:.2}",
+        label,
+        "#".repeat(filled),
+        ".".repeat(20 - filled),
+        v
+    );
+}
+
+/// `dish menu a.dish b.dish …` — combine dishes and check the balance.
+fn run_menu(args: &[String]) -> Result<(), String> {
+    let paths: Vec<String> = args[1..].to_vec();
+    if paths.len() < 2 {
+        return Err("menu needs at least two recipe files".into());
+    }
+
+    let mut total = Composition::default();
+    let mut rows: Vec<(String, Composition, f64)> = Vec::new();
+
+    for p in &paths {
+        let recipe = load(p)?;
+        let (name, mass, class) = food_of(&recipe);
+        let comp = composition_of(&recipe);
+        let mut d = SimDriver::new(&name, mass, class.name(), comp);
+        dish_core::interp::run(&recipe, &mut d)?;
+        let s = d.sensory();
+
+        total.total_g += comp.total_g;
+        total.salt_g += comp.salt_g;
+        total.acid_g += comp.acid_g;
+        total.sugar_g += comp.sugar_g;
+        total.fat_g += comp.fat_g;
+        total.umami += comp.umami;
+
+        rows.push((recipe.name.clone(), comp, s.aroma));
+    }
+
+    println!(
+        "\n  menu — {} dishes, {:.0} g total\n",
+        rows.len(),
+        total.total_g
+    );
+    println!(
+        "  {:<16} {:>7} {:>7} {:>7} {:>7} {:>7}",
+        "dish", "mass", "salt%", "acid%", "fat%", "umami"
+    );
+    println!(
+        "  {:-<16} {:->7} {:->7} {:->7} {:->7} {:->7}",
+        "", "", "", "", "", ""
+    );
+    for (name, c, _) in &rows {
+        let t = c.total_g.max(1.0);
+        println!(
+            "  {:<16} {:>6.0}g {:>7.2} {:>7.2} {:>7.2} {:>7.1}",
+            name,
+            c.total_g,
+            c.salt_g / t * 100.0,
+            c.acid_g / t * 100.0,
+            c.fat_g / t * 100.0,
+            c.umami / t * 100.0
+        );
+    }
+
+    let t = total.total_g.max(1.0);
+    let salt = total.salt_g / t * 100.0;
+    let acid = total.acid_g / t * 100.0;
+    let sugar = total.sugar_g / t * 100.0;
+    let fat = total.fat_g / t * 100.0;
+    let umami = total.umami / t * 100.0;
+    let aroma = rows.iter().map(|r| r.2).sum::<f64>() / rows.len() as f64;
+
+    println!("\n  combined profile");
+    bar("saltiness", (salt / 1.5).clamp(0.0, 1.0));
+    bar("sourness", (acid / 0.8).clamp(0.0, 1.0));
+    bar("sweetness", (sugar / 8.0).clamp(0.0, 1.0));
+    bar("richness", (fat / 25.0).clamp(0.0, 1.0));
+    bar("umami", (umami / 8.0).clamp(0.0, 1.0));
+    bar("aroma", aroma);
+
+    println!("\n  balance");
+    let mut notes: Vec<&str> = Vec::new();
+    if salt < 0.5 {
+        notes.push("under-seasoned — the menu is below 0.5 % salt");
+    }
+    if salt > 2.0 {
+        notes.push("too salty — above 2.0 % salt");
+    }
+    if fat > 10.0 && acid < 0.3 {
+        notes.push("rich but no acid — fat needs cutting");
+    }
+    if sugar > 6.0 && acid < 0.4 {
+        notes.push("cloying — sugar needs acid");
+    }
+    if umami < 0.5 && fat > 8.0 {
+        notes.push("flat — rich food needs umami");
+    }
+    if acid > 1.2 {
+        notes.push("very sour — check that the acid is intentional");
+    }
+    if acid < 0.15 {
+        notes.push("almost no acid — a squeeze of lemon or a splash of vinegar would lift this");
+    }
+    if notes.is_empty() {
+        notes.push("balanced: salt, acid, fat and umami are all in range");
+    }
+    for n in notes {
+        println!("    - {n}");
+    }
+
+    Ok(())
+}
+
+fn mark(ok: bool) -> &'static str {    if ok {
         "pass"
     } else {
         "FAIL"
@@ -269,30 +384,49 @@ fn taste_of(target: &str, d: &SimDriver) -> Option<f64> {
         "sourness" => s.sourness,
         "sweetness" => s.sweetness,
         "umami" => s.umami,
+        "richness" => s.richness,
         "doneness" => s.doneness,
         _ => return None,
     })
 }
 
-/// Sum the declared quantities into a composition.
+/// Sum the declared quantities into a composition, using the pantry where it
+/// knows an ingredient and falling back to the class where it does not.
 fn composition_of(recipe: &Recipe) -> Composition {
     let mut c = Composition::default();
+
     for ing in &recipe.ingredients {
         let mass = match &ing.init {
             Some(Value::Quantity { base, .. }) => *base,
             _ => 0.0,
         };
+        if mass <= 0.0 {
+            continue;
+        }
         if !ing.ty.is_food() && ing.ty != Type::Seasoning {
             continue;
         }
         c.total_g += mass;
-        match ing.ty {
-            Type::Seasoning => c.salt_g += mass,
-            Type::Acid => c.acid_g += mass,
-            Type::Sweetener => c.sugar_g += mass,
-            _ => {}
-        }
+
+        let (salt, acid, sugar, umami, fat) = match dish_core::pantry::lookup(&ing.name) {
+            Some(item) => (
+                item.salt_g,
+                item.acid_g,
+                item.sugar_g,
+                item.umami,
+                item.fat_g,
+            ),
+            None => dish_core::pantry::class_defaults(ing.ty),
+        };
+
+        let k = mass / 100.0;
+        c.salt_g += salt * k;
+        c.acid_g += acid * k;
+        c.sugar_g += sugar * k;
+        c.fat_g += fat * k;
+        c.umami += umami * k;
     }
+
     c
 }
 

@@ -1,0 +1,24 @@
+# Miso soup — Japan.
+#
+# Miso and stock are both umami-heavy and salty. Almost no acid, almost no fat:
+# the opposite profile to a salad.
+
+recipe MisoSoup {
+  ingredient stock: Liquid = 600 ml
+  ingredient miso: Seasoning = 40 g
+  ingredient mushroom: Vegetable = 100 g
+  ingredient pot: Vessel
+
+  step build {
+    heat(pot, power: 800 W, until: 95 °C)
+    combine(stock, into: pot)
+    place(mushroom, in: pot)
+    wait(until: 10 min)
+    season(mushroom, with: miso)
+  }
+
+  serve mushroom
+
+  expect(umami, at_least: 0.7)
+  expect(saltiness, at_least: 0.6)
+}

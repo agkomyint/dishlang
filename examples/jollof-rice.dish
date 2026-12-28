@@ -1,0 +1,33 @@
+# Jollof rice — Nigeria / West Africa.
+#
+# Tomato and pepper build the base; the pantry knows tomato is acidic and
+# umami-rich, so nothing here has to declare its own taste numbers.
+
+recipe JollofRice {
+  ingredient rice: Grain = 300 g
+  ingredient tomato: Fruit = 200 g
+  ingredient onion: Vegetable = 100 g
+  ingredient chili: Vegetable = 20 g
+  ingredient oil: Fat = 50 g
+  ingredient salt: Seasoning = 7 g
+  ingredient pot: Vessel
+
+  step base {
+    heat(pot, power: 1200 W, until: 160 °C)
+    place(oil, in: pot)
+    place(onion, in: pot)
+    wait(until: 5 min)
+  }
+
+  step simmer {
+    combine(tomato, into: pot)
+    combine(rice, into: pot)
+    season(rice, with: salt)
+    wait(until: 25 min)
+  }
+
+  serve rice
+
+  expect(saltiness, at_least: 0.6)
+  expect(umami, at_least: 0.4)
+}

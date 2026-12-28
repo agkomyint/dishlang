@@ -310,6 +310,9 @@ existing market is logging software that cannot verify a recipe.
 [`docs/taste.md`](docs/taste.md) — the sensory model: nine proxies, the three-protein
 tenderness model, and why taste cannot be automated but tasting can be made reproducible.
 
+[`docs/cuisines.md`](docs/cuisines.md) — ~50 national dishes across every continent with
+their ingredient breakdown and taste shape, plus the `dish menu` balance check.
+
 Short version: **the language is the cheap part, the checker is the product, and the physics
 is the bottleneck.**
 

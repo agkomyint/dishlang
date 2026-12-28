@@ -1,0 +1,26 @@
+# Greek salad — Greece.
+#
+# The counterweight to the other two: high acid, high fat, low umami.
+# Cheese is already coagulated, so lemon does not curdle it — which is why the
+# pantry does not tag cheese with `milk_protein`.
+
+recipe GreekSalad {
+  ingredient tomato: Fruit = 300 g
+  ingredient cheese: Dairy = 100 g
+  ingredient oil: Fat = 40 g
+  ingredient lemon: Acid = 15 g
+  ingredient bowl: Vessel
+
+  step toss {
+    place(tomato, in: bowl)
+    place(cheese, in: bowl)
+    combine(oil, into: bowl)
+    combine(lemon, into: bowl)
+    stir(bowl)
+  }
+
+  serve tomato
+
+  expect(sourness, at_least: 0.3)
+  expect(richness, at_least: 0.3)
+}

@@ -304,7 +304,7 @@ fn check_expects(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
             "duration" => Some(Dim::Time),
             "browning" | "moisture" => Some(Dim::Dimensionless),
             "juiciness" | "tenderness" | "aroma" | "bitterness" | "saltiness" | "sourness"
-            | "sweetness" | "umami" | "doneness" => Some(Dim::Dimensionless),
+            | "sweetness" | "umami" | "richness" | "doneness" => Some(Dim::Dimensionless),
             "safe" => None,
             other => {
                 diags.push(Diagnostic::error(
@@ -460,6 +460,15 @@ fn effective_tags(
     for t in implied_tags(ing.ty) {
         if !is_cleared(gone, t) {
             out.push((*t).to_string());
+        }
+    }
+    // The pantry knows things the recipe does not have to repeat: soy sauce is
+    // salty and umami, milk carries milk protein.
+    if let Some(item) = crate::pantry::lookup(name) {
+        for t in item.tags {
+            if !is_cleared(gone, t) {
+                out.push((*t).to_string());
+            }
         }
     }
     out
@@ -702,7 +711,7 @@ fn check_safety(recipe: &Recipe, ing: &[(String, Type)], diags: &mut Vec<Diagnos
                             }
                         }
                     }
-                    Prim::Place { food, vessel } => {
+                    Prim::Place { food, vessel } | Prim::Combine { food, vessel } => {
                         active = Some(food.clone());
                         if hot.contains(&vessel) {
                             cooked.insert(food.clone());
@@ -737,10 +746,7 @@ fn check_safety(recipe: &Recipe, ing: &[(String, Type)], diags: &mut Vec<Diagnos
                         cooked.insert(food.clone());
                         rested.insert(food);
                     }
-                    Prim::Cool { .. }
-                    | Prim::Season { .. }
-                    | Prim::Combine { .. }
-                    | Prim::Stir { .. } => {}
+                    Prim::Cool { .. } | Prim::Season { .. } | Prim::Stir { .. } => {}
                 }
             }
         }
