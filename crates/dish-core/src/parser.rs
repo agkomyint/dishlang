@@ -14,10 +14,10 @@
 //! serve      := "serve" IDENT ";"?
 //! ```
 
-use crate::ast::{Action, Arg, Ingredient, Recipe, Step, Tag, Type, Value};
+use crate::ast::{Action, Arg, Expect, Ingredient, Recipe, Step, Tag, Type, Value};
 use crate::error::Error;
 use crate::lexer::{lex, Spanned, Tok};
-use crate::unit::unit;
+use crate::unit::{unit, Dim};
 
 pub fn parse(src: &str) -> Result<Recipe, Error> {
     let toks = lex(src)?;
@@ -91,6 +91,7 @@ impl Parser {
         let mut steps = Vec::new();
         let mut serve = None;
         let mut excludes = Vec::new();
+        let mut expects = Vec::new();
 
         loop {
             if self.at_sym('}') {
@@ -101,6 +102,8 @@ impl Parser {
                 ingredients.push(self.ingredient()?);
             } else if self.at_kw("step") {
                 steps.push(self.step()?);
+            } else if self.at_kw("expect") {
+                expects.push(self.expect()?);
             } else if self.at_kw("serve") {
                 self.advance();
                 serve = Some(self.ident()?);
@@ -119,7 +122,7 @@ impl Parser {
             } else {
                 return Err(Error::new(
                     self.peek().line,
-                    "expected `ingredient`, `step`, `serve`, `exclude`, or `}`",
+                    "expected `ingredient`, `step`, `serve`, `exclude`, `expect`, or `}`",
                 ));
             }
         }
@@ -130,6 +133,32 @@ impl Parser {
             steps,
             serve,
             excludes,
+            expects,
+            line,
+        })
+    }
+
+    fn expect(&mut self) -> Result<Expect, Error> {
+        let line = self.peek().line;
+        self.eat_kw("expect")?;
+        self.eat_sym('(')?;
+        let target = self.ident()?;
+
+        let mut cmp = None;
+        let mut value = None;
+        if self.at_sym(',') {
+            self.advance();
+            cmp = Some(self.ident()?);
+            self.eat_sym(':')?;
+            value = Some(self.value()?);
+        }
+        self.eat_sym(')')?;
+        let _ = self.eat_sym(';');
+
+        Ok(Expect {
+            target,
+            cmp,
+            value,
             line,
         })
     }
@@ -240,6 +269,15 @@ impl Parser {
         let sp = self.advance();
         match sp.tok {
             Tok::Num(v) => {
+                // A number may stand alone (`at_least: 0.6`) or carry a unit.
+                if !matches!(self.peek().tok, Tok::Ident(_)) {
+                    return Ok(Value::Quantity {
+                        value: v,
+                        unit: String::new(),
+                        dim: Dim::Dimensionless,
+                        base: v,
+                    });
+                }
                 let unit_sp = self.advance();
                 let unit_name = match unit_sp.tok {
                     Tok::Ident(s) => s,

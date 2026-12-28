@@ -198,6 +198,52 @@ only accumulates above it. Full taxonomy with sources:
 Techniques (`sear`, `pan_fry`, `deep_fry`, `roast`, `grill`, `boil`, `steam`, `poach`,
 `braise`, `sous_vide`) expand into these.
 
+## Taste, and `dish test`
+
+You cannot derive flavour from physics — but you can compute a **sensory profile** from state
+the simulation already tracks, and then *assert* on it.
+
+```
+$ dish run examples/sear-steak.dish --driver sim
+  taste profile  (proxies computed from state — not perception)
+  juiciness   #################... 0.83
+  tenderness  ##############...... 0.70
+  aroma       ######.............. 0.31
+  umami       #####............... 0.24
+  saltiness   ################.... 0.79
+  bitterness  .................... 0.00
+  doneness    #######............. 0.35
+  verdict: balanced
+```
+
+Because those are numbers, a recipe can make promises about them:
+
+```
+recipe SearSteak {
+  expect(core, at_least: 54 °C)
+  expect(juiciness, at_least: 0.70)
+  expect(tenderness, at_least: 0.60)
+  expect(duration, at_most: 15 min)
+}
+```
+
+```
+$ dish test examples/sear-steak.dish
+  pass  core        at_least 54.0 °C    actual 57.2 °C
+  pass  juiciness   at_least 0.70       actual 0.83
+  pass  tenderness  at_least 0.60       actual 0.70
+  pass  duration    at_most 900 s      actual 340 s
+  all expectations met.
+```
+
+That is the test pipeline: change the recipe, run `dish test`, find out whether you made it
+drier before you cook it. It already caught one: `roast-chicken.dish` is *safe* but the taste
+model reports `verdict: dry`.
+
+The three-protein tenderness model (myosin 40–52 °C, collagen >70 °C over hours, actin >73 °C)
+is why a medium-rare steak is not called "underdone". Details and honest limits:
+[`docs/taste.md`](docs/taste.md).
+
 ## Build and run
 
 Rust 1.75+, no external crates.
@@ -209,6 +255,7 @@ cargo run -p dish-cli -- check examples/roast-chicken.dish
 cargo run -p dish-cli -- check examples/unsafe-chicken.dish   # must fail
 cargo run -p dish-cli -- run   examples/sear-steak.dish --driver print
 cargo run -p dish-cli -- run   examples/sear-steak.dish --driver sim
+cargo run -p dish-cli -- test  examples/sear-steak.dish
 cargo run -p dish-cli -- methods
 ```
 
@@ -227,11 +274,16 @@ docs/                 cooking methods and food safety, with sources
 
 Honest list, so nobody trusts this further than it deserves:
 
-- **The physics is a placeholder.** Two nodes, surface and core, six constants tuned by
-  eye. Not measured, not validated, **not safe for food-safety decisions**.
+- **The physics is one-dimensional and uncalibrated.** Fourier conduction on a slab with 12
+  nodes, literature thermal properties, and an empirical shape factor of 1.8 for bulky items.
+  The structure is right; the constants have never seen a thermocouple. **Not safe for
+  food-safety decisions.**
+- **Taste is a proxy, not perception.** Nine numbers from state, uncalibrated against any
+  sensory panel. Good for relative comparison, not absolute claims.
+- **One moisture scalar.** Water is lumped across the piece, which over-dries long oven cooks.
 - **Peak temperature only.** Real pasteurisation is time-at-temperature. Sous-vide is
   therefore modelled wrongly, conservatively.
-- No danger-zone clock, no cross-contamination, no allergens.
+- No danger-zone clock, no cross-contamination tracking.
 - No pantry yet — ingredients are declared, not looked up.
 - No `if`, no loops, no sub-recipes. Deliberately: semantics first.
 - 10 techniques, not the full repertoire. `blanch`, `smoke`, `cure`, `ferment`, `reduce`,
@@ -254,6 +306,9 @@ where it fails, and what would have to be true for it to matter.
 [`docs/research-findings.md`](docs/research-findings.md) — the deep pass: pasteurisation is
 computable from published D- and z-values, the FDA cooling curve is checkable, and the
 existing market is logging software that cannot verify a recipe.
+
+[`docs/taste.md`](docs/taste.md) — the sensory model: nine proxies, the three-protein
+tenderness model, and why taste cannot be automated but tasting can be made reproducible.
 
 Short version: **the language is the cheap part, the checker is the product, and the physics
 is the bottleneck.**

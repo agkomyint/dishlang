@@ -238,6 +238,18 @@ pub struct Step {
     pub line: usize,
 }
 
+/// An assertion about the recipe's simulated outcome.
+///
+/// `expect(core, at_least: 54 °C)` — a test, not a comment. `dish test` runs
+/// the simulation and checks it.
+#[derive(Clone, Debug)]
+pub struct Expect {
+    pub target: String,
+    pub cmp: Option<String>,
+    pub value: Option<Value>,
+    pub line: usize,
+}
+
 #[derive(Clone, Debug)]
 pub struct Recipe {
     pub name: String,
@@ -246,5 +258,7 @@ pub struct Recipe {
     pub serve: Option<String>,
     /// Allergens this recipe must not contain, e.g. `exclude sesame`.
     pub excludes: Vec<String>,
+    /// Assertions checked by `dish test`.
+    pub expects: Vec<Expect>,
     pub line: usize,
 }

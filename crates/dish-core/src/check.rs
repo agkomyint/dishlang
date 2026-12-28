@@ -240,6 +240,7 @@ pub fn check(recipe: &Recipe) -> Vec<Diagnostic> {
                     let ok = kind_of_type(i.ty) == got
                         || (i.ty.is_food() && got == Kind::Mass)
                         || (i.ty == Type::Liquid && got == Kind::Volume)
+                        || (i.ty == Type::Seasoning && got == Kind::Mass)
                         || (matches!(i.ty, Type::Fat | Type::Acid | Type::Sweetener)
                             && matches!(got, Kind::Mass | Kind::Volume));
                     if !ok {
@@ -290,8 +291,79 @@ pub fn check(recipe: &Recipe) -> Vec<Diagnostic> {
 
     check_safety(recipe, &ing, &mut diags);
     check_conflicts(recipe, &mut diags);
+    check_expects(recipe, &mut diags);
 
     diags
+}
+
+/// Validate `expect(...)` assertions: known target, known comparison, right dimension.
+fn check_expects(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
+    for e in &recipe.expects {
+        let want: Option<Dim> = match e.target.as_str() {
+            "core" | "surface" => Some(Dim::Temperature),
+            "duration" => Some(Dim::Time),
+            "browning" | "moisture" => Some(Dim::Dimensionless),
+            "juiciness" | "tenderness" | "aroma" | "bitterness" | "saltiness" | "sourness"
+            | "sweetness" | "umami" | "doneness" => Some(Dim::Dimensionless),
+            "safe" => None,
+            other => {
+                diags.push(Diagnostic::error(
+                    e.line,
+                    format!(
+                        "unknown expectation `{other}` — try core, surface, browning, moisture, duration, safe"
+                    ),
+                ));
+                continue;
+            }
+        };
+
+        match (&e.cmp, &e.value) {
+            (None, None) => {
+                if e.target != "safe" {
+                    diags.push(Diagnostic::error(
+                        e.line,
+                        format!(
+                            "`expect({})` needs a comparison, e.g. `at_least: …` or `at_most: …`",
+                            e.target
+                        ),
+                    ));
+                }
+            }
+            (Some(cmp), Some(v)) => {
+                if cmp != "at_least" && cmp != "at_most" {
+                    diags.push(Diagnostic::error(
+                        e.line,
+                        format!("unknown comparison `{cmp}` — use `at_least` or `at_most`"),
+                    ));
+                }
+                if e.target == "safe" {
+                    diags.push(Diagnostic::error(
+                        e.line,
+                        "`expect(safe)` takes no comparison",
+                    ));
+                    continue;
+                }
+                if let Some(want) = want {
+                    if v.dim() != Some(want) {
+                        let got = v.dim().map(|d| d.name()).unwrap_or("nothing");
+                        diags.push(Diagnostic::error(
+                            e.line,
+                            format!(
+                                "`expect({})` wants {} but got {}",
+                                e.target,
+                                want.name(),
+                                got
+                            ),
+                        ));
+                    }
+                }
+            }
+            _ => diags.push(Diagnostic::error(
+                e.line,
+                format!("`expect({})` is malformed", e.target),
+            )),
+        }
+    }
 }
 
 /// A trait-level incompatibility between two ingredients, with its mechanism.

@@ -6,7 +6,7 @@
 recipe SearSteak {
   ingredient steak: Meat = 250 g
   ingredient pan: Vessel
-  ingredient salt: Seasoning
+  ingredient salt: Seasoning = 3 g
 
   step season_it {
     season(steak, with: salt)
@@ -26,4 +26,12 @@ recipe SearSteak {
   }
 
   serve steak
+
+  expect(core, at_least: 54 °C)
+  expect(browning, at_least: 0.25)
+  expect(moisture, at_least: 0.50)
+  expect(duration, at_most: 15 min)
+  expect(juiciness, at_least: 0.70)
+  expect(tenderness, at_least: 0.60)
+  expect(saltiness, at_least: 0.60)
 }

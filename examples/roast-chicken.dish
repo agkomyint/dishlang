@@ -19,4 +19,7 @@ recipe RoastChicken {
   }
 
   serve chicken
+
+  expect(core, at_least: 74 °C)
+  expect(safe)
 }

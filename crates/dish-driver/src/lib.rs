@@ -4,7 +4,7 @@
 //! change nothing about the language, the checker or the recipe.
 
 use dish_core::effect::Cooker;
-use dish_sim::{Food, Sample, Sim};
+use dish_sim::{Composition, Food, Props, Sample, Sensory, Sim};
 
 /// Writes instructions for a person to follow.
 pub struct PrintDriver {
@@ -96,12 +96,16 @@ impl Cooker for PrintDriver {
 /// Runs the physical model and records a state timeline.
 pub struct SimDriver {
     sim: Sim,
+    composition: Composition,
 }
 
 impl SimDriver {
-    pub fn new(name: &str, mass_g: f64) -> Self {
+    pub fn new(name: &str, mass_g: f64, class: &str, composition: Composition) -> Self {
+        let props = Props::for_class(class);
+        let shape = Props::shape_factor_for_class(class);
         Self {
-            sim: Sim::new(Food::new(name, mass_g)),
+            sim: Sim::new(Food::new(name, mass_g, props, shape)),
+            composition,
         }
     }
 
@@ -111,6 +115,25 @@ impl SimDriver {
 
     pub fn food(&self) -> &Food {
         &self.sim.food
+    }
+
+    /// The sensory profile of the finished dish.
+    pub fn sensory(&self) -> Sensory {
+        self.sim.sensory(&self.composition)
+    }
+
+    /// Total simulated time, in seconds.
+    pub fn duration(&self) -> f64 {
+        self.sim.t_s
+    }
+
+    /// Highest surface temperature seen over the whole cook.
+    pub fn peak_surface(&self) -> f64 {
+        self.sim
+            .log
+            .iter()
+            .map(|s| s.surface_c)
+            .fold(f64::MIN, f64::max)
     }
 }
 
