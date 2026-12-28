@@ -94,6 +94,7 @@ pantry if the ingredient name is known.
 | `cool` | `food`, `to: Temperature` | — |
 | `season` | `food`, `with: Seasoning` | — |
 | `combine` | `food`, `into: Vessel` | — |
+| `request` | `item`, `qty: Mass` or `Volume` | — |
 
 ### Techniques
 
@@ -168,6 +169,7 @@ $ dish run    soup.dish --driver print     # instructions in the terminal
 $ dish run    soup.dish --driver sim       # temperature timeline + taste profile
 $ dish render soup.dish --format html      # a publishable page
 $ dish menu   soup.dish bread.dish         # combined profile + balance
+$ dish plan   soup.dish --times 120       # demand sheet for a service
 ```
 
 One file, six outputs. The `.dish` file is the source of truth; everything else is a

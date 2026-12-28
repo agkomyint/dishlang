@@ -49,6 +49,7 @@ fn apply(prim: &Prim, default_food: Option<&str>, cooker: &mut dyn Cooker) -> Re
         Prim::Cool { food, to_c } => cooker.cool(food, *to_c),
         Prim::Season { food, with } => cooker.season(food, with),
         Prim::Combine { food, vessel } => cooker.combine(food, vessel),
+        Prim::Request { item, qty, unit } => cooker.request(item, *qty, unit),
     }
 }
 

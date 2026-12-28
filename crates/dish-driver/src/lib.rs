@@ -114,6 +114,11 @@ impl Cooker for PrintDriver {
         self.next_step(format!("add `{food}` to `{vessel}`"));
         Ok(())
     }
+
+    fn request(&mut self, item: &str, qty: f64, unit: &str) -> Result<(), String> {
+        self.next_step(format!("make sure {qty} {unit} of `{item}` is available"));
+        Ok(())
+    }
 }
 
 /// Turns actions into sentences for a recipe page.
@@ -228,6 +233,11 @@ impl Cooker for ProseDriver {
         self.say(format!("Add the {food} to the {vessel}."));
         Ok(())
     }
+
+    fn request(&mut self, item: &str, qty: f64, unit: &str) -> Result<(), String> {
+        self.say(format!("Make sure you have {qty} {unit} of {item} to hand."));
+        Ok(())
+    }
 }
 
 /// Runs the physical model and records a state timeline.
@@ -323,6 +333,11 @@ impl Cooker for SimDriver {
     }
 
     fn combine(&mut self, _food: &str, _vessel: &str) -> Result<(), String> {
+        Ok(())
+    }
+
+    fn request(&mut self, _item: &str, _qty: f64, _unit: &str) -> Result<(), String> {
+        // A request has no thermal consequence.
         Ok(())
     }
 }

@@ -28,6 +28,7 @@ usage:
   dish test <recipe.dish>
   dish menu <a.dish> <b.dish> ...
   dish render <recipe.dish> [--format html|md] [--out <path>]
+  dish plan   <a.dish> ... [--times N]
   dish methods
   dish help"
     );
@@ -53,6 +54,7 @@ fn run(args: &[String]) -> Result<(), String> {
         "test" => run_test(args),
         "menu" => run_menu(args),
         "render" => run_render(args),
+        "plan" => run_plan(args),
         other => Err(format!("unknown command `{other}` (try `dish help`)")),
     }
 }
@@ -653,6 +655,82 @@ fn run_render(args: &[String]) -> Result<(), String> {
     std::fs::write(&target, body).map_err(|e| format!("cannot write {target}: {e}"))?;
     println!("wrote {target}");
     Ok(())
+}
+
+/// `dish plan <a.dish> … [--times N]` — what a service actually consumes.
+fn run_plan(args: &[String]) -> Result<(), String> {
+    use std::collections::BTreeMap;
+
+    let mut paths: Vec<String> = Vec::new();
+    let mut times = 1.0_f64;
+
+    let mut i = 1;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--times" | "--covers" => {
+                i += 1;
+                times = args
+                    .get(i)
+                    .ok_or("`--times` needs a number")?
+                    .parse::<f64>()
+                    .map_err(|_| "`--times` needs a number")?;
+            }
+            other => paths.push(other.to_string()),
+        }
+        i += 1;
+    }
+    if paths.is_empty() {
+        return Err("plan needs at least one recipe file".into());
+    }
+
+    let mut demand: BTreeMap<String, (f64, dish_core::unit::Dim)> = BTreeMap::new();
+
+    for p in &paths {
+        let recipe = load(p)?;
+        for ing in &recipe.ingredients {
+            if !ing.ty.is_food() && ing.ty != Type::Seasoning {
+                continue;
+            }
+            if let Some(Value::Quantity { base, dim, .. }) = &ing.init {
+                let e = demand.entry(ing.name.clone()).or_insert((0.0, *dim));
+                e.0 += base * times;
+            }
+        }
+    }
+
+    println!(
+        "\n  demand — {} recipe(s) × {:.0}\n",
+        paths.len(),
+        times
+    );
+    println!("  {:<20} {:>12}", "item", "quantity");
+    println!("  {:-<20} {:->12}", "", "");
+    for (name, (qty, dim)) in &demand {
+        println!("  {:<20} {:>12}", name.replace('_', " "), human_qty(*qty, *dim));
+    }
+    println!("\n  {} line(s) to procure.", demand.len());
+    Ok(())
+}
+
+fn human_qty(base: f64, dim: dish_core::unit::Dim) -> String {
+    use dish_core::unit::Dim;
+    match dim {
+        Dim::Mass => {
+            if base >= 1000.0 {
+                format!("{:.2} kg", base / 1000.0)
+            } else {
+                format!("{base:.0} g")
+            }
+        }
+        Dim::Volume => {
+            if base >= 1000.0 {
+                format!("{:.2} l", base / 1000.0)
+            } else {
+                format!("{base:.0} ml")
+            }
+        }
+        _ => format!("{base:.2}"),
+    }
 }
 
 fn mark(ok: bool) -> &'static str {    if ok {

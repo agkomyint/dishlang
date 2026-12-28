@@ -56,6 +56,13 @@ pub enum Prim {
         food: String,
         vessel: String,
     },
+    /// Ask for something to be available. What that means is the driver's job:
+    /// a purchase order, a trip to the walk-in, or a line on a prep list.
+    Request {
+        item: String,
+        qty: f64,
+        unit: String,
+    },
 }
 
 /// Expand one action into the primitives it means.
@@ -137,6 +144,20 @@ pub fn expand(a: &Action) -> Result<Vec<Prim>, String> {
             food: food("food", 0)?,
             vessel: vessel("into", 1)?,
         }],
+        "request" => {
+            let item = get(a, "item", 0)
+                .and_then(as_name)
+                .ok_or_else(|| need("an item (`item`)"))?;
+            let v = get(a, "qty", 1).ok_or_else(|| need("a quantity (`qty`)"))?;
+            match v {
+                Value::Quantity { base, unit, .. } => vec![Prim::Request {
+                    item,
+                    qty: *base,
+                    unit: unit.clone(),
+                }],
+                _ => return Err(need("a quantity (`qty`)")),
+            }
+        }
 
         // ---------- techniques (compositions) ----------
         // Sear: very hot pan, then cook to the target core temperature.

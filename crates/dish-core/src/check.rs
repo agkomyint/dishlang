@@ -170,6 +170,13 @@ pub fn builtins() -> Vec<Builtin> {
             name: "combine",
             params: vec![p("food", food), p("into", vessel)],
         },
+        Builtin {
+            name: "request",
+            params: vec![
+                p("item", &[Food, Seasoning]),
+                p("qty", &[Mass, Volume]),
+            ],
+        },
         // ---- techniques ----
         Builtin {
             name: "sear",
@@ -833,7 +840,7 @@ fn check_safety(recipe: &Recipe, ing: &[(String, Type)], diags: &mut Vec<Diagnos
                         cooked.insert(food.clone());
                         rested.insert(food);
                     }
-                    Prim::Cool { .. } | Prim::Season { .. } | Prim::Stir { .. } => {}
+                    Prim::Cool { .. } | Prim::Season { .. } | Prim::Stir { .. } | Prim::Request { .. } => {}
                 }
             }
         }

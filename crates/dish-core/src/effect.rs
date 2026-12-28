@@ -41,4 +41,8 @@ pub trait Cooker {
 
     /// Move food into a vessel alongside whatever is already there.
     fn combine(&mut self, food: &str, vessel: &str) -> Result<(), String>;
+
+    /// Ask for an item to be available. A procurement driver turns this into a
+    /// purchase order; a prep driver into a line on the list.
+    fn request(&mut self, item: &str, qty: f64, unit: &str) -> Result<(), String>;
 }

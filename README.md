@@ -290,6 +290,7 @@ $ dish run    soup.dish --driver print   # numbered instructions in the terminal
 $ dish run    soup.dish --driver sim     # temperature timeline + taste profile
 $ dish render soup.dish --format html    # a publishable page
 $ dish menu   soup.dish bread.dish       # combined profile + balance
+$ dish plan   soup.dish --times 120      # demand sheet for a service
 ```
 
 `dish render` is the answer to "who uses this besides programmers": an author writes Dish,

@@ -494,6 +494,35 @@ fn a_vessel_with_no_capabilities_is_reported() {
     assert!(e[0].contains("declared: nothing"), "{e:?}");
 }
 
+#[test]
+fn request_takes_a_mass_or_volume() {
+    let e = errors(
+        r#"
+        recipe Prep {
+          ingredient butter: Fat = 40 g
+          ingredient pot: Vessel [conduction]
+          step go {
+            request(butter, 2 kg)
+          }
+        }
+    "#,
+    );
+    assert!(e.is_empty(), "{e:?}");
+
+    let e = errors(
+        r#"
+        recipe Prep {
+          ingredient butter: Fat = 40 g
+          step go {
+            request(butter, 2 °C)
+          }
+        }
+    "#,
+    );
+    assert_eq!(e.len(), 1, "{e:?}");
+    assert!(e[0].contains("expects Mass or Volume"), "{e:?}");
+}
+
 // ------------------------------------------------------------ techniques ----
 
 #[test]
