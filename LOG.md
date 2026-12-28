@@ -2,7 +2,51 @@
 
 Small, dated notes on what changed, what broke, and what I learned. Newest first.
 
-## 2026-12-29 — Day 5: what cannot be mixed, and what cannot be served
+## 2026-12-29 — ADR 005: rules are code, values are data
+
+**Raised:** most of what is currently compiled into the binary is *data*, not language. The
+pantry, the USDA minimums, the conflict list, the transition thresholds and the sensory
+constants are all hardcoded in Rust. That is wrong, and it has three costs:
+
+- the pantry cannot be updated without recompiling,
+- a different cuisine, region or regulation needs a fork,
+- the 195-country dataset has nowhere to live.
+
+**Decided:** split on a single line — **rules are code, values are data.**
+
+| Belongs to the language (code) | Belongs to data (loaded at check time) |
+|---|---|
+| Grammar, types, dimensions | Ingredient entries and their taste markers |
+| Unit conversion factors | Safety minimums per class (USDA values) |
+| The *rule* "food must reach its class minimum" | *What* that minimum is |
+| The *rule* "proteases conflict with gelling" | The list of protease-bearing ingredients |
+| Sensory formulas (the maths) | The constants inside them (1.5 % salt, 5400 s) |
+| Action signatures and required capabilities | Which techniques exist, and their ceilings |
+
+The test for which side something is on: **if changing it should not require a code review,
+it is data.**
+
+**Packaging.** Ship a default data file embedded in the binary so `dish` works with no
+setup, and allow a project file to override or merge it. This is how compilers ship target
+definitions and how linters ship rule sets; there is no reason to invent a new mechanism.
+
+**Migration, in order.**
+1. `pantry.rs` → `data/pantry.toml` (ingredients, tags, taste markers, aroma).
+2. `ast.rs` safety table → `data/safety.toml` (per-class minimum, rest time, strictness, source).
+3. `check.rs` conflict list → `data/conflicts.toml`.
+4. `check.rs` transitions → `data/transitions.toml`.
+5. `methods.rs` → `data/techniques.toml`.
+6. Sensory constants → `data/model.toml`, versioned, because changing them invalidates every
+   `predict(...)` in every recipe.
+
+**Consequence worth stating.** Once the model constants are data and versioned, a recipe's
+predictions are only meaningful against a stated model version. The recipe should record
+which one it was tested against — the same reason `predict` exists.
+
+**Not moved.** Unit factors and dimension checks stay in code: they are the type system, and a
+data file that could redefine a gram would make every recipe unportable.
+
+## 2026-12-29 — Day 6: preparation, spice blends, predict/measure, evaluate
 
 Asked to encode "two foods that cannot be combined" into the language. Researched first, and
 the research changed the design.
