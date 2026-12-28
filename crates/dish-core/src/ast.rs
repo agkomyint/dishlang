@@ -199,11 +199,22 @@ impl Type {
     }
 }
 
+/// A tag on an ingredient: a property the checker reasons about.
+///
+/// `proteolytic`, `gelling`, `milk_protein`, `live_yeast`, `salt`, or a
+/// namespaced one like `allergen:sesame`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Tag {
+    pub name: String,
+    pub value: Option<String>,
+}
+
 #[derive(Clone, Debug)]
 pub struct Ingredient {
     pub name: String,
     pub ty: Type,
     pub init: Option<Value>,
+    pub tags: Vec<Tag>,
     pub line: usize,
 }
 
@@ -233,5 +244,7 @@ pub struct Recipe {
     pub ingredients: Vec<Ingredient>,
     pub steps: Vec<Step>,
     pub serve: Option<String>,
+    /// Allergens this recipe must not contain, e.g. `exclude sesame`.
+    pub excludes: Vec<String>,
     pub line: usize,
 }

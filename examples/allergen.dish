@@ -1,0 +1,20 @@
+# WRONG on purpose. `dish check` must reject this.
+#
+# The recipe promises to exclude sesame, then adds tahini — which is sesame.
+# Allergens are the one place where a mistake can hospitalise a specific person.
+
+recipe SesameFreeHummus {
+  exclude sesame
+
+  ingredient chickpeas: Grain = 400 g
+  ingredient tahini: Food = 60 g [allergen:sesame]
+  ingredient bowl: Vessel
+
+  step mix {
+    place(chickpeas, in: bowl)
+    place(tahini, in: bowl)
+    stir(bowl)
+  }
+
+  serve chickpeas
+}

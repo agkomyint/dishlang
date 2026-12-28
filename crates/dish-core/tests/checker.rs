@@ -286,6 +286,109 @@ fn meat_without_a_rest_is_warned() {
     assert!(w.iter().any(|m| m.contains("rest")), "{w:?}");
 }
 
+// ------------------------------------------------------------ conflicts ----
+
+#[test]
+fn pineapple_and_gelatin_is_an_error() {
+    let e = errors(
+        r#"
+        recipe Jelly {
+          ingredient pineapple: Fruit = 200 g [proteolytic]
+          ingredient gelatin: Food = 10 g [gelling]
+          ingredient bowl: Vessel
+          step mix {
+            place(pineapple, in: bowl)
+            place(gelatin, in: bowl)
+          }
+          serve pineapple
+        }
+    "#,
+    );
+    assert_eq!(e.len(), 1, "{e:?}");
+    assert!(e[0].contains("will never set"), "{e:?}");
+}
+
+#[test]
+fn acid_and_dairy_warns() {
+    let w = warnings(
+        r#"
+        recipe Cream {
+          ingredient lemon: Acid = 20 g
+          ingredient cream: Dairy = 200 g [milk_protein]
+          ingredient pot: Vessel
+          step mix {
+            place(cream, in: pot)
+            place(lemon, in: pot)
+          }
+          serve cream
+        }
+    "#,
+    );
+    assert!(w.iter().any(|m| m.contains("curdles")), "{w:?}");
+}
+
+#[test]
+fn an_acid_type_is_acidic_without_saying_so() {
+    // `Acid` implies the `acidic` tag, so this must still be caught.
+    let w = warnings(
+        r#"
+        recipe Cream {
+          ingredient vinegar: Acid = 10 g
+          ingredient milk: Dairy = 200 g [milk_protein]
+          ingredient pot: Vessel
+          step mix {
+            place(milk, in: pot)
+            place(vinegar, in: pot)
+          }
+          serve milk
+        }
+    "#,
+    );
+    assert!(w.iter().any(|m| m.contains("curdles")), "{w:?}");
+}
+
+#[test]
+fn an_excluded_allergen_is_an_error() {
+    let e = errors(
+        r#"
+        recipe Hummus {
+          exclude sesame
+          ingredient chickpeas: Grain = 400 g
+          ingredient tahini: Food = 60 g [allergen:sesame]
+          ingredient bowl: Vessel
+          step mix {
+            place(chickpeas, in: bowl)
+            place(tahini, in: bowl)
+          }
+          serve chickpeas
+        }
+    "#,
+    );
+    assert_eq!(e.len(), 1, "{e:?}");
+    assert!(e[0].contains("contains allergen `sesame`"), "{e:?}");
+}
+
+#[test]
+fn harmless_pairings_are_silent() {
+    let d = diags(
+        r#"
+        recipe Fine {
+          ingredient butter: Fat = 40 g
+          ingredient onion: Vegetable = 300 g
+          ingredient pot: Vessel
+          step cook {
+            heat(pot, power: 800 W, until: 110 °C)
+            place(butter, in: pot)
+            place(onion, in: pot)
+            wait(until: 20 min)
+          }
+          serve onion
+        }
+    "#,
+    );
+    assert!(d.is_empty(), "{d:?}");
+}
+
 // ------------------------------------------------------------ techniques ----
 
 #[test]

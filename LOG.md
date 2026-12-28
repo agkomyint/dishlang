@@ -2,6 +2,39 @@
 
 Small, dated notes on what changed, what broke, and what I learned. Newest first.
 
+## 2026-12-29 — Day 5: what cannot be mixed, and what cannot be served
+
+Asked to encode "two foods that cannot be combined" into the language. Researched first, and
+the research changed the design.
+
+**Most of the folklore is myth.** Shrimp + vitamin C, milk + fish, milk + citrus, "food
+combining" — all debunked, no mechanism. A language that encoded them would spread
+superstition with the authority of a compiler. So they are deliberately absent, and
+`docs/incompatibilities.md` says so explicitly with sources.
+
+**What is real is chemistry.** Fresh pineapple/kiwi/papaya/figs carry proteases (bromelain,
+actinidin, papain, ficin) that digest gelatin and milk proteins. Acid curdles milk. Salt kills
+yeast on contact.
+
+**Implemented: tags + conflict rules.**
+- Ingredients take tags: `ingredient pineapple: Fruit = 200 g [proteolytic]`
+- `Acid` implies `acidic`, `Leavener` implies `leavener`
+- The checker unions tags per vessel and per served plate, then matches against four
+  mechanism-backed rules (one error, three warnings)
+- `recipe X { exclude sesame }` + `[allergen:sesame]` → error if the excluded allergen reaches
+  the plate
+
+20/20 tests pass. Two new examples must fail: `conflict-gelatin.dish`, `allergen.dish`.
+
+**Known wrong, deliberately.** Heating inactivates bromelain, so a `heat` step rescues the
+gelatin — but the checker does not model that yet, so it still complains. Conservative in the
+generous direction. Fixing it needs process-aware tags: a trait that a process can *remove*,
+which is the same machinery the safety pass already uses.
+
+**Out of scope, stated.** Drug–food interactions (grapefruit + statins, tyramine + MAOIs)
+depend on the individual's prescription, not the recipe. A cooking language should not hold a
+drug database.
+
 ## 2026-12-29 — Day 4: deep research — pasteurisation is computable
 
 Researched food-science models, FDA regulation and the adjacent software market. Wrote

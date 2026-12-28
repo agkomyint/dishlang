@@ -14,7 +14,7 @@
 //! serve      := "serve" IDENT ";"?
 //! ```
 
-use crate::ast::{Action, Arg, Ingredient, Recipe, Step, Type, Value};
+use crate::ast::{Action, Arg, Ingredient, Recipe, Step, Tag, Type, Value};
 use crate::error::Error;
 use crate::lexer::{lex, Spanned, Tok};
 use crate::unit::unit;
@@ -90,6 +90,7 @@ impl Parser {
         let mut ingredients = Vec::new();
         let mut steps = Vec::new();
         let mut serve = None;
+        let mut excludes = Vec::new();
 
         loop {
             if self.at_sym('}') {
@@ -104,10 +105,21 @@ impl Parser {
                 self.advance();
                 serve = Some(self.ident()?);
                 let _ = self.eat_sym(';');
+            } else if self.at_kw("exclude") {
+                self.advance();
+                loop {
+                    excludes.push(self.ident()?);
+                    if self.at_sym(',') {
+                        self.advance();
+                    } else {
+                        break;
+                    }
+                }
+                let _ = self.eat_sym(';');
             } else {
                 return Err(Error::new(
                     self.peek().line,
-                    "expected `ingredient`, `step`, `serve`, or `}`",
+                    "expected `ingredient`, `step`, `serve`, `exclude`, or `}`",
                 ));
             }
         }
@@ -117,6 +129,7 @@ impl Parser {
             ingredients,
             steps,
             serve,
+            excludes,
             line,
         })
     }
@@ -136,12 +149,36 @@ impl Parser {
         } else {
             None
         };
+
+        let mut tags = Vec::new();
+        if self.at_sym('[') {
+            self.advance();
+            loop {
+                if self.at_sym(']') {
+                    self.advance();
+                    break;
+                }
+                let name = self.ident()?;
+                let value = if self.at_sym(':') {
+                    self.advance();
+                    Some(self.ident()?)
+                } else {
+                    None
+                };
+                tags.push(Tag { name, value });
+                if self.at_sym(',') {
+                    self.advance();
+                }
+            }
+        }
+
         let _ = self.eat_sym(';');
 
         Ok(Ingredient {
             name,
             ty,
             init,
+            tags,
             line,
         })
     }

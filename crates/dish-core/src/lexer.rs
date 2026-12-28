@@ -38,7 +38,7 @@ pub fn lex(src: &str) -> Result<Vec<Spanned>, Error> {
                     i += 1;
                 }
             }
-            '{' | '}' | '(' | ')' | ':' | ',' | '=' | ';' => {
+            '{' | '}' | '(' | ')' | ':' | ',' | '=' | ';' | '[' | ']' => {
                 out.push(Spanned {
                     tok: Tok::Sym(c),
                     line,

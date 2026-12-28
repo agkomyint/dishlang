@@ -100,7 +100,45 @@ rest(steak, until: 250 g)                     → `until` expects Temperature bu
 steam(thigh, in: pan, for: 180 °C)            → `for` expects Time but got Temperature
 serve pan                                     → only food can be served
 serve chicken   (never cooked)                → served without being cooked at all
+pineapple + gelatin                           → proteases digest gelatin; it will never set
+tahini under `exclude sesame`                 → contains allergen `sesame`
 ```
+
+## Tags: what cannot be mixed, and what cannot be served
+
+Ingredients carry **tags** for properties the checker reasons about:
+
+```
+ingredient pineapple: Fruit = 200 g [proteolytic]
+ingredient gelatin:   Food  = 10 g  [gelling]
+ingredient tahini:    Food  = 60 g  [allergen:sesame]
+```
+
+`Acid` implies `acidic` and `Leavener` implies `leavener`, so you don't repeat yourself.
+
+| Tag A | Tag B | Severity | Mechanism |
+|---|---|---|---|
+| `proteolytic` | `gelling` | **error** | proteases digest gelatin; it will never set |
+| `proteolytic` | `milk_protein` | warning | proteases make milk proteins bitter |
+| `acidic` | `milk_protein` | warning | acid curdles milk proteins |
+| `salt` | `live_yeast` | warning | direct salt contact kills yeast |
+
+And a recipe can promise what will never reach the plate:
+
+```
+recipe SesameFreeHummus {
+  exclude sesame
+  ingredient tahini: Food = 60 g [allergen:sesame]
+}
+```
+
+```
+error: `tahini` contains allergen `sesame`, which this recipe excludes
+```
+
+**What Dish refuses to encode:** shrimp + vitamin C, milk + fish, "food combining" — these are
+myths with no mechanism. A compiler that repeats them is wrong with authority. Details:
+[`docs/incompatibilities.md`](docs/incompatibilities.md).
 
 ### Why the checker demands an explicit core temperature
 

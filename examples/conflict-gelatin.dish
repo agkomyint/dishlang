@@ -1,0 +1,18 @@
+# WRONG on purpose. `dish check` must reject this.
+#
+# Fresh pineapple contains bromelain, a protease that digests gelatin. The jelly
+# will never set. This is chemistry, not opinion — canning inactivates the enzyme,
+# which is why canned pineapple works.
+
+recipe PineappleJelly {
+  ingredient pineapple: Fruit = 200 g [proteolytic]
+  ingredient gelatin: Food = 10 g [gelling]
+  ingredient bowl: Vessel
+
+  step mix {
+    place(pineapple, in: bowl)
+    place(gelatin, in: bowl)
+  }
+
+  serve pineapple
+}

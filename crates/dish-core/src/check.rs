@@ -289,8 +289,173 @@ pub fn check(recipe: &Recipe) -> Vec<Diagnostic> {
     }
 
     check_safety(recipe, &ing, &mut diags);
+    check_conflicts(recipe, &mut diags);
 
     diags
+}
+
+/// A trait-level incompatibility between two ingredients, with its mechanism.
+///
+/// Only mechanism-backed pairs are listed. Folkloric "dangerous combinations"
+/// (shrimp + vitamin C, milk + fish, milk + citrus) are deliberately **not**
+/// here: they are myths, and a language that repeats them would spread
+/// superstition with the authority of a compiler.
+pub struct Conflict {
+    pub a: &'static str,
+    pub b: &'static str,
+    pub severity: Level,
+    pub mechanism: &'static str,
+}
+
+pub const CONFLICTS: &[Conflict] = &[
+    Conflict {
+        a: "proteolytic",
+        b: "gelling",
+        severity: Level::Error,
+        mechanism: "proteases (bromelain, papain, actinidin) digest gelatin, so it will never set — heat the fruit first, or use canned",
+    },
+    Conflict {
+        a: "proteolytic",
+        b: "milk_protein",
+        severity: Level::Warning,
+        mechanism: "proteases break milk proteins into bitter peptides",
+    },
+    Conflict {
+        a: "acidic",
+        b: "milk_protein",
+        severity: Level::Warning,
+        mechanism: "acid curdles milk proteins — intended in paneer and ricotta, a defect in a cream sauce",
+    },
+    Conflict {
+        a: "salt",
+        b: "live_yeast",
+        severity: Level::Warning,
+        mechanism: "direct salt contact kills yeast; keep them apart until the flour dilutes it",
+    },
+];
+
+/// Traits implied by an ingredient's class, so `ingredient lemon: Acid` is
+/// acidic without saying so twice.
+fn implied_tags(ty: Type) -> &'static [&'static str] {
+    match ty {
+        Type::Acid => &["acidic"],
+        Type::Leavener => &["leavener"],
+        _ => &[],
+    }
+}
+
+fn tag_names(recipe: &Recipe, name: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    if let Some(ing) = recipe.ingredients.iter().find(|i| i.name == name) {
+        for t in &ing.tags {
+            out.push(t.name.clone());
+        }
+        for t in implied_tags(ing.ty) {
+            out.push((*t).to_string());
+        }
+    }
+    out
+}
+
+/// Check what is mixed together, and what ends up on the plate.
+fn check_conflicts(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
+    let mut contents: HashMap<String, Vec<String>> = HashMap::new();
+    let mut last_vessel_of: HashMap<String, String> = HashMap::new();
+
+    for step in &recipe.steps {
+        for action in &step.actions {
+            let Ok(prims) = expand(action) else { continue };
+            for prim in prims {
+                if let Prim::Place { food, vessel } | Prim::Combine { food, vessel } = prim {
+                    let members = contents.entry(vessel.clone()).or_default();
+                    if !members.iter().any(|m| m == &food) {
+                        members.push(food.clone());
+                    }
+                    last_vessel_of.insert(food, vessel);
+                }
+            }
+        }
+    }
+
+    let mut reported: HashSet<(String, String, &'static str)> = HashSet::new();
+
+    for members in contents.values() {
+        report_pairs(recipe, members, diags, &mut reported);
+    }
+
+    let Some(served) = recipe.serve.clone() else {
+        return;
+    };
+
+    // Everything sharing the served food's vessel is on the plate.
+    let mut served_set = vec![served.clone()];
+    if let Some(vessel) = last_vessel_of.get(&served) {
+        if let Some(members) = contents.get(vessel) {
+            for m in members {
+                if !served_set.contains(m) {
+                    served_set.push(m.clone());
+                }
+            }
+        }
+    }
+
+    report_pairs(recipe, &served_set, diags, &mut reported);
+
+    // Allergens the recipe promised to avoid.
+    for name in &served_set {
+        let Some(ing) = recipe.ingredients.iter().find(|i| &i.name == name) else {
+            continue;
+        };
+        for tag in &ing.tags {
+            if tag.name != "allergen" {
+                continue;
+            }
+            let Some(allergen) = &tag.value else { continue };
+            if recipe.excludes.iter().any(|e| e == allergen) {
+                diags.push(Diagnostic::error(
+                    recipe.line,
+                    format!(
+                        "`{name}` contains allergen `{allergen}`, which this recipe excludes"
+                    ),
+                ));
+            }
+        }
+    }
+}
+
+fn report_pairs(
+    recipe: &Recipe,
+    members: &[String],
+    diags: &mut Vec<Diagnostic>,
+    reported: &mut HashSet<(String, String, &'static str)>,
+) {
+    for i in 0..members.len() {
+        for j in (i + 1)..members.len() {
+            let (a, b) = (&members[i], &members[j]);
+            let ta = tag_names(recipe, a);
+            let tb = tag_names(recipe, b);
+
+            for rule in CONFLICTS {
+                let hit = (ta.iter().any(|t| t == rule.a) && tb.iter().any(|t| t == rule.b))
+                    || (tb.iter().any(|t| t == rule.a) && ta.iter().any(|t| t == rule.b));
+                if !hit {
+                    continue;
+                }
+                if !reported.insert((a.clone(), b.clone(), rule.mechanism)) {
+                    continue;
+                }
+                let msg = format!("`{a}` and `{b}`: {}", rule.mechanism);
+                diags_push(diags, rule.severity, recipe.line, msg);
+            }
+        }
+    }
+}
+
+fn diags_push(diags: &mut Vec<Diagnostic>, level: Level, line: usize, msg: String) {
+    match level {
+        Level::Error => diags.push(Diagnostic::error(line, msg)),
+        Level::Warning => diags.push(Diagnostic::warn(line, msg)),
+    }
 }
 
 fn check_action(
