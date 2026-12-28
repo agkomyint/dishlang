@@ -207,6 +207,15 @@ model has something true to be checked against.
 
 Recorded in [`LOG.md`](./LOG.md) as ADRs, including the reversal from Go to Rust and why.
 
+## Whitepaper
+
+[`docs/whitepaper.md`](docs/whitepaper.md) — what this is for, what it is **not** for, the
+prior art (schema.org, Cooklang, FlavorDB, Cookidoo, Moley), where it is genuinely useful,
+where it fails, and what would have to be true for it to matter.
+
+Short version: **the language is the cheap part, the checker is the product, the physics is
+the bottleneck — and the name needs to change.**
+
 ## License
 
 Not chosen yet.

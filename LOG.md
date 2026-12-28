@@ -2,6 +2,36 @@
 
 Small, dated notes on what changed, what broke, and what I learned. Newest first.
 
+## 2026-12-29 — Day 3: whitepaper, and an uncomfortable finding
+
+Wrote `docs/whitepaper.md`. Research turned up three things worth acting on.
+
+**Prior art is closer than assumed.**
+- **Cooklang** is a mature recipe *markup* language with a formal grammar and parser
+  ecosystem. It is the nearest neighbour. The distinction that survives scrutiny: Cooklang
+  says what a token **is**; Chef says what a process **does**. Markup cannot answer "does
+  this reach 74 °C". That is a real difference, but it is narrower than I had assumed.
+- **schema.org Recipe / RecipeML** are metadata for search engines. `recipeIngredient` is a
+  `Text` field — the unit lives inside the string, so nothing is checkable.
+- **FlavorDB / RecipeDB / Chef Watson** answer "what goes with what", not "what happens when
+  you heat it". Different question, adjacent field, no overlap in mechanism.
+- **Cookidoo (100k+ guided recipes) and Moley** are executable but vendor-locked. Their
+  formats are moats, not products. That is the actual opening for a portable format.
+
+**The name is a problem.** "Chef" is already (a) a well-known esoteric programming language
+where programs are recipes, and (b) a major configuration-management product. Searchability
+is near zero and trademark risk is real. Recorded as a high-severity risk. Cheap to fix now,
+expensive later.
+
+**The honest conclusion.** The valuable part is not the language — it is the checker and the
+effect boundary. The valuable users are not home cooks — they are publishers verifying
+recipes at scale, commercial kitchens documenting HACCP limits, and hardware vendors wanting
+a portable format. Home cooks will not write code, and pretending otherwise is how this
+project would fail.
+
+**Also written down, deliberately:** it cannot taste; tacit craft does not type; a wrong
+checker is worse than no checker; "all world cuisine" is unbounded scope.
+
 ## 2026-12-29 — Day 2: types that know about food, and a checker that refuses to poison you
 
 Researched culinary classification and USDA food safety, then made the type system carry
