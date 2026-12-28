@@ -419,13 +419,13 @@ INGREDIENTS = {
     "butter": ("Dairy", "fat,milk_protein"),
     "cream": ("Dairy", "fat,milk_protein"),
     "yogurt": ("Dairy", "acidic,milk_protein"),
-    "cheese": ("Dairy", "salt,umami,milk_protein"),
-    "feta cheese": ("Dairy", "salt,umami,milk_protein"),
-    "mozzarella": ("Dairy", "umami,milk_protein"),
-    "parmesan": ("Dairy", "salt,umami,milk_protein"),
+    "cheese": ("Dairy", "salt,umami,fat,milk_protein"),
+    "feta cheese": ("Dairy", "salt,umami,fat,milk_protein"),
+    "mozzarella": ("Dairy", "umami,fat,milk_protein"),
+    "parmesan": ("Dairy", "salt,umami,fat,milk_protein"),
     "ghee": ("Dairy", "fat,milk_protein"),
     "sour cream": ("Dairy", "acidic,fat,milk_protein"),
-    "cheese curds": ("Dairy", "umami,milk_protein"),
+    "cheese curds": ("Dairy", "umami,fat,milk_protein"),
     "buttermilk": ("Dairy", "acidic,milk_protein"),
     # Fat
     "vegetable oil": ("Fat", "fat"),
@@ -585,7 +585,7 @@ DISHES = [
     ("RW", "Isombe", "stew",
      "Rwandan pounded cassava-leaf stew with palm oil and smoked fish.",
      NATIONAL_DISH_URL, "high", "Isombe",
-     ["cassava leaves", "peanuts", "tomato", "onion", "cilantro", "garlic"]
+     ["cassava leaves", "peanuts", "tomato", "onion", "cilantro", "garlic"]),
     ("SC", "Octopus curry", "seafood",
      "Seychellois ourite curry: octopus simmered in coconut milk with curry spices.",
      WPR_URL, "medium", "Seychellois cuisine",
@@ -645,7 +645,7 @@ DISHES = [
     ("GQ", "Succotash", "stew",
      "Corn and bean stew listed as the Equatoguinean national dish.",
      NATIONAL_DISH_URL, "low", "Succotash",
-     ["corn", "beans", "tomato", "onion", "vegetable oil", "salt"]
+     ["corn", "beans", "tomato", "onion", "vegetable oil", "salt"]),
     ("GA", "Poulet nyembwe", "stew",
      "Gabonese chicken in palm-nut sauce with onion and garlic.",
      NATIONAL_DISH_URL, "high", "Moambe chicken",
@@ -681,7 +681,7 @@ DISHES = [
     ("CV", "Cachupa", "stew",
      "Cape Verdean slow-cooked corn, bean and pork stew.",
      NATIONAL_DISH_URL, "high", "Cachupa",
-     ["corn", "beans", "pork", "sausage", "beef", "goat", "chicken", "fish"]
+     ["corn", "beans", "pork", "sausage", "beef", "goat", "chicken", "fish"]),
     ("CI", "Attiéké", "staple",
      "Ivorian fermented cassava couscous, served with grilled fish.",
      NATIONAL_DISH_URL, "high", "Attiéké",
@@ -709,7 +709,7 @@ DISHES = [
     ("ML", "Tiguadege na", "stew",
      "Malian groundnut stew with chicken or lamb, served with rice.",
      NATIONAL_DISH_URL, "medium", "Domoda",
-     ["tomato", "vinegar", "wheat flour", "rice", "lemon", "beef"]
+     ["tomato", "vinegar", "wheat flour", "rice", "lemon", "beef"]),
     ("MR", "Thieboudienne", "rice_dish",
      "Fish and rice cooked in tomato sauce with vegetables; the Mauritanian national dish.",
      WIKI + "Mauritanian_cuisine", "high", "Thieboudienne",
@@ -877,7 +877,7 @@ DISHES = [
     ("IQ", "Masgouf", "seafood",
      "Iraqi butterflied carp grilled with tamarind and tomato.",
      NATIONAL_DISH_URL, "high", "Masgouf",
-     ["carp", "tamarind", "tomato", "onion", "olive oil", "salt"]
+     ["carp", "tamarind", "tomato", "onion", "olive oil", "salt"]),
     ("IL", "Falafel", "street_food",
      "Deep-fried chickpea fritters with herbs and cumin, served in pita.",
      NATIONAL_DISH_URL, "high", "Falafel",
@@ -937,7 +937,7 @@ DISHES = [
     ("FI", "Ruisleipä", "bread",
      "Finnish sour rye bread, the everyday national bread.",
      NATIONAL_DISH_URL, "medium", "Rye bread",
-     ["rye flour", "water", "salt"]
+     ["rye flour", "water", "salt"]),
     ("IS", "Roast lamb", "grilled_meat",
      "Icelandic roast lamb, listed alongside hakarl as a national dish.",
      NATIONAL_DISH_URL, "low", "Lamb and mutton",
@@ -993,7 +993,7 @@ DISHES = [
     ("MC", "Barbagiuan", "pastry",
      "Monegasque fried pastry filled with Swiss chard, ricotta and onion.",
      NATIONAL_DISH_URL, "high", "Barbajuan",
-     ["wheat flour", "spinach", "rice", "cheese", "egg", "olive oil", "salt"]
+     ["wheat flour", "spinach", "rice", "cheese", "egg", "olive oil", "salt"]),
     ("NL", "Stamppot", "staple",
      "Dutch mash of potatoes and vegetables, traditionally with smoked sausage.",
      NATIONAL_DISH_URL, "high", "Stamppot",
@@ -1049,7 +1049,7 @@ DISHES = [
     ("AD", "Escudella i carn d'olla", "stew",
      "Andorran stew of meats, chickpeas, potato and pasta.",
      NATIONAL_DISH_URL, "high", "Escudella i carn d'olla",
-     ["beef", "chicken", "garlic", "parsley", "pasta", "cabbage", "salt"]
+     ["beef", "chicken", "garlic", "parsley", "pasta", "cabbage", "salt"]),
     ("BA", "Bosnian pot", "casserole",
      "Slow-baked layers of beef, lamb, cabbage, carrot and potato.",
      NATIONAL_DISH_URL, "high", "Bosnian pot",
@@ -1073,7 +1073,7 @@ DISHES = [
     ("ME", "Njeguški pršut", "grilled_meat",
      "Montenegrin dry-cured ham from Njegusi, smoked and air-dried.",
      NATIONAL_DISH_URL, "medium", "Njeguški pršut",
-     ["pork", "salt", "black pepper"]
+     ["pork", "salt", "black pepper"]),
     ("MK", "Tavce gravce", "casserole",
      "Macedonian baked beans with onion, paprika and parsley.",
      NATIONAL_DISH_URL, "high", "Tavce gravce",
@@ -1121,11 +1121,11 @@ DISHES = [
     ("SV", "Pupusa", "street_food",
      "Salvadoran griddled maize cake filled with cheese and pork.",
      NATIONAL_DISH_URL, "high", "Pupusa",
-     ["maize flour", "cheese", "beans", "pork", "salt", "vegetable oil"]
+     ["maize flour", "cheese", "beans", "pork", "salt", "vegetable oil"]),
     ("GT", "Pepián", "stew",
      "Guatemalan chicken stew thickened with toasted seeds and chilli.",
      NATIONAL_DISH_URL, "high", "Pepián",
-     ["chicken", "beef", "pumpkin seeds", "tomatillo", "tomato", "chili pepper", "salt"]
+     ["chicken", "beef", "pumpkin seeds", "tomatillo", "tomato", "chili pepper", "salt"]),
     ("HN", "Baleada", "street_food",
      "Honduran wheat tortilla with refried beans, cheese and cream.",
      NATIONAL_DISH_URL, "high", "Baleada",
@@ -1173,7 +1173,7 @@ DISHES = [
     ("HT", "Griot", "grilled_meat",
      "Haitian marinated pork braised then fried, with pikliz.",
      NATIONAL_DISH_URL, "high", "Griot (food)",
-     ["pork", "citrus juice", "garlic", "onion", "chili pepper", "salt", "vegetable oil"]
+     ["pork", "citrus juice", "garlic", "onion", "chili pepper", "salt", "vegetable oil"]),
     ("JM", "Ackee and saltfish", "breakfast",
      "Jamaica's national dish of ackee fruit sauteed with salted cod.",
      NATIONAL_DISH_URL, "high", "Ackee and saltfish",
@@ -1221,7 +1221,7 @@ DISHES = [
     ("GY", "Pepperpot", "stew",
      "Guyanese pepperpot: beef slow-cooked with cassia, clove and chilli.",
      NATIONAL_DISH_URL, "high", "Guyanese pepperpot",
-     ["beef", "cassareep", "chili pepper", "cinnamon", "cloves", "sugar", "salt"]
+     ["beef", "cassareep", "chili pepper", "cinnamon", "cloves", "sugar", "salt"]),
     ("PY", "Sopa paraguaya", "bread",
      "Paraguayan cornmeal and cheese cake, savoury and baked.",
      NATIONAL_DISH_URL, "high", "Sopa paraguaya",
@@ -1457,7 +1457,7 @@ EVIDENCE = {
     "vinegar": ["vinegar"],
     "tamarind": ["tamarind"],
     "preserved lemon": ["preserved lemon"],
-    "salt": ["salt"],
+    "salt": ["salt", "seasoned", "seasoning", "salted"],
     "black pepper": ["black pepper", "peppercorn"],
     "cumin": ["cumin", "jeera"],
     "coriander seed": ["coriander", "dhania"],
@@ -1520,12 +1520,36 @@ EVIDENCE = {
     "ackee": ["ackee"],
 }
 
+# Synonyms folded onto one canonical ingredient name so the table is deduplicated
+# (e.g. ugali's "maize flour" and mamaliga's "cornmeal" are the same thing).
+MERGE = {
+    "maize flour": "cornmeal",
+    "white beans": "beans",
+    "kidney beans": "beans",
+    "mung beans": "beans",
+    "pita bread": "bread",
+    "napa cabbage": "cabbage",
+    "cracked wheat": "bulgur",
+    "couscous grain": "semolina",
+}
+
+
+def canonical(names):
+    """Map to canonical names and drop duplicates, keeping order."""
+    out = []
+    for name in names:
+        name = MERGE.get(name, name)
+        if name not in out:
+            out.append(name)
+    return out
+
+
 TAG_WEIGHTS = {
     "salt": 0.30,
     "umami": 0.22,
     "acidic": 0.32,
     "sweet": 0.22,
-    "fat": 0.24,
+    "fat": 0.28,
     "bitter": 0.25,
 }
 
@@ -1560,23 +1584,54 @@ def verify(ingredient, haystack):
     return False
 
 
+# Heat (capsaicin-like pungency) is a property of the ingredient, not of the
+# dish, so it is curated once here and combined with 1-prod(1-h).  Everything
+# absent from this table contributes nothing; mild aromatics that merely carry
+# the "pungent" tag (cumin, turmeric, cinnamon...) are near zero.
+HEAT = {
+    "chili pepper": 0.85,
+    "chili powder": 0.80,
+    "berbere": 0.75,
+    "harissa": 0.70,
+    "curry powder": 0.30,
+    "paprika": 0.20,
+    "garam masala": 0.15,
+    "black pepper": 0.15,
+    "mustard": 0.15,
+    "ginger": 0.12,
+    "cloves": 0.05,
+    "fenugreek": 0.05,
+    "garlic": 0.04,
+    "cumin": 0.03,
+    "radish": 0.03,
+    "onion": 0.02,
+    "shallot": 0.02,
+    "coriander seed": 0.02,
+    "turmeric": 0.02,
+    "cinnamon": 0.02,
+    "cardamom": 0.02,
+    "star anise": 0.02,
+    "caraway seed": 0.02,
+    "lemongrass": 0.02,
+    "shrimp paste": 0.02,
+    "nutmeg": 0.01,
+}
+
+
 def derive_taste(ingredient_names):
     """Taste vector from ingredient classes/tags only (0.0-1.0)."""
     counts = {tag: 0 for tag in TAG_WEIGHTS}
-    pungent_seasoning = pungent_vegetable = fruits = 0
+    fruits = 0
+    heat = 0.0
     for name in ingredient_names:
         cls, tags = INGREDIENTS[name]
         tagset = [t for t in tags.split(",") if t]
         for tag in tagset:
             if tag in counts:
                 counts[tag] += 1
-        if "pungent" in tagset:
-            if cls == "Seasoning":
-                pungent_seasoning += 1
-            else:
-                pungent_vegetable += 1
         if cls == "Fruit":
             fruits += 1
+        heat = 1.0 - (1.0 - heat) * (1.0 - HEAT.get(name, 0.0))
 
     def cap(x):
         return round(min(1.0, x), 2)
@@ -1588,7 +1643,7 @@ def derive_taste(ingredient_names):
         "umami": cap(TAG_WEIGHTS["umami"] * counts["umami"] + 0.10 * counts["salt"]),
         "fat": cap(TAG_WEIGHTS["fat"] * counts["fat"]),
         "bitter": cap(TAG_WEIGHTS["bitter"] * counts["bitter"]),
-        "heat": cap(0.45 * pungent_seasoning + 0.08 * pungent_vegetable),
+        "heat": cap(heat),
     }
 
 
@@ -1644,8 +1699,9 @@ def build():
         iso, name, cat, desc, src, conf, title, ings = row
         haystack = corpus.get(title, "")
 
-        kept = [i for i in ings if verify(i, haystack)]
-        rejected = [i for i in ings if i not in kept]
+        verified = [i for i in ings if verify(i, haystack)]
+        kept = canonical(verified)
+        rejected = [i for i in ings if i not in verified]
         if rejected:
             dropped.append((iso, name, title, rejected))
         if len(kept) < 2:

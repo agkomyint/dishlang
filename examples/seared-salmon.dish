@@ -30,8 +30,9 @@ recipe SearedSalmon {
 
   step finish {
     rest(salmon, until: 52 °C)
-    season(salmon, with: lemon)
-    season(salmon, with: parsley)
+    combine(butter, into: pan)
+    combine(lemon, into: pan)
+    combine(parsley, into: pan)
   }
 
   serve salmon

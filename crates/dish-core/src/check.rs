@@ -345,8 +345,49 @@ pub fn check(recipe: &Recipe) -> Vec<Diagnostic> {
     check_conflicts(recipe, &mut diags);
     check_expects(recipe, &mut diags);
     check_vessels(recipe, &mut diags);
+    check_unused(recipe, &mut diags);
 
     diags
+}
+
+/// D201: an ingredient is declared, quantified, and then never used.
+///
+/// This caught a real bug in the salmon recipe: 30 g of butter declared for a
+/// lemon butter sauce that the method never actually made.
+fn check_unused(recipe: &Recipe, diags: &mut Vec<Diagnostic>) {
+    let mut used: std::collections::HashSet<&str> = std::collections::HashSet::new();
+
+    if let Some(served) = &recipe.serve {
+        used.insert(served.as_str());
+    }
+    for step in &recipe.steps {
+        for action in &step.actions {
+            for arg in &action.args {
+                let v = match arg {
+                    Arg::Pos(v) => v,
+                    Arg::Named(_, v) => v,
+                };
+                if let Value::Ref(name) = v {
+                    used.insert(name.as_str());
+                }
+            }
+        }
+    }
+
+    for ing in &recipe.ingredients {
+        if !(ing.ty.is_food() || ing.ty == Type::Seasoning) || ing.init.is_none() {
+            continue;
+        }
+        if !used.contains(ing.name.as_str()) {
+            diags.push(Diagnostic::warn(
+                ing.line,
+                format!(
+                    "D201 unused ingredient: `{}` is declared but no step uses it",
+                    ing.name
+                ),
+            ));
+        }
+    }
 }
 
 /// What an action physically requires of its vessel.
@@ -891,6 +932,12 @@ fn check_safety(recipe: &Recipe, ing: &[(String, Type)], diags: &mut Vec<Diagnos
                         }
                     }
                     Prim::WaitTemp { target_c } => {
+                        if active.is_none() {
+                            diags.push(Diagnostic::warn(
+                                0,
+                                "`wait` has no subject — nothing has been placed, so it does nothing",
+                            ));
+                        }
                         if let Some(f) = &active {
                             let e = reached.entry(f.clone()).or_insert(0.0);
                             if target_c > *e {

@@ -109,6 +109,7 @@ Njeguški pršut
 Nshima
 Nsima
 Oil down
+Omani cuisine
 Pabellón criollo
 Pad thai
 Palauan cuisine
@@ -134,7 +135,6 @@ Rice and curry (Sri Lanka)
 Riz gras
 Romazava
 Ropa vieja
-Ruisleipä
 Rye bread
 Sadza
 Saint Kitts and Nevis cuisine
@@ -148,7 +148,6 @@ Schweinshaxe
 Seswaa
 Seychellois cuisine
 Shopska salad
-Shuwa
 Sierra Leonean cuisine
 Skudahkharis
 Soda bread
