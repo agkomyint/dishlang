@@ -331,6 +331,8 @@ crates/dish-driver/   PrintDriver, SimDriver
 crates/dish-cli/      the `dish` binary
 examples/             recipes, including one that must be rejected
 docs/                 cooking methods and food safety, with sources
+data/pantry.toml      ingredients, tags and taste markers  (edit this, not the compiler)
+data/cuisines.db      195 countries, 195 dishes, sourced
 ```
 
 ## Limits

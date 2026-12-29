@@ -11,6 +11,14 @@ use dish_driver::{PrintDriver, ProseDriver, SimDriver};
 use dish_sim::{Composition, Sensory};
 
 fn main() {
+    // A project can supply its own pantry; the embedded one is the default.
+    if let Ok(path) = std::env::var("DISH_PANTRY") {
+        if let Err(e) = dish_core::pantry::load(&path) {
+            eprintln!("dish: {e}");
+            std::process::exit(1);
+        }
+    }
+
     let args: Vec<String> = std::env::args().skip(1).collect();
     if let Err(e) = run(&args) {
         eprintln!("dish: {e}");
@@ -892,7 +900,7 @@ fn suggestions(dim: &str, recipe: &Recipe) -> Vec<String> {
         .collect();
 
     let mut scored: Vec<(&str, f64)> = Vec::new();
-    for item in dish_core::pantry::PANTRY {
+    for item in dish_core::pantry::all() {
         if present.iter().any(|p| p == item.name) {
             continue;
         }

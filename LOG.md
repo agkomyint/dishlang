@@ -2,6 +2,25 @@
 
 Small, dated notes on what changed, what broke, and what I learned. Newest first.
 
+## 2026-12-29 — Day 7: the pantry leaves the compiler (ADR 005, step 1)
+
+The first data migration is done. `data/pantry.toml` now holds all 89 ingredients with
+their class, tags, taste markers and aroma; the binary embeds a copy so `dish` still works
+with no setup, and `DISH_PANTRY=<path>` swaps in a project file.
+
+**How it was done.** The TOML was generated from the existing Rust array by a script rather
+than retyped, so the values are provably identical. A hand-written 200-line TOML subset
+parser keeps the zero-dependency rule intact.
+
+**Proof it did not change behaviour.** The tomato soup still scores aroma 0.89, saltiness
+0.67, umami 0.60 — the same numbers as before the migration. Then setting basil aroma to 0
+in an override file drops aroma to 0.82, which confirms the override path is live rather
+than decorative.
+
+**Still to migrate:** safety minimums, conflicts, transitions, techniques, and the sensory
+constants. The last one needs a version number, because changing it invalidates every
+`predict(...)` in every recipe.
+
 ## 2026-12-29 — ADR 005: rules are code, values are data
 
 **Raised:** most of what is currently compiled into the binary is *data*, not language. The

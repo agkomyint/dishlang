@@ -1,0 +1,986 @@
+# The pantry: known ingredients and what they contribute to taste.
+#
+# Values are per 100 g and are approximations from nutrition data, not
+# measurements of a specific product. They exist to compare dishes against
+# each other, not to make absolute claims.
+#
+# Edit this file, not the compiler. This is the data half of ADR 005.
+
+[[ingredient]]
+name = "almond"
+class = "Fat"
+tags = ["allergen:tree_nut"]
+salt = 0
+acid = 0
+sugar = 4
+umami = 2
+fat = 50
+aroma = 0
+
+[[ingredient]]
+name = "apple"
+class = "Fruit"
+tags = ["acidic"]
+salt = 0
+acid = 0.5
+sugar = 10
+umami = 0
+fat = 0.2
+aroma = 0
+
+[[ingredient]]
+name = "avocado"
+class = "Fruit"
+tags = ["fat"]
+salt = 0
+acid = 0
+sugar = 0.7
+umami = 1
+fat = 15
+aroma = 0
+
+[[ingredient]]
+name = "baharat"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 2
+umami = 3
+fat = 9
+aroma = 8
+
+[[ingredient]]
+name = "banana"
+class = "Fruit"
+tags = []
+salt = 0
+acid = 0
+sugar = 12
+umami = 0
+fat = 0.3
+aroma = 0
+
+[[ingredient]]
+name = "barley"
+class = "Grain"
+tags = ["gluten"]
+salt = 0
+acid = 0
+sugar = 2
+umami = 2
+fat = 2
+aroma = 0
+
+[[ingredient]]
+name = "basil"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 2
+fat = 0.5
+aroma = 9
+
+[[ingredient]]
+name = "bean"
+class = "Grain"
+tags = []
+salt = 0
+acid = 0
+sugar = 2
+umami = 3
+fat = 0.5
+aroma = 0
+
+[[ingredient]]
+name = "beef"
+class = "Meat"
+tags = []
+salt = 0.07
+acid = 0
+sugar = 0
+umami = 6
+fat = 12
+aroma = 0
+
+[[ingredient]]
+name = "bell_pepper"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 4
+umami = 2
+fat = 0.3
+aroma = 0
+
+[[ingredient]]
+name = "black_pepper"
+class = "Seasoning"
+tags = ["pungent"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 1
+fat = 3
+aroma = 6
+
+[[ingredient]]
+name = "butter"
+class = "Fat"
+tags = ["fat"]
+salt = 0.6
+acid = 0
+sugar = 0.1
+umami = 2
+fat = 81
+aroma = 0
+
+[[ingredient]]
+name = "cabbage"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 3
+umami = 1
+fat = 0.1
+aroma = 0
+
+[[ingredient]]
+name = "cardamom"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 7
+aroma = 6
+
+[[ingredient]]
+name = "carrot"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 5
+umami = 1
+fat = 0.2
+aroma = 0
+
+[[ingredient]]
+name = "cheese"
+class = "Dairy"
+tags = ["fat", "umami"]
+salt = 1.5
+acid = 0.5
+sugar = 0.5
+umami = 8
+fat = 30
+aroma = 4
+
+[[ingredient]]
+name = "chicken"
+class = "Poultry"
+tags = []
+salt = 0.08
+acid = 0
+sugar = 0
+umami = 5
+fat = 5
+aroma = 0
+
+[[ingredient]]
+name = "chickpea"
+class = "Grain"
+tags = []
+salt = 0
+acid = 0
+sugar = 3
+umami = 2
+fat = 2.5
+aroma = 0
+
+[[ingredient]]
+name = "chili"
+class = "Vegetable"
+tags = ["pungent"]
+salt = 0
+acid = 0
+sugar = 3
+umami = 1
+fat = 0.2
+aroma = 4
+
+[[ingredient]]
+name = "chili_powder"
+class = "Seasoning"
+tags = ["pungent"]
+salt = 0
+acid = 0
+sugar = 4
+umami = 3
+fat = 10
+aroma = 6.5
+
+[[ingredient]]
+name = "chocolate"
+class = "Sweetener"
+tags = ["fat"]
+salt = 0
+acid = 0
+sugar = 50
+umami = 2
+fat = 30
+aroma = 0
+
+[[ingredient]]
+name = "cilantro"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 1
+fat = 0.5
+aroma = 7.5
+
+[[ingredient]]
+name = "cinnamon"
+class = "Seasoning"
+tags = ["sweet"]
+salt = 0
+acid = 0
+sugar = 2
+umami = 0
+fat = 2
+aroma = 5
+
+[[ingredient]]
+name = "coconut_milk"
+class = "Liquid"
+tags = ["fat"]
+salt = 0
+acid = 0
+sugar = 3
+umami = 1
+fat = 20
+aroma = 0
+
+[[ingredient]]
+name = "coffee"
+class = "Liquid"
+tags = ["bitter"]
+salt = 0
+acid = 2
+sugar = 0
+umami = 2
+fat = 0
+aroma = 6
+
+[[ingredient]]
+name = "coriander"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 1
+fat = 10
+aroma = 5
+
+[[ingredient]]
+name = "corn"
+class = "Grain"
+tags = []
+salt = 0
+acid = 0
+sugar = 3
+umami = 0
+fat = 1
+aroma = 0
+
+[[ingredient]]
+name = "cream"
+class = "Dairy"
+tags = ["milk_protein", "fat"]
+salt = 0.03
+acid = 0
+sugar = 3
+umami = 0.5
+fat = 35
+aroma = 0
+
+[[ingredient]]
+name = "cumin"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 2
+fat = 15
+aroma = 5
+
+[[ingredient]]
+name = "curry_powder"
+class = "Seasoning"
+tags = []
+salt = 0.1
+acid = 0
+sugar = 3
+umami = 3
+fat = 10
+aroma = 8
+
+[[ingredient]]
+name = "date"
+class = "Fruit"
+tags = ["sweet"]
+salt = 0
+acid = 0
+sugar = 63
+umami = 1
+fat = 0.4
+aroma = 0
+
+[[ingredient]]
+name = "dill"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 0
+aroma = 8
+
+[[ingredient]]
+name = "egg"
+class = "Egg"
+tags = []
+salt = 0.14
+acid = 0
+sugar = 0.4
+umami = 2
+fat = 10
+aroma = 0
+
+[[ingredient]]
+name = "eggplant"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 3
+umami = 1
+fat = 0.2
+aroma = 0
+
+[[ingredient]]
+name = "fish"
+class = "Seafood"
+tags = []
+salt = 0.1
+acid = 0
+sugar = 0
+umami = 5
+fat = 5
+aroma = 0
+
+[[ingredient]]
+name = "fish_sauce"
+class = "Liquid"
+tags = ["salt", "umami"]
+salt = 25
+acid = 2
+sugar = 5
+umami = 9.5
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "five_spice"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 2
+umami = 2
+fat = 5
+aroma = 8
+
+[[ingredient]]
+name = "flour"
+class = "Grain"
+tags = ["gluten"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 1
+aroma = 0
+
+[[ingredient]]
+name = "garam_masala"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 2
+umami = 3
+fat = 12
+aroma = 9
+
+[[ingredient]]
+name = "garlic"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 1
+umami = 4
+fat = 0.1
+aroma = 7
+
+[[ingredient]]
+name = "ghee"
+class = "Fat"
+tags = ["fat"]
+salt = 0.5
+acid = 0
+sugar = 0
+umami = 2
+fat = 100
+aroma = 0
+
+[[ingredient]]
+name = "ginger"
+class = "Vegetable"
+tags = ["pungent"]
+salt = 0
+acid = 0
+sugar = 2
+umami = 2
+fat = 0.1
+aroma = 6
+
+[[ingredient]]
+name = "grape"
+class = "Fruit"
+tags = ["acidic", "sweet"]
+salt = 0
+acid = 0.8
+sugar = 16
+umami = 0
+fat = 0.2
+aroma = 0
+
+[[ingredient]]
+name = "harissa"
+class = "Seasoning"
+tags = ["pungent"]
+salt = 4
+acid = 2
+sugar = 3
+umami = 3
+fat = 10
+aroma = 7
+
+[[ingredient]]
+name = "herbes_de_provence"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 1
+umami = 2
+fat = 4
+aroma = 9
+
+[[ingredient]]
+name = "honey"
+class = "Sweetener"
+tags = []
+salt = 0
+acid = 0
+sugar = 82
+umami = 0
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "hops"
+class = "Hop"
+tags = ["bitter"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 2
+aroma = 0
+
+[[ingredient]]
+name = "lamb"
+class = "Meat"
+tags = []
+salt = 0.07
+acid = 0
+sugar = 0
+umami = 6
+fat = 15
+aroma = 0
+
+[[ingredient]]
+name = "lemon"
+class = "Acid"
+tags = ["acidic"]
+salt = 0
+acid = 5
+sugar = 2
+umami = 0
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "lentil"
+class = "Grain"
+tags = []
+salt = 0
+acid = 0
+sugar = 2
+umami = 3
+fat = 0.4
+aroma = 0
+
+[[ingredient]]
+name = "lime"
+class = "Acid"
+tags = ["acidic"]
+salt = 0
+acid = 6
+sugar = 1
+umami = 0
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "mango"
+class = "Fruit"
+tags = ["acidic", "sweet"]
+salt = 0
+acid = 0.4
+sugar = 14
+umami = 0
+fat = 0.4
+aroma = 0
+
+[[ingredient]]
+name = "milk"
+class = "Liquid"
+tags = ["milk_protein"]
+salt = 0.04
+acid = 0
+sugar = 5
+umami = 0.5
+fat = 3.5
+aroma = 0
+
+[[ingredient]]
+name = "mint"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 1
+aroma = 8
+
+[[ingredient]]
+name = "miso"
+class = "Seasoning"
+tags = ["salt", "umami"]
+salt = 12
+acid = 0.5
+sugar = 6
+umami = 8
+fat = 5
+aroma = 5
+
+[[ingredient]]
+name = "mushroom"
+class = "Vegetable"
+tags = ["umami"]
+salt = 0
+acid = 0
+sugar = 2
+umami = 9
+fat = 0.3
+aroma = 0
+
+[[ingredient]]
+name = "noodle"
+class = "Grain"
+tags = ["gluten"]
+salt = 0.5
+acid = 0
+sugar = 1
+umami = 0.5
+fat = 1
+aroma = 0
+
+[[ingredient]]
+name = "olive_oil"
+class = "Fat"
+tags = ["fat"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 100
+aroma = 0
+
+[[ingredient]]
+name = "onion"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 5
+umami = 2
+fat = 0.1
+aroma = 5
+
+[[ingredient]]
+name = "orange"
+class = "Fruit"
+tags = ["acidic"]
+salt = 0
+acid = 1
+sugar = 9
+umami = 0
+fat = 0.1
+aroma = 0
+
+[[ingredient]]
+name = "paprika"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 3
+umami = 2
+fat = 10
+aroma = 4
+
+[[ingredient]]
+name = "parsley"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 0
+aroma = 6
+
+[[ingredient]]
+name = "peanut"
+class = "Fat"
+tags = ["allergen:peanut"]
+salt = 0
+acid = 0
+sugar = 4
+umami = 3
+fat = 49
+aroma = 0
+
+[[ingredient]]
+name = "plantain"
+class = "Fruit"
+tags = []
+salt = 0
+acid = 0
+sugar = 15
+umami = 0
+fat = 0.4
+aroma = 0
+
+[[ingredient]]
+name = "pork"
+class = "Meat"
+tags = []
+salt = 0.06
+acid = 0
+sugar = 0
+umami = 5
+fat = 20
+aroma = 0
+
+[[ingredient]]
+name = "pork_lard"
+class = "Fat"
+tags = ["fat"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 100
+aroma = 0
+
+[[ingredient]]
+name = "potato"
+class = "Vegetable"
+tags = []
+salt = 0
+acid = 0
+sugar = 1
+umami = 0
+fat = 0.1
+aroma = 0
+
+[[ingredient]]
+name = "ras_el_hanout"
+class = "Seasoning"
+tags = []
+salt = 0
+acid = 0
+sugar = 3
+umami = 3
+fat = 8
+aroma = 9
+
+[[ingredient]]
+name = "rice"
+class = "Grain"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 0.5
+aroma = 0
+
+[[ingredient]]
+name = "saffron"
+class = "Seasoning"
+tags = ["bitter"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 1
+fat = 5
+aroma = 7
+
+[[ingredient]]
+name = "salt"
+class = "Seasoning"
+tags = ["salt"]
+salt = 100
+acid = 0
+sugar = 0
+umami = 0
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "sesame"
+class = "Seasoning"
+tags = ["allergen:sesame"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 3
+fat = 50
+aroma = 4
+
+[[ingredient]]
+name = "shichimi"
+class = "Seasoning"
+tags = ["pungent"]
+salt = 0
+acid = 0
+sugar = 1
+umami = 2
+fat = 5
+aroma = 7
+
+[[ingredient]]
+name = "shrimp"
+class = "Seafood"
+tags = []
+salt = 0.3
+acid = 0
+sugar = 0
+umami = 7
+fat = 1
+aroma = 0
+
+[[ingredient]]
+name = "soy_sauce"
+class = "Liquid"
+tags = ["salt", "umami"]
+salt = 15
+acid = 1
+sugar = 3
+umami = 9
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "spinach"
+class = "Vegetable"
+tags = ["bitter"]
+salt = 0
+acid = 0
+sugar = 0.5
+umami = 2
+fat = 0.4
+aroma = 0
+
+[[ingredient]]
+name = "stock"
+class = "Liquid"
+tags = ["umami"]
+salt = 0.5
+acid = 0
+sugar = 0
+umami = 9
+fat = 0.5
+aroma = 0
+
+[[ingredient]]
+name = "sugar"
+class = "Sweetener"
+tags = []
+salt = 0
+acid = 0
+sugar = 100
+umami = 0
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "tamarind"
+class = "Acid"
+tags = ["acidic", "sweet"]
+salt = 0
+acid = 4
+sugar = 38
+umami = 0.2
+fat = 0.5
+aroma = 0
+
+[[ingredient]]
+name = "tomato"
+class = "Fruit"
+tags = ["acidic", "umami"]
+salt = 0
+acid = 0.5
+sugar = 3
+umami = 5
+fat = 0.2
+aroma = 0
+
+[[ingredient]]
+name = "tomato_paste"
+class = "Fruit"
+tags = ["acidic", "umami"]
+salt = 0.1
+acid = 1
+sugar = 8
+umami = 9
+fat = 0.5
+aroma = 6
+
+[[ingredient]]
+name = "turmeric"
+class = "Seasoning"
+tags = ["bitter"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 1
+fat = 5
+aroma = 3
+
+[[ingredient]]
+name = "vinegar"
+class = "Acid"
+tags = ["acidic"]
+salt = 0
+acid = 6
+sugar = 1
+umami = 0
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "walnut"
+class = "Fat"
+tags = ["allergen:tree_nut"]
+salt = 0
+acid = 0
+sugar = 3
+umami = 2
+fat = 65
+aroma = 0
+
+[[ingredient]]
+name = "water"
+class = "Liquid"
+tags = []
+salt = 0
+acid = 0
+sugar = 0
+umami = 0
+fat = 0
+aroma = 0
+
+[[ingredient]]
+name = "wine"
+class = "Liquid"
+tags = ["acidic"]
+salt = 0
+acid = 0.7
+sugar = 1
+umami = 2
+fat = 0
+aroma = 4
+
+[[ingredient]]
+name = "yeast"
+class = "Yeast"
+tags = ["live_yeast"]
+salt = 0
+acid = 0
+sugar = 0
+umami = 2
+fat = 5
+aroma = 0
+
+[[ingredient]]
+name = "yogurt"
+class = "Dairy"
+tags = ["milk_protein", "acidic"]
+salt = 0.05
+acid = 1
+sugar = 4
+umami = 1
+fat = 3
+aroma = 0
+
+[[ingredient]]
+name = "zaatar"
+class = "Seasoning"
+tags = ["allergen:sesame"]
+salt = 2
+acid = 0.5
+sugar = 1
+umami = 3
+fat = 20
+aroma = 8.5

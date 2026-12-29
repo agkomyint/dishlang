@@ -13,4 +13,5 @@ pub mod lexer;
 pub mod methods;
 pub mod pantry;
 pub mod parser;
+pub mod toml;
 pub mod unit;
